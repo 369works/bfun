@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""render.py — arma el corte limpio desde la lista de planos (edl.json) con ffmpeg.
+
+Uso: python3 render.py edl.json --audio master.wav --formato 9:16|16:9 --out corte.mp4
+                       [--encuadre encuadre.json] [--fps 30]
+- El audio sale SIEMPRE del master (reloj común), nunca del de cada cámara: no hay saltos.
+- 9:16: recorte vertical centrado en la cara (encuadre.json: {"A": 0.42, ...} = centro x 0..1 por cámara;
+  si no existe, usa el centro). 16:9: cuadro completo.
+- "zoom": "push-in" = acercamiento lento del 100 % al 108 % en el plano; "punch" = zoom de golpe al 115 %; "cara" = primer plano de expresión al 140 % (16:9)
+  (recorte más chico, centrado en la cara; con fuente 4K no se agranda la imagen).
+- "archivo" puede ser una URL de Drive: el plano se baja solo en su tramo (seek HTTP). Si hay proxy con CA
+  propia, ponla en la variable BFUN_CA (ruta del certificado).
+- Salida: 1080x1920 o 1920x1080, 30 fps, H.264 crf 17, AAC 320k. Subtítulos y gráficos los pone el motor
+  después (este es el corte limpio de la versión «sin texto» que pide el cliente).
+"""
+import argparse, json, os, subprocess, tempfile
+ap = argparse.ArgumentParser(); ap.add_argument("edl"); ap.add_argument("--audio", required=True)
+ap.add_argument("--formato", default="9:16"); ap.add_argument("--out", required=True)
+ap.add_argument("--encuadre"); ap.add_argument("--fps", type=int, default=30); a = ap.parse_args()
+W, H = (1080, 1920) if a.formato == "9:16" else (1920, 1080)
+enc = json.load(open(a.encuadre)) if a.encuadre else {}
+tmp = tempfile.mkdtemp(); lista = []; t_audio = []
+for e in json.load(open(a.edl)):
+    for i, p in enumerate(e["planos"]):
+        d = p["src_fin"] - p["src_ini"]; n = int(round(d * a.fps))
+        if n < 1: continue
+        cx = enc.get(p["cam"], 0.5)
+        r = "9/16" if a.formato == "9:16" else "16/9"
+        # "cara": primer plano de expresión (1,4x en 16:9 desde 4K; en 9:16 se limita a 1,15x para no escalar hacia arriba)
+        zoom = p.get("zoom"); suave = zoom in ("push-in", "cara-in", True); golpe = zoom == "golpe"
+        zf = {"punch": 1.15, "cara": 1.4 if a.formato == "16:9" else 1.15}.get("cara" if zoom == "cara-in" else zoom, 1)
+        cw, ch = f"min(iw\\,ih*{r})/{zf}", f"min(ih\\,iw/({r}))/{zf}"
+        crop = f"crop={cw}:{ch}:max(0\\,min(iw-{cw}\\,iw*{cx}-{cw}/2)):(ih-{ch})*{0.3 if zf > 1 else 0.5}"
+        # acercamiento suave SUBPÍXEL: perspective (interpolación cúbica) sobre el recorte en 4K, antes de reducir.
+        # No usar zoompan: redondea la posición a píxeles enteros y la toma tiembla (medido: 1,3 px de temblor vs 0,02).
+        Z = f"(1+{0.08 if a.formato == '16:9' else 0.05}*in/{max(n - 1, 1)})"
+        z = (f",perspective=x0='W/2-W/2/{Z}':y0='H/2-H/2/{Z}':x1='W/2+W/2/{Z}':y1='H/2-H/2/{Z}':"
+             f"x2='W/2-W/2/{Z}':y2='H/2+H/2/{Z}':x3='W/2+W/2/{Z}':y3='H/2+H/2/{Z}':interpolation=cubic:eval=frame") if suave else ""
+        if golpe:  # zoom tipo editor: de plano medio a primer plano en 0,3 s con curva suave, luego quieto
+            K = 1.4 if a.formato == "16:9" else 1.15; q = "min(in/9,1)"
+            Z = f"(1+{K - 1}*{q}*{q}*(3-2*{q}))"
+            # centro del zoom en la cara: x según el encuadre de la cámara dentro del recorte, y al 35 % de la altura
+            fx = 0.5 if a.formato == "9:16" else cx; fy = 0.35
+            X0, X1 = f"(W*{fx}-W*{fx}/{Z})", f"(W*{fx}+W*{1 - fx}/{Z})"; Y0, Y1 = f"(H*{fy}-H*{fy}/{Z})", f"(H*{fy}+H*{1 - fy}/{Z})"
+            z = (f",perspective=x0='{X0}':y0='{Y0}':x1='{X1}':y1='{Y0}':x2='{X0}':y2='{Y1}':x3='{X1}':y3='{Y1}':interpolation=cubic:eval=frame")
+        f = os.path.join(tmp, f"{len(lista):04d}.mp4")
+        net = ["-ca_file", os.environ["BFUN_CA"]] if p["archivo"].startswith("http") and os.environ.get("BFUN_CA") else []
+        for intento in range(4):  # por URL un tramo puede cortarse: se verifica que salgan todos los cuadros
+            subprocess.run(["ffmpeg", "-v", "error", "-y", *net, "-ss", str(p["src_ini"]), "-i", p["archivo"],
+                            "-frames:v", str(n), "-an", "-vf",
+                            f"fps={a.fps},{crop}{z},scale={W}:{H}:flags=lanczos,setsar=1", "-c:v", "libx264", "-crf", "14",
+                            "-preset", "fast", "-pix_fmt", "yuv420p", f], check=False)
+            r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries",
+                                "stream=nb_read_frames", "-of", "csv=p=0", f], capture_output=True, text=True)
+            k = r.stdout.strip().split(",")[0].strip()  # ffprobe puede añadir campos extra (p. ej. iPhone: «52,»)
+            if k.isdigit() and int(k) >= n - 1: break
+        else:
+            raise SystemExit(f"plano incompleto: {p['cam']} {p['src_ini']}–{p['src_fin']} ({r.stdout.strip()} de {n} cuadros)")
+        lista.append(f)
+    t_audio.append((e["planos"][0]["ini"], e["planos"][-1]["fin"]))
+open(os.path.join(tmp, "l.txt"), "w").write("".join(f"file '{x}'\n" for x in lista))
+af = "".join(f"[0:a]atrim={s}:{f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={f - s - 0.02:.3f}:d=0.02[a{i}];"
+             for i, (s, f) in enumerate(t_audio))
+af += "".join(f"[a{i}]" for i in range(len(t_audio))) + f"concat=n={len(t_audio)}:v=0:a=1,loudnorm=I=-14:TP=-1:LRA=11[a]"
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.audio, "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "l.txt"),
+                "-filter_complex", af, "-map", "1:v", "-map", "[a]", "-c:v", "libx264", "-crf", "17", "-preset", "slow",
+                "-pix_fmt", "yuv420p", "-r", str(a.fps), "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", a.out], check=True)
+print("->", a.out)

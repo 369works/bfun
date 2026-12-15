@@ -1,0 +1,539 @@
+[
+ {
+  "planos": [
+   {
+    "cam": "G",
+    "archivo": "http://127.0.0.1:8765/110mTARhv4Xi7CBDjpDudFpfCQ4CoOGnU",
+    "ini": 7.01,
+    "fin": 9.15,
+    "src_ini": 3.03,
+    "src_fin": 5.17
+   },
+   {
+    "cam": "M",
+    "archivo": "http://127.0.0.1:8765/1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU",
+    "ini": 9.15,
+    "fin": 12.85,
+    "src_ini": 9.15,
+    "src_fin": 12.85,
+    "zoom": "golpe"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "M",
+    "archivo": "http://127.0.0.1:8765/1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU",
+    "ini": 36.61,
+    "fin": 40.51,
+    "src_ini": 36.61,
+    "src_fin": 40.51
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "M",
+    "archivo": "http://127.0.0.1:8765/1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU",
+    "ini": 47.21,
+    "fin": 56.05,
+    "src_ini": 47.21,
+    "src_fin": 56.05,
+    "zoom": "punch"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 68.65,
+    "fin": 76.35,
+    "src_ini": 67.58,
+    "src_fin": 75.28
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "M",
+    "archivo": "http://127.0.0.1:8765/1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU",
+    "ini": 97.05,
+    "fin": 100.83,
+    "src_ini": 97.05,
+    "src_fin": 100.83
+   },
+   {
+    "cam": "M",
+    "archivo": "http://127.0.0.1:8765/1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU",
+    "ini": 101.83,
+    "fin": 110.71,
+    "src_ini": 101.83,
+    "src_fin": 110.71,
+    "zoom": "punch"
+   },
+   {
+    "cam": "M",
+    "archivo": "http://127.0.0.1:8765/1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU",
+    "ini": 110.71,
+    "fin": 114.65,
+    "src_ini": 110.71,
+    "src_fin": 114.65
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 114.65,
+    "fin": 118.15,
+    "src_ini": 113.58,
+    "src_fin": 117.08
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 118.15,
+    "fin": 120.75,
+    "src_ini": 117.08,
+    "src_fin": 119.68,
+    "zoom": "punch"
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 120.75,
+    "fin": 124.65,
+    "src_ini": 119.68,
+    "src_fin": 123.58
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "G",
+    "archivo": "http://127.0.0.1:8765/110mTARhv4Xi7CBDjpDudFpfCQ4CoOGnU",
+    "ini": 215.97,
+    "fin": 223.75,
+    "src_ini": 211.99,
+    "src_fin": 219.77
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 223.75,
+    "fin": 231.71,
+    "src_ini": 222.68,
+    "src_fin": 230.64,
+    "zoom": "punch"
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 231.71,
+    "fin": 237.85,
+    "src_ini": 230.64,
+    "src_fin": 236.78,
+    "zoom": "golpe"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "M",
+    "archivo": "http://127.0.0.1:8765/1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU",
+    "ini": 237.79,
+    "fin": 241.69,
+    "src_ini": 237.79,
+    "src_fin": 241.69,
+    "zoom": "golpe"
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 241.69,
+    "fin": 245.57,
+    "src_ini": 240.62,
+    "src_fin": 244.5,
+    "zoom": "punch"
+   },
+   {
+    "cam": "M",
+    "archivo": "http://127.0.0.1:8765/1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU",
+    "ini": 245.57,
+    "fin": 249.45,
+    "src_ini": 245.57,
+    "src_fin": 249.45,
+    "zoom": "golpe"
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 249.45,
+    "fin": 250.85,
+    "src_ini": 248.38,
+    "src_fin": 249.78,
+    "zoom": "punch"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 1036.93,
+    "fin": 1043.51,
+    "src_ini": 24.79,
+    "src_fin": 31.37,
+    "zoom": "golpe"
+   },
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 1043.51,
+    "fin": 1046.11,
+    "src_ini": 152.51,
+    "src_fin": 155.11,
+    "zoom": "punch"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 1459.23,
+    "fin": 1468.09,
+    "src_ini": 568.23,
+    "src_fin": 577.09
+   },
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 1468.09,
+    "fin": 1469.25,
+    "src_ini": 577.09,
+    "src_fin": 578.25,
+    "zoom": "punch"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 1469.61,
+    "fin": 1470.45,
+    "src_ini": 32.17,
+    "src_fin": 33.01
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 1470.23,
+    "fin": 1475.25,
+    "src_ini": 579.23,
+    "src_fin": 584.25
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 1482.69,
+    "fin": 1491.67,
+    "src_ini": 55.03,
+    "src_fin": 64.01,
+    "zoom": "golpe"
+   },
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 1491.67,
+    "fin": 1494.15,
+    "src_ini": 600.67,
+    "src_fin": 603.15,
+    "zoom": "punch"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 1538.39,
+    "fin": 1547.35,
+    "src_ini": 82.13,
+    "src_fin": 91.09,
+    "zoom": "golpe"
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 1547.35,
+    "fin": 1556.07,
+    "src_ini": 158.63,
+    "src_fin": 167.35,
+    "zoom": "golpe"
+   },
+   {
+    "cam": "G",
+    "archivo": "http://127.0.0.1:8765/110mTARhv4Xi7CBDjpDudFpfCQ4CoOGnU",
+    "ini": 1556.07,
+    "fin": 1561.57,
+    "src_ini": 36.72,
+    "src_fin": 42.22,
+    "zoom": "cara"
+   },
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 1561.57,
+    "fin": 1562.33,
+    "src_ini": 670.57,
+    "src_fin": 671.33,
+    "zoom": "golpe"
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 1562.33,
+    "fin": 1565.73,
+    "src_ini": 91.89,
+    "src_fin": 95.29
+   },
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 1565.47,
+    "fin": 1566.31,
+    "src_ini": 674.47,
+    "src_fin": 675.31,
+    "zoom": "golpe"
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 1567.19,
+    "fin": 1574.67,
+    "src_ini": 128.73,
+    "src_fin": 136.21
+   },
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 1574.47,
+    "fin": 1575.35,
+    "src_ini": 683.47,
+    "src_fin": 684.35
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 1884.11,
+    "fin": 1892.87,
+    "src_ini": 168.15,
+    "src_fin": 176.91,
+    "zoom": "golpe"
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 1892.87,
+    "fin": 1899.81,
+    "src_ini": 177.71,
+    "src_fin": 184.65,
+    "zoom": "golpe"
+   },
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 1899.81,
+    "fin": 1902.41,
+    "src_ini": 1008.81,
+    "src_fin": 1011.41,
+    "zoom": "punch"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 2414.83,
+    "fin": 2424.19,
+    "src_ini": 1523.83,
+    "src_fin": 1533.19
+   },
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 2424.19,
+    "fin": 2427.19,
+    "src_ini": 1533.19,
+    "src_fin": 1536.19,
+    "zoom": "punch"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 2427.89,
+    "fin": 2435.85,
+    "src_ini": 237.63,
+    "src_fin": 245.59
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 2435.85,
+    "fin": 2437.93,
+    "src_ini": 253.13,
+    "src_fin": 255.21,
+    "zoom": "punch"
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 2439.4,
+    "fin": 2442.54,
+    "src_ini": 256.01,
+    "src_fin": 259.15,
+    "zoom": "golpe"
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 2443.54,
+    "fin": 2448.72,
+    "src_ini": 259.95,
+    "src_fin": 265.13
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 2448.72,
+    "fin": 2456.48,
+    "src_ini": 351.63,
+    "src_fin": 359.39,
+    "zoom": "punch"
+   },
+   {
+    "cam": "G",
+    "archivo": "http://127.0.0.1:8765/110mTARhv4Xi7CBDjpDudFpfCQ4CoOGnU",
+    "ini": 2456.48,
+    "fin": 2457.96,
+    "src_ini": 30.94,
+    "src_fin": 32.42,
+    "zoom": "cara"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 2487.86,
+    "fin": 2496.75,
+    "src_ini": 1596.86,
+    "src_fin": 1605.75,
+    "zoom": "golpe"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 2636.06,
+    "fin": 2640.98,
+    "src_ini": 1745.06,
+    "src_fin": 1749.98
+   },
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 2642.76,
+    "fin": 2646.55,
+    "src_ini": 1751.76,
+    "src_fin": 1755.55,
+    "zoom": "golpe"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 2656.76,
+    "fin": 2662.9,
+    "src_ini": 360.19,
+    "src_fin": 366.33
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 2664.26,
+    "fin": 2673.22,
+    "src_ini": 367.13,
+    "src_fin": 376.09,
+    "zoom": "punch"
+   },
+   {
+    "cam": "I",
+    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "ini": 2673.22,
+    "fin": 2680.28,
+    "src_ini": 376.89,
+    "src_fin": 383.95
+   },
+   {
+    "cam": "G",
+    "archivo": "http://127.0.0.1:8765/110mTARhv4Xi7CBDjpDudFpfCQ4CoOGnU",
+    "ini": 2680.28,
+    "fin": 2688.9,
+    "src_ini": 381.84,
+    "src_fin": 390.46,
+    "zoom": "cara"
+   },
+   {
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "ini": 2688.9,
+    "fin": 2690.3,
+    "src_ini": 1797.9,
+    "src_fin": 1799.3,
+    "zoom": "punch"
+   }
+  ]
+ }
+]
