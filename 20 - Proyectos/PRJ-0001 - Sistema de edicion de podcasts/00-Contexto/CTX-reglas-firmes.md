@@ -31,6 +31,9 @@ resumen: "Reglas firmes de Santi para B-Fun (14–15 dic 2026) y las de 369 que 
 | 10 | **Calidad de podcast internacional viral; inspiración manosfera.** Investigar en internet antes de construir ([[CTX-referentes]]). | 15 dic 05:04Z |
 | 11 | **Lo aprendido es el valor de 369 en el tiempo:** todo lo que se construye queda **replicable** y cada funcionalidad se documenta como **reutilizable** (por ejemplo, clasificar video según su texto) en [[CTX-capacidades-reutilizables]]. | 15 dic 05:27Z |
 | 12 | **La bóveda del proyecto es el entregable del día** y el registro del aprendizaje. Vive en el repo `369works/bfun`. | 15 dic 05:27Z |
+- **Zoom en dos velocidades (15 dic):** golpe rápido (0,3 s) solo para captar una emoción puntual; para dar espacio a quien habla, acercamiento lento de varios segundos, subpíxel y probado cuadro a cuadro.
+- **Aire al final (15 dic):** dejar 0,3–0,6 s después de la última palabra de cada corte; nunca cortar una respiración ni el final de una frase.
+- **El diseño se ve en la entrega (15 dic):** la versión subtitulada lleva el estilo B FUN (`subtitulos.py --estilo bfun`) y es la que se entrega primero.
 
 ## Reglas de 369 que aplican aquí (vienen de la bóveda de Instagram)
 
