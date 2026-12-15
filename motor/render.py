@@ -57,6 +57,8 @@ for e in json.load(open(a.edl)):
         else:
             raise SystemExit(f"plano incompleto: {p['cam']} {p['src_ini']}–{p['src_fin']} ({r.stdout.strip()} de {n} cuadros)")
         lista.append(f)
+    for x, y in zip(e["planos"], e["planos"][1:]):   # el audio va por segmento: un hueco entre planos desfasa la imagen
+        if abs(y["ini"] - x["fin"]) > 0.02: raise SystemExit(f"hueco entre planos {x['fin']}–{y['ini']}: ciérralo (pulir_edl.py)")
     t_audio.append((e["planos"][0]["ini"], e["planos"][-1]["fin"]))
 open(os.path.join(tmp, "l.txt"), "w").write("".join(f"file '{x}'\n" for x in lista))
 af = "".join(f"[0:a]atrim={s}:{f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={f - s - 0.02:.3f}:d=0.02[a{i}];"

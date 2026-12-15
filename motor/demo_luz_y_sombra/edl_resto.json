@@ -63,9 +63,9 @@
     "cam": "M",
     "archivo": "http://127.0.0.1:8765/1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU",
     "ini": 97.05,
-    "fin": 100.83,
+    "fin": 101.83,
     "src_ini": 97.05,
-    "src_fin": 100.83
+    "src_fin": 101.83
    },
    {
     "cam": "M",
@@ -291,8 +291,7 @@
     "ini": 1547.35,
     "fin": 1556.07,
     "src_ini": 158.63,
-    "src_fin": 167.35,
-    "zoom": "golpe"
+    "src_fin": 167.35
    },
    {
     "cam": "G",
@@ -316,26 +315,26 @@
     "cam": "I",
     "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
     "ini": 1562.33,
-    "fin": 1565.73,
+    "fin": 1565.47,
     "src_ini": 91.89,
-    "src_fin": 95.29
+    "src_fin": 95.03
    },
    {
     "cam": "M9",
     "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
     "ini": 1565.47,
-    "fin": 1566.31,
+    "fin": 1567.19,
     "src_ini": 674.47,
-    "src_fin": 675.31,
+    "src_fin": 676.19,
     "zoom": "golpe"
    },
    {
     "cam": "I",
     "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
     "ini": 1567.19,
-    "fin": 1574.67,
+    "fin": 1574.47,
     "src_ini": 128.73,
-    "src_fin": 136.21
+    "src_fin": 136.01
    },
    {
     "cam": "M9",
@@ -364,8 +363,7 @@
     "ini": 1892.87,
     "fin": 1899.81,
     "src_ini": 177.71,
-    "src_fin": 184.65,
-    "zoom": "golpe"
+    "src_fin": 184.65
    },
    {
     "cam": "M9",
@@ -413,18 +411,18 @@
     "cam": "I",
     "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
     "ini": 2435.85,
-    "fin": 2437.93,
+    "fin": 2439.4,
     "src_ini": 253.13,
-    "src_fin": 255.21,
+    "src_fin": 256.68,
     "zoom": "punch"
    },
    {
     "cam": "I",
     "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
     "ini": 2439.4,
-    "fin": 2442.54,
+    "fin": 2443.54,
     "src_ini": 256.01,
-    "src_fin": 259.15,
+    "src_fin": 260.15,
     "zoom": "golpe"
    },
    {
@@ -474,9 +472,9 @@
     "cam": "M9",
     "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
     "ini": 2636.06,
-    "fin": 2640.98,
+    "fin": 2642.76,
     "src_ini": 1745.06,
-    "src_fin": 1749.98
+    "src_fin": 1751.76
    },
    {
     "cam": "M9",
@@ -495,9 +493,9 @@
     "cam": "I",
     "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
     "ini": 2656.76,
-    "fin": 2662.9,
+    "fin": 2664.26,
     "src_ini": 360.19,
-    "src_fin": 366.33
+    "src_fin": 367.69
    },
    {
     "cam": "I",

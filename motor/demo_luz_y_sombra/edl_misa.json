@@ -45,8 +45,7 @@
     "ini": 284.93,
     "fin": 287.3,
     "src_ini": 283.86,
-    "src_fin": 286.23,
-    "zoom": "golpe"
+    "src_fin": 286.23
    }
   ]
  },
@@ -116,7 +115,7 @@
     "fin": 251.15,
     "src_ini": 249.51,
     "src_fin": 251.15,
-    "zoom": "golpe"
+    "zoom": "punch"
    },
    {
     "cam": "I",
