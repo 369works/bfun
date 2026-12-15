@@ -40,7 +40,8 @@ for e in json.load(open(a.edl)):
                             "-preset", "fast", "-pix_fmt", "yuv420p", f], check=False)
             r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries",
                                 "stream=nb_read_frames", "-of", "csv=p=0", f], capture_output=True, text=True)
-            if r.stdout.strip().isdigit() and int(r.stdout.strip()) >= n - 1: break
+            k = r.stdout.strip().split(",")[0].strip()  # ffprobe puede añadir campos extra (p. ej. iPhone: «52,»)
+            if k.isdigit() and int(k) >= n - 1: break
         else:
             raise SystemExit(f"plano incompleto: {p['cam']} {p['src_ini']}–{p['src_fin']} ({r.stdout.strip()} de {n} cuadros)")
         lista.append(f)
