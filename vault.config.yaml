@@ -1,0 +1,130 @@
+# ============================================================
+# vault.config.yaml — Manifiesto de la bóveda B-Fun (Babel)
+# ------------------------------------------------------------
+# Parametriza scripts/validate.py (idéntico en todas las bóvedas
+# de cliente de 369 Works; lo que cambia entre bóvedas es este
+# manifiesto). Generado desde 369w-vault-template.
+# ============================================================
+
+vault:
+  name: "369w-vault-bfun"
+  # Convención de nombre: 369w-vault-<nombre-cliente> (minúsculas, dígitos y guiones, sin tildes).
+  name_pattern: '^369w-vault-[a-z0-9]+(-[a-z0-9]+)*$'
+  client_name: "B-Fun (Babel)"
+  scope: "client"
+  language: "es"
+
+uid:
+  pattern: '^\d{8}-\d{4}$'
+  required: true
+  unique: true
+
+projects:
+  prefixes: ["PRJ"]
+  pid_pattern: '^PRJ-\d{4}$'
+  index_note: "20 - Proyectos/_Indice.md"
+
+frontmatter:
+  # Solo se exime lo que por diseño no lleva el frontmatter canónico.
+  no_validar:
+    - "90 - Sistema/Plantillas/**"
+    - "AGENTS.md"
+    - "CLAUDE.md"
+    - "README.md"
+    - "90 - Sistema/_Salud del vault.md"
+    - ".claude/**"
+    - "motor/**"
+
+  required: [uid, type, status, created, updated, tags]
+
+  # Orden canónico de las claves del frontmatter. Las claves que no figuren aquí
+  # van después de todas las listadas. Ver 90 - Sistema/Convenciones.md.
+  order:
+    level: error
+    fields:
+      - uid
+      - type
+      - status
+      - created
+      - updated
+      - tags
+      - client
+      - confidentiality
+      - pid
+      - decision_status
+      - supersedes
+      - superseded_by
+      - rev
+      - decided_in
+      - opened
+      - closed
+      - last_reviewed
+      - origen
+      - resumen
+
+  enums:
+    type: [note, source, project, meeting, decision, component, risk, blocker, compliance, runbook, journal, context, layer, phase, module, client-profile]
+    status: [draft, active, review, closed, archived, obsolete, superseded]
+    decision_status: [proposed, accepted, rejected, deprecated, superseded]
+
+  conditional:
+    - path: "20 - Proyectos/"
+      applies_to_type: decision
+      required: [decision_status, supersedes, superseded_by, rev]
+    - path: "20 - Proyectos/"
+      applies_to_type: component
+      required: [pid, decided_in]
+    - path: "20 - Proyectos/"
+      applies_to_type: risk
+      required: [pid, opened, closed]
+    - path: "20 - Proyectos/"
+      applies_to_type: blocker
+      required: [pid, opened, closed]
+    - path: "20 - Proyectos/"
+      applies_to_type: runbook
+      required: [last_reviewed]
+
+  confidentiality:
+    required: true
+    field: "confidentiality"
+    values: [personal, internal, client, public]
+
+  verification:
+    enabled: false
+    verified_requires_sources: false
+    mature_requires_verified: false
+    required_section: ""
+    scope_path: ""
+
+  never_delete_fields: [uid, type, created]
+
+filenames:
+  forbid_accents: true
+  forbid_chars: '[<>:"|?*#^\[\]]'
+  exclude: ["99 - Adjuntos/**", ".obsidian/**", ".trash/**", "_ref/**", "docs/**", ".superpowers/**", ".claude/**", "motor/**"]
+
+structure:
+  required_folders:
+    - "00 - Bandeja"
+    - "10 - Cliente"
+    - "20 - Proyectos"
+    - "30 - Decisiones"
+    - "40 - Operacion"
+    - "90 - Sistema"
+  required_files: ["README.md", "AGENTS.md", "CLAUDE.md", "HOME.md"]
+  repeatable_filenames: ["AGENTS.md", "CLAUDE.md", "_MOC*.md", "_Indice*.md", "_Tablero WIP.md", "_index.md"]
+  duplicate_id_field: ""
+  # Toda carpeta dentro de un PRJ con notas de contenido necesita su _index.md.
+  index_required_paths: ["20 - Proyectos/PRJ-"]
+  index_patterns: ["_index.md", "PRJ-????.md"]
+  index_min_notes: 1
+
+links:
+  check_broken_wikilinks: true
+  required_related_section: "## 🔗 Relacionado"
+  related_section_scope: [note, project, meeting, component, decision, risk, blocker, compliance, runbook, journal, context, layer, phase, module, client-profile]
+  exclude: ["00 - Bandeja/**", "90 - Sistema/Plantillas/**", "90 - Sistema/_Salud del vault.md", ".obsidian/**", ".claude/**", "motor/**"]
+
+report:
+  health_note: "90 - Sistema/_Salud del vault.md"
+  fail_on: [error]

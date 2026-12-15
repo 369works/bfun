@@ -1,0 +1,54 @@
+---
+uid: "20261215-0207"
+type: context
+status: active
+created: "2026-12-15"
+updated: "2026-12-15"
+tags: [reglas, firme, santi]
+client: "B-Fun (Babel)"
+confidentiality: client
+pid: "PRJ-0001"
+resumen: "Reglas firmes de Santi para B-Fun (14–15 dic 2026) y las de 369 que aplican. Toda sesión las lee ANTES de cualquier paso."
+---
+
+# CTX-reglas-firmes — Leer antes de cualquier paso
+
+> Toda sesión (Claude, n8n, otra cuenta, un editor humano) lee esta nota antes de empezar. Si dos reglas chocan, vale la decisión más reciente de Santi y la nota vieja se corrige el mismo día. Si algo no está aquí ni en la bóveda, **se pregunta a Santi; no se improvisa**.
+
+## Reglas de B-Fun (Santi)
+
+| # | Regla | Fecha |
+|---|---|---|
+| 1 | **La dirección creativa de los PDFs manda** sobre los intros actuales y sobre gustos propios. Firma sin «Por Babel» ([[CTX-direccion-creativa]]). | 14 dic |
+| 2 | **El editor no puede mostrar solo a quien habla.** La toma se elige también por reacciones y microexpresiones del que escucha. | 14 dic |
+| 3 | **Dos workflows, no uno:** NARRATIVO → capítulo de 4–5 min con hilo argumental narrativo y visual cohesivo ([[MOD-2-workflow-narrativo]]); POLÉMICO → viral de 20–45 s de una polémica puntual, creativo, dopamínico, con **zoom-ins** y **cámaras rápidas** ([[MOD-3-workflow-polemico]]). | 15 dic 05:01–05:03Z |
+| 4 | **Clasificar los momentos por tipo de polémica:** religioso, ideológico, controversial, emocional, sentimental, intelectual profundo, etc. «Todas las clasificaciones que nos sirvan para después sacar los demos». | 15 dic 05:01Z |
+| 5 | **Transcripción tremendamente eficiente:** sacar **solo el audio** desde Drive y **relacionar los textos** entre cámaras ([[ADR-0001-solo-audio-desde-drive]]). | 15 dic 04:59Z |
+| 6 | **Predecir desde el texto y el ritmo del audio**, no cuadro a cuadro. Las pausas, la reflexión y la voz que cambia marcan lo emocional; **las caras se miden solo en los candidatos** ([[ADR-0002-caras-solo-en-candidatos]]). | 15 dic 05:07Z |
+| 7 | **El fin del sistema:** «predecir los mejores momentos y el hilo narrativo de la historia para hacer ver bien a las personas, hacer ver bien la edición y dar un contenido interesante, al punto y bien editado». | 15 dic 05:08Z |
+| 8 | **El hilo narrativo es la verdad:** antes de decidir subir más cámaras o cambiar el plan, se mira el hilo narrativo del podcast. | 15 dic 05:06Z |
+| 9 | **Es un demo, sin overkill.** Lo renderiza nuestro sistema. Quedan para después el XML de Premiere, la compuerta humana, la calibración y el aprendizaje ([[ADR-0003-demo-render-propio]]). | 15 dic 05:10Z |
+| 10 | **Calidad de podcast internacional viral; inspiración manosfera.** Investigar en internet antes de construir ([[CTX-referentes]]). | 15 dic 05:04Z |
+| 11 | **Lo aprendido es el valor de 369 en el tiempo:** todo lo que se construye queda **replicable** y cada funcionalidad se documenta como **reutilizable** (por ejemplo, clasificar video según su texto) en [[CTX-capacidades-reutilizables]]. | 15 dic 05:27Z |
+| 12 | **La bóveda del proyecto es el entregable del día** y el registro del aprendizaje. Vive en el repo `369works/bfun`. | 15 dic 05:27Z |
+
+## Reglas de 369 que aplican aquí (vienen de la bóveda de Instagram)
+
+- **Nada inventado:** toda decisión sale de la bóveda, de un archivo que funcionó o de un dato medido. Sin argumento verificado no hay decisión.
+- **Construir sobre lo construido:** partir de lo que ya funcionó (motor oficial de montaje, workflow EST de copiar estéticas, render.js con ancho y alto) y no definir parámetros de cero.
+- **Créditos = plata real.** Antes de generar con Higgsfield o ElevenLabs: cotizar en cr y USD (1 cr ≈ USD 0,056), mostrar los cuadros o el prompt final exactos y esperar el OK explícito de Santi. Una generación por prueba.
+- **La calidad va primero.** Nunca el atajo que ya se sabe que baja la calidad; si hacerlo bien toma más, decir cuánto.
+- **Export final** renderizado desde las fuentes, nunca escalando un archivo pequeño. Nada se publica sin el OK de Santi.
+- Responder siempre en español; frases completas, sin jerga.
+- **Commits sin `Co-Authored-By`** ni firmas de agente (regla de [[AGENTS]]).
+- Nunca escribir llaves, tokens ni contraseñas en el repo.
+
+## Reglas editoriales del cliente (resumen)
+
+No sacar frases de contexto para fabricar polémica · no inventar citas, cifras ni reacciones · no alterar voces · en sustancias, nada que promueva el consumo ([[COM-0001-sustancias-y-derechos]]) · que las personas **se vean bien**: frase completa, sin parpadeos a medias ni gestos raros, y el zoom da fuerza, nunca se burla.
+
+## 🔗 Relacionado
+
+- [[PRJ-0001]]
+- [[CTX-arquitectura]]
+- [[CTX-aprendizajes]]

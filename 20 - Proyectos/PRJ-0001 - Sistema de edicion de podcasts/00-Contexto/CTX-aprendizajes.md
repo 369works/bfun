@@ -1,0 +1,51 @@
+---
+uid: "20261215-0212"
+type: context
+status: active
+created: "2026-12-15"
+updated: "2026-12-15"
+tags: [aprendizajes, lecciones, replicable]
+client: "B-Fun (Babel)"
+confidentiality: client
+pid: "PRJ-0001"
+resumen: "Lo que aprendimos en B-Fun y que cambia cómo trabajamos la próxima vez: medido, con fecha y con la regla que deja."
+---
+
+# CTX-aprendizajes — Lo que aprendimos (y la regla que deja cada cosa)
+
+> Esta nota es el valor que queda del proyecto. Cada aprendizaje tiene **qué pasó**, **el dato** y **la regla** que se aplica desde ahora. Se suma una línea cada vez que algo funcione o falle. Los resultados del piloto están en [[CTX-resultados-piloto]].
+
+| # | Qué pasó | Dato | Regla que deja |
+|---|---|---|---|
+| A1 | Para transcribir no hace falta bajar los 4K: ffmpeg lee el audio directo desde la URL de Drive y descarta el video | 8 clips en 2 min, nada pesado en disco (frente a ~27 min solo de descarga para 3 cámaras de 1 h) | **Primero solo audio.** El video se baja después y solo en los segundos elegidos ([[ADR-0001-solo-audio-desde-drive]]) |
+| A2 | La primera carpeta parecía completa pero solo tenía 4 clips; el resto eran archivos «._» del Mac | Los «._» pesan 4 KB y no tienen video | **Antes de procesar, revisar el peso de cada archivo** y saltar los «._» (ya lo hace `ingesta.py`) |
+| A3 | El proyecto de Premiere del cliente dice exactamente qué clips forman el episodio | 24 clips: 6 GENERAL, 10 ITALO, 8 MEL | **Usar el `.prproj` como inventario** para saber qué falta subir |
+| A4 | «Un video por cámara» no cubrió todo el episodio | 3 cámaras solo 10 min; los otros 36,7 min solo en MEL | **Medir la cobertura de cada cámara antes de prometer cortes entre cámaras**; el hilo narrativo decide si hace falta subir más ([[BLK-0001-cobertura-camaras]]) |
+| A5 | Los relojes de dos iPhone no coinciden | Diferencias de varios segundos; `creation_time` tiene precisión de 1 s | Posición gruesa por la hora del archivo y ajuste fino por el audio en una ventana de ±8 s |
+| A6 | Analizar caras cuadro a cuadro en 3 cámaras de 1 h es caro y no hace falta | El texto y el ritmo del audio ya marcan los candidatos | **Caras solo en los candidatos**, unos segundos alrededor ([[ADR-0002-caras-solo-en-candidatos]]) |
+| A7 | Los servicios del mercado (Opus Clip, AutoPod, Eddie AI…) cortan por quién habla | Una prueba publicada de Opus Clip: 3 de 14 clips listos | Nuestra ventaja es **cortar a la reacción del que escucha** y explicar cada corte ([[CTX-referentes]]) |
+| A8 | Al proponer extras «pro» (XML de Premiere, compuerta, calibración, aprendizaje), Santi recortó el alcance | «Ahora es un demo, sin exagerar» | **En un demo: lo mínimo que muestra el valor.** Lo demás se ofrece como «después», en una línea ([[ADR-0003-demo-render-propio]]) |
+| A9 | El intro actual dice «By BABEL» y el PDF pide quitar «Por Babel» | Contradicción del cliente | **Cuando el material del cliente y su dirección creativa chocan, manda la dirección creativa** |
+| A10 | El PDF pide episodio de 10 min y nuggets de 15–30 s; Santi pide 4–5 min y 20–45 s | — | Se comprime la arquitectura del PDF en proporción y se deja la tabla de equivalencias ([[CTX-direccion-creativa]]) |
+| A11 | No encontramos un análisis serio publicado de cómo editan los clips de manosfera | Búsqueda del 14 dic | **Lo que no está medido se mide nosotros** con el workflow EST antes de copiar un estilo |
+
+| A12 | El mapa compacto (texto + ⟨pausa⟩ ⟨↑voz⟩ ⟨lento⟩) bastó para predecir el arco completo del episodio **sin mirar un solo cuadro** | Hilo de 14 bloques, guion de 4:40 en 17 piezas, 12 polémicas en 6 tipos ([[CTX-resultados-piloto]]) | **La regla 6 de Santi funciona:** texto y ritmo primero; las caras solo confirman |
+| A13 | Las pausas largas y el habla lenta caen justo donde alguien reflexiona o se emociona | 54 pausas > 1,5 s y 41 picos de voz agitada; los mejores planos de reacción están en esas marcas | Buscar los planos de reacción **en las pausas**, no al azar |
+| A14 | El reloj entre cámaras se cruzó por audio sin claqueta | Confianza de la correlación de envolventes: 3,9 a 4,6 | La sincronía por audio es suficiente con iPhones; claqueta solo si la confianza baja de 2,5 |
+| A15 | La huella de voz (ECAPA) **anclada al micrófono más cercano** separa bien a las personas cuando hay una sola cámara | Quedaron segmentos de voz sin asignar | Anclar siempre la diarización a un micrófono cercano; revisar a mano los segmentos sin asignar |
+| A16 | El oro del episodio cayó justo donde solo grabó una cámara, y esa cámara encuadra solo a la host | Italo habla 25 de esos 37 min y no aparece en cuadro | **Antes de grabar o de pedir material: cada persona necesita su propia cámara durante todo el episodio.** Para el demo, pedir solo las cámaras del tramo que el hilo narrativo marca |
+| A17 | Faster-whisper medium int8 con todos los núcleos fue más rápido que tiempo real; sacar el audio de 8 tomas (~7 GB) tomó 2 min 12 s | Medido el 15 dic | Una hora de podcast: transcrita en menos de una hora en CPU, sin servicios pagos |
+| A18 | Un episodio de conversación cómplice no trae desacuerdo abierto | 0 desacuerdos entre Mel e Italo | El viral polémico se apoya en **afirmaciones contundentes de una persona**; el debate lo pone el público con la pregunta final |
+| A19 | Drive respondió «Quota exceeded» en las 3 tomas largas por leer varias veces completo el enlace público | Bloqueo de unas 24 h por archivo | **Leer cada archivo de Drive una sola vez** (audio y tramos de video en la misma pasada) y guardarlo en disco. Si ya se bloqueó: hacer una copia del archivo o esperar ~24 h |
+
+## Pendiente de sumar al cerrar el demo
+
+- Qué tan bien coinciden los momentos elegidos con los que Santi considera los mejores.
+- Qué reglas de cámara funcionaron en el montaje y cuáles hubo que cambiar.
+- Qué faltó para que el capítulo y el viral quedaran «de podcast internacional».
+
+## 🔗 Relacionado
+
+- [[CTX-reglas-firmes]]
+- [[CTX-capacidades-reutilizables]]
+- [[2026-12-15-motor-y-dos-workflows]]
