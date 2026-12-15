@@ -1,0 +1,30 @@
+#!/bin/bash
+# Capítulo (cold open + firma de 5 s + resto) en el Mac, con capas de subtítulos y rótulos B FUN hechas en la nube.
+# Uso: bash capitulo_mac.sh /ruta/a/B-Fun → render_demo/final/capitulo_limpio.mp4 y capitulo_diseno.mp4
+set -e
+B="${1:-$HOME/Documents/B-Fun}"; H="$(cd "$(dirname "$0")" && pwd)"; O="$B/render_demo"; F="$O/final"; C="$H/capas"; mkdir -p "$F"
+[ -s "$O/master48.wav" ] || { echo "falta master48.wav: corre render_mac.sh primero"; exit 1; }
+python3 - "$B" "$H" "$O" <<'PY'
+import json, sys
+B, H, O = sys.argv[1:4]
+M = {"1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t": "IMG_5640.MOV", "110mTARhv4Xi7CBDjpDudFpfCQ4CoOGnU": "IMG_8554.MOV",
+     "1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU": "IMG_0007.MOV", "15b7CvDov5ntocFTzxRquxgnPy1FMBw3n": "IMG_0009.MOV"}
+for n in ["cold", "resto"]:
+    d = json.load(open(f"{H}/edl_{n}.json"))
+    for s in d:
+        for p in s["planos"]: p["archivo"] = f"{B}/{M[p['archivo'].split('/')[-1]]}"
+    json.dump(d, open(f"{O}/edl_{n}_local.json", "w"), indent=1)
+PY
+cd "$O"
+python3 "$H/../render.py" edl_cold_local.json --audio master48.wav --formato 16:9 --encuadre "$H/encuadre169.json" --out cold.mp4
+python3 "$H/../render.py" edl_resto_local.json --audio master48.wav --formato 16:9 --encuadre "$H/encuadre169.json" --out resto.mp4
+ENC=(-c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -r 30 -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart)
+sub() { ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v][1:v]overlay=eof_action=pass:format=auto[v]" -map "[v]" -map 0:a "${ENC[@]}" "$3"; }
+une() { local out="${@: -1}"; local n=$(($#-1)); local ins=(); local f=""; local i=0
+  for x in "${@:1:$n}"; do ins+=(-i "$x"); f+="[$i:v]setsar=1,fps=30,format=yuv420p[v$i];[$i:a]aresample=48000,aformat=channel_layouts=stereo[a$i];"; i=$((i+1)); done
+  for ((i=0;i<n;i++)); do f+="[v$i][a$i]"; done; f+="concat=n=$n:v=1:a=1[v][a]"
+  ffmpeg -v error -y "${ins[@]}" -filter_complex "$f" -map "[v]" -map "[a]" "${ENC[@]}" "$out"; }
+sub cold.mp4 "$C/cold_v.mov" _cold_sub.mp4; sub resto.mp4 "$C/resto_v.mov" _resto_sub.mp4
+une cold.mp4 "$C/firma5_169.mp4" resto.mp4 "$F/capitulo_limpio.mp4"
+une _cold_sub.mp4 "$C/firma5_169.mp4" _resto_sub.mp4 "$F/capitulo_diseno.mp4"; rm -f _cold_sub.mp4 _resto_sub.mp4
+for f in "$F/capitulo_limpio.mp4" "$F/capitulo_diseno.mp4"; do echo "$(basename "$f") video $(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$f") audio $(ffprobe -v error -select_streams a -show_entries stream=duration -of csv=p=0 "$f")"; done

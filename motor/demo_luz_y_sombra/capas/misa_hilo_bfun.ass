@@ -1,0 +1,127 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Inter ExtraBold,78,&H00EAF1F6,&H00EAF1F6,&H1A2B2313,&H1A2B2313,0,0,0,0,100,100,0,0,3,16,0,2,60,60,768,1
+Style: N,Inter Bold,38,&H00C6D99A,&H00C6D99A,&H1A2B2313,&H1A2B2313,0,0,0,0,100,100,3,0,3,11,0,2,60,60,898,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.08,0:00:02.68,N,,0,0,0,,ÍTALO · INVITADO
+Dialogue: 0,0:00:00.08,0:00:00.24,S,,0,0,0,,En la doctrina
+Dialogue: 0,0:00:00.24,0:00:00.44,S,,0,0,0,,En la doctrina
+Dialogue: 0,0:00:00.44,0:00:00.66,S,,0,0,0,,En la doctrina
+Dialogue: 0,0:00:00.66,0:00:01.36,S,,0,0,0,,religiosa
+Dialogue: 0,0:00:01.41,0:00:01.84,S,,0,0,0,,católica siempre me
+Dialogue: 0,0:00:01.84,0:00:02.28,S,,0,0,0,,católica siempre me
+Dialogue: 0,0:00:02.28,0:00:02.48,S,,0,0,0,,católica siempre me
+Dialogue: 0,0:00:02.48,0:00:02.62,S,,0,0,0,,eso resaltaba un
+Dialogue: 0,0:00:02.62,0:00:03.04,S,,0,0,0,,eso resaltaba un
+Dialogue: 0,0:00:03.04,0:00:03.18,S,,0,0,0,,eso resaltaba un
+Dialogue: 0,0:00:03.18,0:00:03.52,S,,0,0,0,,poquito porque había
+Dialogue: 0,0:00:03.52,0:00:04.64,S,,0,0,0,,poquito porque había
+Dialogue: 0,0:00:04.64,0:00:04.92,S,,0,0,0,,poquito porque había
+Dialogue: 0,0:00:04.92,0:00:05.18,S,,0,0,0,,mucho {\c&H8CC4E9&\fscx110\fscy110}miedo{\r} en
+Dialogue: 0,0:00:05.18,0:00:05.52,S,,0,0,0,,mucho {\c&H8CC4E9&\fscx110\fscy110}miedo{\r} en
+Dialogue: 0,0:00:05.52,0:00:05.72,S,,0,0,0,,mucho {\c&H8CC4E9&\fscx110\fscy110}miedo{\r} en
+Dialogue: 0,0:00:05.72,0:00:05.90,S,,0,0,0,,medio de todo
+Dialogue: 0,0:00:05.90,0:00:06.08,S,,0,0,0,,medio de todo
+Dialogue: 0,0:00:06.08,0:00:06.24,S,,0,0,0,,medio de todo
+Dialogue: 0,0:00:06.72,0:00:06.92,S,,0,0,0,,algunas veces cuando
+Dialogue: 0,0:00:06.92,0:00:07.64,S,,0,0,0,,algunas veces cuando
+Dialogue: 0,0:00:07.64,0:00:08.02,S,,0,0,0,,algunas veces cuando
+Dialogue: 0,0:00:08.02,0:00:08.18,S,,0,0,0,,iba a la
+Dialogue: 0,0:00:08.18,0:00:08.28,S,,0,0,0,,iba a la
+Dialogue: 0,0:00:08.28,0:00:08.38,S,,0,0,0,,iba a la
+Dialogue: 0,0:00:08.38,0:00:08.76,S,,0,0,0,,iglesia y escuchaba
+Dialogue: 0,0:00:08.76,0:00:08.94,S,,0,0,0,,iglesia y escuchaba
+Dialogue: 0,0:00:08.94,0:00:09.26,S,,0,0,0,,iglesia y escuchaba
+Dialogue: 0,0:00:09.26,0:00:09.36,S,,0,0,0,,el sermón
+Dialogue: 0,0:00:09.36,0:00:10.32,S,,0,0,0,,el sermón
+Dialogue: 0,0:00:10.34,0:00:10.42,S,,0,0,0,,pues que ahora
+Dialogue: 0,0:00:10.42,0:00:10.52,S,,0,0,0,,pues que ahora
+Dialogue: 0,0:00:10.52,0:00:10.60,S,,0,0,0,,pues que ahora
+Dialogue: 0,0:00:10.60,0:00:10.82,S,,0,0,0,,había {\c&H8CC4E9&\fscx110\fscy110}juicio{\r}
+Dialogue: 0,0:00:10.82,0:00:11.60,S,,0,0,0,,había {\c&H8CC4E9&\fscx110\fscy110}juicio{\r}
+Dialogue: 0,0:00:11.60,0:00:11.66,S,,0,0,0,,había más separación
+Dialogue: 0,0:00:11.66,0:00:11.86,S,,0,0,0,,había más separación
+Dialogue: 0,0:00:11.86,0:00:12.68,S,,0,0,0,,había más separación
+Dialogue: 0,0:00:13.16,0:00:13.16,S,,0,0,0,,como que siempre
+Dialogue: 0,0:00:13.16,0:00:13.40,S,,0,0,0,,como que siempre
+Dialogue: 0,0:00:13.40,0:00:13.68,S,,0,0,0,,como que siempre
+Dialogue: 0,0:00:13.68,0:00:14.36,S,,0,0,0,,había como una
+Dialogue: 0,0:00:14.36,0:00:14.70,S,,0,0,0,,había como una
+Dialogue: 0,0:00:14.70,0:00:14.86,S,,0,0,0,,había como una
+Dialogue: 0,0:00:14.86,0:00:15.48,S,,0,0,0,,{\c&H8CC4E9&\fscx110\fscy110}condena{\r}
+Dialogue: 0,0:00:15.48,0:00:15.58,S,,0,0,0,,¿no?
+Dialogue: 0,0:00:15.58,0:00:15.66,S,,0,0,0,,del {\c&H8CC4E9&\fscx110\fscy110}pecado{\r}
+Dialogue: 0,0:00:15.66,0:00:16.12,S,,0,0,0,,del {\c&H8CC4E9&\fscx110\fscy110}pecado{\r}
+Dialogue: 0,0:00:16.34,0:00:16.88,S,,0,0,0,,cuando uno es
+Dialogue: 0,0:00:16.88,0:00:17.00,S,,0,0,0,,cuando uno es
+Dialogue: 0,0:00:17.00,0:00:17.14,S,,0,0,0,,cuando uno es
+Dialogue: 0,0:00:17.14,0:00:17.52,S,,0,0,0,,pequeñito uno es
+Dialogue: 0,0:00:17.52,0:00:17.66,S,,0,0,0,,pequeñito uno es
+Dialogue: 0,0:00:17.66,0:00:18.48,S,,0,0,0,,pequeñito uno es
+Dialogue: 0,0:00:18.48,0:00:18.72,S,,0,0,0,,muy vulnerable
+Dialogue: 0,0:00:18.72,0:00:19.16,S,,0,0,0,,muy vulnerable
+Dialogue: 0,0:00:19.41,0:00:19.49,S,,0,0,0,,me encantaba leerme
+Dialogue: 0,0:00:19.49,0:00:19.83,S,,0,0,0,,me encantaba leerme
+Dialogue: 0,0:00:19.83,0:00:20.05,S,,0,0,0,,me encantaba leerme
+Dialogue: 0,0:00:20.05,0:00:20.21,S,,0,0,0,,El {\c&H8CC4E9&\fscx110\fscy110}Apocalipsis{\r} porque
+Dialogue: 0,0:00:20.21,0:00:20.91,S,,0,0,0,,El {\c&H8CC4E9&\fscx110\fscy110}Apocalipsis{\r} porque
+Dialogue: 0,0:00:20.91,0:00:21.21,S,,0,0,0,,El {\c&H8CC4E9&\fscx110\fscy110}Apocalipsis{\r} porque
+Dialogue: 0,0:00:21.21,0:00:21.55,S,,0,0,0,,es un texto
+Dialogue: 0,0:00:21.55,0:00:21.79,S,,0,0,0,,es un texto
+Dialogue: 0,0:00:21.79,0:00:22.01,S,,0,0,0,,es un texto
+Dialogue: 0,0:00:22.01,0:00:22.19,S,,0,0,0,,que para uno
+Dialogue: 0,0:00:22.19,0:00:22.41,S,,0,0,0,,que para uno
+Dialogue: 0,0:00:22.41,0:00:22.63,S,,0,0,0,,que para uno
+Dialogue: 0,0:00:22.63,0:00:22.81,S,,0,0,0,,siendo niño es
+Dialogue: 0,0:00:22.81,0:00:23.29,S,,0,0,0,,siendo niño es
+Dialogue: 0,0:00:23.29,0:00:23.79,S,,0,0,0,,siendo niño es
+Dialogue: 0,0:00:23.79,0:00:24.07,S,,0,0,0,,un cuento rarísimo
+Dialogue: 0,0:00:24.07,0:00:25.47,S,,0,0,0,,un cuento rarísimo
+Dialogue: 0,0:00:25.47,0:00:26.09,S,,0,0,0,,un cuento rarísimo
+Dialogue: 0,0:00:26.09,0:00:26.27,S,,0,0,0,,donde hay bolas
+Dialogue: 0,0:00:26.27,0:00:26.45,S,,0,0,0,,donde hay bolas
+Dialogue: 0,0:00:26.45,0:00:26.71,S,,0,0,0,,donde hay bolas
+Dialogue: 0,0:00:26.71,0:00:26.93,S,,0,0,0,,de {\c&H8CC4E9&\fscx110\fscy110}fuego{\r} y
+Dialogue: 0,0:00:26.93,0:00:27.27,S,,0,0,0,,de {\c&H8CC4E9&\fscx110\fscy110}fuego{\r} y
+Dialogue: 0,0:00:27.27,0:00:27.45,S,,0,0,0,,de {\c&H8CC4E9&\fscx110\fscy110}fuego{\r} y
+Dialogue: 0,0:00:27.45,0:00:27.63,S,,0,0,0,,ahí están los
+Dialogue: 0,0:00:27.63,0:00:27.69,S,,0,0,0,,ahí están los
+Dialogue: 0,0:00:27.69,0:00:27.83,S,,0,0,0,,ahí están los
+Dialogue: 0,0:00:27.83,0:00:28.01,S,,0,0,0,,cuatro caballeros
+Dialogue: 0,0:00:28.01,0:00:28.43,S,,0,0,0,,cuatro caballeros
+Dialogue: 0,0:00:28.89,0:00:29.03,S,,0,0,0,,Y sí
+Dialogue: 0,0:00:29.03,0:00:29.19,S,,0,0,0,,Y sí
+Dialogue: 0,0:00:29.19,0:00:29.37,S,,0,0,0,,esa {\c&H8CC4E9&\fscx110\fscy110}condena{\r} al
+Dialogue: 0,0:00:29.37,0:00:29.75,S,,0,0,0,,esa {\c&H8CC4E9&\fscx110\fscy110}condena{\r} al
+Dialogue: 0,0:00:29.75,0:00:29.85,S,,0,0,0,,esa {\c&H8CC4E9&\fscx110\fscy110}condena{\r} al
+Dialogue: 0,0:00:29.85,0:00:30.29,S,,0,0,0,,{\c&H8CC4E9&\fscx110\fscy110}pecado{\r}
+Dialogue: 0,0:00:30.29,0:00:30.37,S,,0,0,0,,a la {\c&H8CC4E9&\fscx110\fscy110}sombra{\r}
+Dialogue: 0,0:00:30.37,0:00:30.55,S,,0,0,0,,a la {\c&H8CC4E9&\fscx110\fscy110}sombra{\r}
+Dialogue: 0,0:00:30.55,0:00:31.25,S,,0,0,0,,a la {\c&H8CC4E9&\fscx110\fscy110}sombra{\r}
+Dialogue: 0,0:00:31.25,0:00:31.49,S,,0,0,0,,al cuerpo también
+Dialogue: 0,0:00:31.49,0:00:31.89,S,,0,0,0,,al cuerpo también
+Dialogue: 0,0:00:31.89,0:00:32.91,S,,0,0,0,,al cuerpo también
+Dialogue: 1,0:00:32.95,0:00:35.55,N,,0,0,0,,MEL · HOST
+Dialogue: 0,0:00:32.95,0:00:33.35,S,,0,0,0,,{\c&HC6D99A&}El {\c&H8CC4E9&\fscx110\fscy110}pecado{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:33.35,0:00:34.37,S,,0,0,0,,{\c&HC6D99A&}El {\c&H8CC4E9&\fscx110\fscy110}pecado{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:35.05,0:00:35.33,S,,0,0,0,,{\c&HC6D99A&}la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:35.33,0:00:36.11,S,,0,0,0,,{\c&HC6D99A&}la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:36.83,0:00:37.07,S,,0,0,0,,{\c&HC6D99A&}la {\c&H8CC4E9&\fscx110\fscy110}sombra{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:37.07,0:00:37.82,S,,0,0,0,,{\c&HC6D99A&}la {\c&H8CC4E9&\fscx110\fscy110}sombra{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:37.82,0:00:38.37,S,,0,0,0,,{\c&HC6D99A&}porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:38.37,0:00:38.83,S,,0,0,0,,{\c&HC6D99A&}porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:38.83,0:00:38.91,S,,0,0,0,,{\c&HC6D99A&}porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:38.91,0:00:39.13,S,,0,0,0,,{\c&HC6D99A&}no puede coexistir
+Dialogue: 0,0:00:39.13,0:00:39.27,S,,0,0,0,,{\c&HC6D99A&}no puede coexistir
+Dialogue: 0,0:00:39.27,0:00:39.79,S,,0,0,0,,{\c&HC6D99A&}no puede coexistir
+Dialogue: 0,0:00:39.79,0:00:39.91,S,,0,0,0,,{\c&HC6D99A&}sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:39.91,0:00:40.07,S,,0,0,0,,{\c&HC6D99A&}sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:40.07,0:00:40.54,S,,0,0,0,,{\c&HC6D99A&}sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
