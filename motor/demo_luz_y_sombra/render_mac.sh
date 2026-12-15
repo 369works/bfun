@@ -28,7 +28,3 @@ python3 "$R" edl_resto.json --audio master48.wav --formato 16:9 --encuadre "$H/e
 for f in misa_limpio ceremonias_limpio cold resto; do
   echo "$f video $(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 $f.mp4) audio $(ffprobe -v error -select_streams a -show_entries stream=duration -of csv=p=0 $f.mp4) $(du -m $f.mp4 | cut -f1) MB"
 done
-# 3) devolver los 4 videos limpios como borrador de release privado del repo (subtítulos y firma se agregan en la nube)
-gh release create "demo-luz-y-sombra-$(date +%m%d%H%M)" --repo 369works/bfun --draft --title "Demo Luz y Sombra (limpios)" \
-  --notes "Render local sin subtitulos ni firma" misa_limpio.mp4 ceremonias_limpio.mp4 cold.mp4 resto.mp4
-echo "SUBIDO"
