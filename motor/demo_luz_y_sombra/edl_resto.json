@@ -40,7 +40,7 @@
     "fin": 51.43,
     "src_ini": 47.22,
     "src_fin": 51.43,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "G",
@@ -108,7 +108,8 @@
     "ini": 110.27,
     "fin": 114.76,
     "src_ini": 110.27,
-    "src_fin": 114.76
+    "src_fin": 114.76,
+    "zoom": "push-in"
    }
   ]
  },
@@ -168,7 +169,8 @@
     "ini": 223.81,
     "fin": 227.93,
     "src_ini": 222.74,
-    "src_fin": 226.86
+    "src_fin": 226.86,
+    "zoom": "push-in"
    },
    {
     "cam": "M",
@@ -176,8 +178,7 @@
     "ini": 227.93,
     "fin": 231.77,
     "src_ini": 227.93,
-    "src_fin": 231.77,
-    "zoom": "punch"
+    "src_fin": 231.77
    },
    {
     "cam": "I",
@@ -186,7 +187,7 @@
     "fin": 235.79,
     "src_ini": 230.7,
     "src_fin": 234.72,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "G",
@@ -207,7 +208,7 @@
     "fin": 251.4,
     "src_ini": 249.46,
     "src_fin": 251.4,
-    "zoom": "cara"
+    "zoom": "cara-in"
    }
   ]
  },
@@ -220,7 +221,7 @@
     "fin": 1000.62,
     "src_ini": 22.92,
     "src_fin": 26.8,
-    "zoom": "cara"
+    "zoom": "cara-in"
    }
   ]
  },
@@ -233,7 +234,7 @@
     "fin": 1040.81,
     "src_ini": 27.6,
     "src_fin": 31.47,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "M9",
@@ -242,7 +243,7 @@
     "fin": 1044.65,
     "src_ini": 149.81,
     "src_fin": 153.65,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "I",
@@ -271,7 +272,7 @@
     "fin": 1475.38,
     "src_ini": 583.17,
     "src_fin": 584.38,
-    "zoom": "cara"
+    "zoom": "cara-in"
    }
   ]
  },
@@ -284,7 +285,7 @@
     "fin": 1486.11,
     "src_ini": 39.63,
     "src_fin": 43.44,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "M9",
@@ -293,7 +294,7 @@
     "fin": 1490.05,
     "src_ini": 595.11,
     "src_fin": 599.05,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "I",
@@ -301,7 +302,8 @@
     "ini": 1490.05,
     "fin": 1494.47,
     "src_ini": 55.03,
-    "src_fin": 59.45
+    "src_fin": 59.45,
+    "zoom": "push-in"
    },
    {
     "cam": "G",
@@ -318,7 +320,8 @@
     "ini": 1498.59,
     "fin": 1502.45,
     "src_ini": 82.13,
-    "src_fin": 85.99
+    "src_fin": 85.99,
+    "zoom": "punch"
    },
    {
     "cam": "I",
@@ -327,7 +330,7 @@
     "fin": 1506.29,
     "src_ini": 86.79,
     "src_fin": 90.63,
-    "zoom": "punch"
+    "zoom": "push-in"
    },
    {
     "cam": "G",
@@ -344,7 +347,8 @@
     "ini": 1510.11,
     "fin": 1514.25,
     "src_ini": 128.73,
-    "src_fin": 132.87
+    "src_fin": 132.87,
+    "zoom": "punch"
    },
    {
     "cam": "I",
@@ -352,7 +356,8 @@
     "ini": 1514.25,
     "fin": 1518.34,
     "src_ini": 158.63,
-    "src_fin": 162.72
+    "src_fin": 162.72,
+    "zoom": "push-in"
    }
   ]
  },
@@ -386,7 +391,7 @@
     "fin": 1542.21,
     "src_ini": 168.41,
     "src_fin": 172.22,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "I",
@@ -404,7 +409,7 @@
     "fin": 1550.39,
     "src_ini": 655.59,
     "src_fin": 659.39,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "G",
@@ -422,7 +427,7 @@
     "fin": 1558.33,
     "src_ini": 237.63,
     "src_fin": 241.53,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "I",
@@ -431,7 +436,7 @@
     "fin": 1562.39,
     "src_ini": 242.33,
     "src_fin": 246.39,
-    "zoom": "punch"
+    "zoom": "push-in"
    },
    {
     "cam": "G",
@@ -453,7 +458,7 @@
     "fin": 1888.99,
     "src_ini": 257.32,
     "src_fin": 262.19,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "M9",
@@ -462,7 +467,7 @@
     "fin": 1892.93,
     "src_ini": 997.99,
     "src_fin": 1001.93,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "I",
@@ -522,7 +527,7 @@
     "fin": 2442.59,
     "src_ini": 365.9,
     "src_fin": 369.08,
-    "zoom": "cara"
+    "zoom": "cara-in"
    }
   ]
  },
@@ -581,7 +586,7 @@
     "fin": 2497.25,
     "src_ini": 1600.8,
     "src_fin": 1606.25,
-    "zoom": "cara"
+    "zoom": "cara-in"
    }
   ]
  },
@@ -627,7 +632,8 @@
     "ini": 2680.34,
     "fin": 2684.16,
     "src_ini": 487.43,
-    "src_fin": 491.25
+    "src_fin": 491.25,
+    "zoom": "punch"
    },
    {
     "cam": "M9",
@@ -636,7 +642,7 @@
     "fin": 2688.68,
     "src_ini": 1793.16,
     "src_fin": 1797.68,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "G",
@@ -658,7 +664,7 @@
     "fin": 2585.78,
     "src_ini": 1690.71,
     "src_fin": 1694.78,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "M9",

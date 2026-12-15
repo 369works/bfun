@@ -53,8 +53,9 @@ def armar(piezas):
                     cam = "G" if nI % 3 == 2 else "I"
                     src = cutaway(f - i) - ID[cam][1]
                 if a >= 891 and cam == "G": z = "cara"               # GENERAL solo cerrado sobre Italo (el abierto muestra a Mel hablando)
-                elif clave and cam != "G": z = "cara"
-                else: z = [None, "punch"][j % 2] if cam != "G" else None
+                elif clave and cam != "G": z = "cara-in"          # frase polémica: primer plano con acercamiento suave
+                elif cam == "G": z = None
+                else: z = [None, "punch", "push-in"][j % 3] if f - i >= 3.0 else [None, "punch"][j % 2]
                 if z == prev.get(cam) and z is not None and not (a >= 891 and cam == "G"): z = None
                 prev[cam] = z
                 pl.append(plano(cam, i, f, src=src, zoom=z))

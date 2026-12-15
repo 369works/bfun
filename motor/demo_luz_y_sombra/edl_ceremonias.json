@@ -20,7 +20,8 @@
     "ini": 494.47,
     "fin": 498.95,
     "src_ini": 494.47,
-    "src_fin": 498.95
+    "src_fin": 498.95,
+    "zoom": "push-in"
    }
   ]
  },
@@ -65,7 +66,8 @@
     "ini": 550.19,
     "fin": 553.9,
     "src_ini": 549.12,
-    "src_fin": 552.83
+    "src_fin": 552.83,
+    "zoom": "push-in"
    }
   ]
  },
@@ -77,7 +79,8 @@
     "ini": 577.01,
     "fin": 580.29,
     "src_ini": 577.01,
-    "src_fin": 580.29
+    "src_fin": 580.29,
+    "zoom": "push-in"
    }
   ]
  },

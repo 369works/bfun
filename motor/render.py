@@ -27,16 +27,21 @@ for e in json.load(open(a.edl)):
         cx = enc.get(p["cam"], 0.5)
         r = "9/16" if a.formato == "9:16" else "16/9"
         # "cara": primer plano de expresión (1,4x en 16:9 desde 4K; en 9:16 se limita a 1,15x para no escalar hacia arriba)
-        zf = {"punch": 1.15, "cara": 1.4 if a.formato == "16:9" else 1.15}.get(p.get("zoom"), 1)
+        zoom = p.get("zoom"); suave = zoom in ("push-in", "cara-in", True)
+        zf = {"punch": 1.15, "cara": 1.4 if a.formato == "16:9" else 1.15}.get("cara" if zoom == "cara-in" else zoom, 1)
         cw, ch = f"min(iw\\,ih*{r})/{zf}", f"min(ih\\,iw/({r}))/{zf}"
         crop = f"crop={cw}:{ch}:max(0\\,min(iw-{cw}\\,iw*{cx}-{cw}/2)):(ih-{ch})*{0.3 if zf > 1 else 0.5}"
-        z = f",zoompan=z='1+0.08*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={a.fps}" if p.get("zoom") in ("push-in", True) else ""
+        # acercamiento suave SUBPÍXEL: perspective (interpolación cúbica) sobre el recorte en 4K, antes de reducir.
+        # No usar zoompan: redondea la posición a píxeles enteros y la toma tiembla (medido: 1,3 px de temblor vs 0,02).
+        Z = f"(1+{0.08 if a.formato == '16:9' else 0.05}*in/{max(n - 1, 1)})"
+        z = (f",perspective=x0='W/2-W/2/{Z}':y0='H/2-H/2/{Z}':x1='W/2+W/2/{Z}':y1='H/2-H/2/{Z}':"
+             f"x2='W/2-W/2/{Z}':y2='H/2+H/2/{Z}':x3='W/2+W/2/{Z}':y3='H/2+H/2/{Z}':interpolation=cubic:eval=frame") if suave else ""
         f = os.path.join(tmp, f"{len(lista):04d}.mp4")
         net = ["-ca_file", os.environ["BFUN_CA"]] if p["archivo"].startswith("http") and os.environ.get("BFUN_CA") else []
         for intento in range(4):  # por URL un tramo puede cortarse: se verifica que salgan todos los cuadros
             subprocess.run(["ffmpeg", "-v", "error", "-y", *net, "-ss", str(p["src_ini"]), "-i", p["archivo"],
                             "-frames:v", str(n), "-an", "-vf",
-                            f"fps={a.fps},{crop},scale={W}:{H}:flags=lanczos{z},setsar=1", "-c:v", "libx264", "-crf", "14",
+                            f"fps={a.fps},{crop}{z},scale={W}:{H}:flags=lanczos,setsar=1", "-c:v", "libx264", "-crf", "14",
                             "-preset", "fast", "-pix_fmt", "yuv420p", f], check=False)
             r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries",
                                 "stream=nb_read_frames", "-of", "csv=p=0", f], capture_output=True, text=True)

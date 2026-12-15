@@ -8,7 +8,7 @@
     "fin": 991.23,
     "src_ini": 11.83,
     "src_fin": 15.66,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "M9",
@@ -17,7 +17,7 @@
     "fin": 996.16,
     "src_ini": 100.23,
     "src_fin": 105.16,
-    "zoom": "cara"
+    "zoom": "cara-in"
    }
   ]
  },
@@ -38,7 +38,7 @@
     "fin": 1475.38,
     "src_ini": 583.17,
     "src_fin": 584.38,
-    "zoom": "cara"
+    "zoom": "cara-in"
    }
   ]
  },
@@ -51,7 +51,7 @@
     "fin": 1486.77,
     "src_ini": 18.05,
     "src_fin": 22.12,
-    "zoom": "cara"
+    "zoom": "cara-in"
    },
    {
     "cam": "M9",
@@ -60,7 +60,7 @@
     "fin": 1488.2,
     "src_ini": 595.77,
     "src_fin": 597.2,
-    "zoom": "cara"
+    "zoom": "cara-in"
    }
   ]
  }

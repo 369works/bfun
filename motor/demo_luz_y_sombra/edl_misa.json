@@ -28,7 +28,8 @@
     "ini": 217.75,
     "fin": 220.85,
     "src_ini": 216.68,
-    "src_fin": 219.78
+    "src_fin": 219.78,
+    "zoom": "push-in"
    }
   ]
  },
@@ -118,7 +119,8 @@
     "ini": 245.63,
     "fin": 248.6,
     "src_ini": 245.63,
-    "src_fin": 248.6
+    "src_fin": 248.6,
+    "zoom": "push-in"
    }
   ]
  },
