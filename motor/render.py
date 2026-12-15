@@ -27,7 +27,7 @@ for e in json.load(open(a.edl)):
         cx = enc.get(p["cam"], 0.5)
         r = "9/16" if a.formato == "9:16" else "16/9"
         # "cara": primer plano de expresión (1,4x en 16:9 desde 4K; en 9:16 se limita a 1,15x para no escalar hacia arriba)
-        zoom = p.get("zoom"); suave = zoom in ("push-in", "cara-in", True)
+        zoom = p.get("zoom"); suave = zoom in ("push-in", "cara-in", True); golpe = zoom == "golpe"
         zf = {"punch": 1.15, "cara": 1.4 if a.formato == "16:9" else 1.15}.get("cara" if zoom == "cara-in" else zoom, 1)
         cw, ch = f"min(iw\\,ih*{r})/{zf}", f"min(ih\\,iw/({r}))/{zf}"
         crop = f"crop={cw}:{ch}:max(0\\,min(iw-{cw}\\,iw*{cx}-{cw}/2)):(ih-{ch})*{0.3 if zf > 1 else 0.5}"
@@ -36,6 +36,13 @@ for e in json.load(open(a.edl)):
         Z = f"(1+{0.08 if a.formato == '16:9' else 0.05}*in/{max(n - 1, 1)})"
         z = (f",perspective=x0='W/2-W/2/{Z}':y0='H/2-H/2/{Z}':x1='W/2+W/2/{Z}':y1='H/2-H/2/{Z}':"
              f"x2='W/2-W/2/{Z}':y2='H/2+H/2/{Z}':x3='W/2+W/2/{Z}':y3='H/2+H/2/{Z}':interpolation=cubic:eval=frame") if suave else ""
+        if golpe:  # zoom tipo editor: de plano medio a primer plano en 0,3 s con curva suave, luego quieto
+            K = 1.4 if a.formato == "16:9" else 1.15; q = "min(in/9,1)"
+            Z = f"(1+{K - 1}*{q}*{q}*(3-2*{q}))"
+            # centro del zoom en la cara: x según el encuadre de la cámara dentro del recorte, y al 35 % de la altura
+            fx = 0.5 if a.formato == "9:16" else cx; fy = 0.35
+            X0, X1 = f"(W*{fx}-W*{fx}/{Z})", f"(W*{fx}+W*{1 - fx}/{Z})"; Y0, Y1 = f"(H*{fy}-H*{fy}/{Z})", f"(H*{fy}+H*{1 - fy}/{Z})"
+            z = (f",perspective=x0='{X0}':y0='{Y0}':x1='{X1}':y1='{Y0}':x2='{X0}':y2='{Y1}':x3='{X1}':y3='{Y1}':interpolation=cubic:eval=frame")
         f = os.path.join(tmp, f"{len(lista):04d}.mp4")
         net = ["-ca_file", os.environ["BFUN_CA"]] if p["archivo"].startswith("http") and os.environ.get("BFUN_CA") else []
         for intento in range(4):  # por URL un tramo puede cortarse: se verifica que salgan todos los cuadros
