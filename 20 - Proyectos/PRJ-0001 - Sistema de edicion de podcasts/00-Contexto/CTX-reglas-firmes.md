@@ -35,6 +35,9 @@ resumen: "Reglas firmes de Santi para B-Fun (14–15 dic 2026) y las de 369 que 
 - **Aire al final (15 dic):** dejar 0,3–0,6 s después de la última palabra de cada corte; nunca cortar una respiración ni el final de una frase.
 - **El diseño se ve en la entrega (15 dic):** la versión subtitulada lleva el estilo B FUN (`subtitulos.py --estilo bfun`) y es la que se entrega primero.
 - **Hilo narrativo también en la viral (15 dic):** juntar fragmentos «del mismo tema» no basta; el extracto debe contarse como una conversación puntual que va al grano (como el referente de manosfera): tesis o pregunta → por qué / el recuerdo → lo personal → conclusión → respuesta o eco del otro, cortando silencios y momentos incómodos. Cada corte debe empalmar con el anterior por sentido, no solo por tema. Lo mismo vale para el capítulo de 4–5 min: un solo hilo conductor de principio a fin.
+- **Dos formatos de nugget (15 dic):** «Mosaico temático» = varios momentos de un mismo tema (misa v3, aprobada); «Hilo narrativo» = una conversación al grano con tesis → recuerdo → lo personal → conclusión → eco del otro (misa v4). Los dos se entregan.
+- **Marca en los nuggets (15 dic, del manual):** sin intro institucional al inicio; el símbolo «Todo está conectado» (tres anillos + línea, verde agua #9BD5C5 sobre azul noche #10232C) nace en 1 s y queda girando arriba a la derecha, fuera de las caras; al final, cierre de marca «Mira el episodio completo» con B FUN y «Wake up. Have fun.». Logo y destino del enlace: provisionales hasta que Babel los apruebe.
+- **Capítulo (15 dic):** seguir la curva de tensión del manual escalada a 4–5 min: cold open → firma 5 s → contextualización (~15 %) → desarrollo con picos crecientes → clímax y cierre con una reflexión memorable.
 
 ## Reglas de 369 que aplican aquí (vienen de la bóveda de Instagram)
 

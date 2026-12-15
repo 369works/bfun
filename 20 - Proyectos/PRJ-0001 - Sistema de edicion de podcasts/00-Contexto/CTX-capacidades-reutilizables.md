@@ -37,6 +37,10 @@ resumen: "Catálogo de cada funcionalidad reutilizable que dejó B-Fun (por ejem
 | C12 | **Corte limpio 16:9 o 9:16** con recorte en la cara y push-in | `edl.json` + audio master → MP4 1080 a −14 LUFS | `motor/render.py` | Probado en prueba | Sacar vertical y horizontal del mismo material |
 | C13 | **Exportar la edición a Premiere** | `edl.json` → XML (FCP7) que abre sobre los 4K originales | `motor/premiere.py` | Escrito (fuera del demo) | Entregar a editores humanos del cliente sin pelear con su flujo |
 | C14 | **Copiar la estética de un referente** (medir cortes, ritmo, color, silencios y comparar) | Video referente → ficha + tablero verde/rojo | Repo 369works, workflow EST (PR #62: `diseca.py`, `ficha.py`, `compara.py`, `alinea_musica.py`) | De la otra cuenta | Medir la manosfera ([[BLK-0003-referentes-manosfera]]) y cualquier estilo que pida un cliente |
+| C15 | **Cortes al silencio real** | `edl.json` + audio master (+ palabras) → cada inicio y final de segmento movido al silencio o valle de energía más cercano, con aire de 0,35 s; une segmentos pegados | `motor/ajustar_cortes.py` | **Probado** (v4 de la misa: 6 uniones en mitad de palabra corregidas) | Cualquier corte armado desde una transcripción: los tiempos de Whisper se corren 50–500 ms |
+| C16 | **Subtítulos con identidad de marca** | `edl.json` + transcripción + quién habla → `.ass` con caja de marca, palabras clave en color, voz del host en otro color, rótulo de nombre la primera vez | `motor/subtitulos.py --estilo bfun` | **Aprobado por Santi** (15 dic) | Cambiar colores y fuente por los de otra marca |
+| C17 | **Sello animado y cierre de marca** | Duración → capa transparente con el símbolo que nace y queda girando arriba a la derecha; tarjeta final «Mira el episodio completo» | `motor/marca.py` | Probado en la nube | Cualquier formato corto de un canal: identidad + llamada a la acción |
+| C18 | **Render en el computador del cliente** con capas hechas en la nube | `edl.json` + capas → MP4 limpio y con diseño | `viral_mac.sh`, `capitulo_mac.sh` (Remote Control) | **Probado** | Clientes con material pesado o bloqueado en Drive |
 
 ## Cómo se encadenan (receta corta)
 
