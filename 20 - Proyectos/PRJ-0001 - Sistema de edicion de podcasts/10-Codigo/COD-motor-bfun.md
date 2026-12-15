@@ -29,7 +29,8 @@ pid: "PRJ-0001"
 | `PROMPT-puntaje.md` | Rúbrica ponderada | C8 | Probado |
 | `caras.py` | MediaPipe por cámara, picos de reacción | C10 | Probado en prueba |
 | `camaras.py` | Reglas de cámara → `edl.json` | C11 | Escrito |
-| `render.py` | Corte limpio 9:16 o 16:9, −14 LUFS | C12 | Probado en prueba |
+| `render.py` | Corte limpio 9:16 o 16:9, −14 LUFS; zoom «punch» al 115 % centrado en la cara; lee por URL con la variable `BFUN_CA` | C12 | Probado en prueba |
+| `subtitulos.py` | Subtítulos `.ass` palabra por palabra: la palabra que suena en color, las claves más grandes | C15 | Escrito |
 | `premiere.py` | `edl.json` → XML FCP7 para Premiere | C13 | Escrito (fuera del demo) |
 
 **Dependencias:** `pip install faster-whisper mediapipe opencv-python-headless speechbrain numpy` · `apt-get install ffmpeg libegl1 libgles2` · modelo `face_landmarker.task` ([[CMP-mediapipe-caras]]).

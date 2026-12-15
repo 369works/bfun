@@ -33,6 +33,8 @@ pid: "PRJ-0001"
 - Decisión que propone el hilo narrativo: subir GENERAL e ITALO de 11:08 a 11:46, porque el clímax y 4 de las 5 virales están ahí y la cámara MEL no muestra a Italo ([[BLK-0001-cobertura-camaras]]). La viral 5 se puede montar ya con 3 cámaras.
 - Aprendizajes A12 a A18 en [[CTX-aprendizajes]].
 
+**00:40.** Scripts mudados a `motor/` (PR #2 de este repo); nuevo `subtitulos.py` y zoom «punch» en `render.py`. Drive bloqueó por cuota las 3 tomas largas (A19).
+
 **Sigue.** Montaje del capítulo y de la viral con las cámaras disponibles; mudanza de los scripts a `motor/` en este repo.
 
 ## 🔗 Relacionado

@@ -36,6 +36,7 @@ resumen: "Lo que aprendimos en B-Fun y que cambia cómo trabajamos la próxima v
 | A16 | El oro del episodio cayó justo donde solo grabó una cámara, y esa cámara encuadra solo a la host | Italo habla 25 de esos 37 min y no aparece en cuadro | **Antes de grabar o de pedir material: cada persona necesita su propia cámara durante todo el episodio.** Para el demo, pedir solo las cámaras del tramo que el hilo narrativo marca |
 | A17 | Faster-whisper medium int8 con todos los núcleos fue más rápido que tiempo real; sacar el audio de 8 tomas (~7 GB) tomó 2 min 12 s | Medido el 15 dic | Una hora de podcast: transcrita en menos de una hora en CPU, sin servicios pagos |
 | A18 | Un episodio de conversación cómplice no trae desacuerdo abierto | 0 desacuerdos entre Mel e Italo | El viral polémico se apoya en **afirmaciones contundentes de una persona**; el debate lo pone el público con la pregunta final |
+| A19 | Drive respondió «Quota exceeded» en las 3 tomas largas por leer varias veces completo el enlace público | Bloqueo de unas 24 h por archivo | **Leer cada archivo de Drive una sola vez** (audio y tramos de video en la misma pasada) y guardarlo en disco. Si ya se bloqueó: hacer una copia del archivo o esperar ~24 h |
 
 ## Pendiente de sumar al cerrar el demo
 
