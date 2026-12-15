@@ -6,7 +6,7 @@ Uso: python3 render.py edl.json --audio master.wav --formato 9:16|16:9 --out cor
 - El audio sale SIEMPRE del master (reloj común), nunca del de cada cámara: no hay saltos.
 - 9:16: recorte vertical centrado en la cara (encuadre.json: {"A": 0.42, ...} = centro x 0..1 por cámara;
   si no existe, usa el centro). 16:9: cuadro completo.
-- "zoom": "push-in" = acercamiento lento del 100 % al 108 % en el plano; "punch" = zoom de golpe al 115 %
+- "zoom": "push-in" = acercamiento lento del 100 % al 108 % en el plano; "punch" = zoom de golpe al 115 %; "cara" = primer plano de expresión al 140 % (16:9)
   (recorte más chico, centrado en la cara; con fuente 4K no se agranda la imagen).
 - "archivo" puede ser una URL de Drive: el plano se baja solo en su tramo (seek HTTP). Si hay proxy con CA
   propia, ponla en la variable BFUN_CA (ruta del certificado).
@@ -26,7 +26,8 @@ for e in json.load(open(a.edl)):
         if n < 1: continue
         cx = enc.get(p["cam"], 0.5)
         r = "9/16" if a.formato == "9:16" else "16/9"
-        zf = 1.15 if p.get("zoom") == "punch" else 1
+        # "cara": primer plano de expresión (1,4x en 16:9 desde 4K; en 9:16 se limita a 1,15x para no escalar hacia arriba)
+        zf = {"punch": 1.15, "cara": 1.4 if a.formato == "16:9" else 1.15}.get(p.get("zoom"), 1)
         cw, ch = f"min(iw\\,ih*{r})/{zf}", f"min(ih\\,iw/({r}))/{zf}"
         crop = f"crop={cw}:{ch}:max(0\\,min(iw-{cw}\\,iw*{cx}-{cw}/2)):(ih-{ch})*{0.3 if zf > 1 else 0.5}"
         z = f",zoompan=z='1+0.08*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={a.fps}" if p.get("zoom") in ("push-in", True) else ""
