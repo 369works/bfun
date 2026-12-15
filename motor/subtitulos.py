@@ -15,6 +15,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("edl"); ap.add_argument("tr", na
 ap.add_argument("--out", required=True); ap.add_argument("--formato", default="9:16")
 ap.add_argument("--max", type=int, default=3); ap.add_argument("--clave", default="")
 ap.add_argument("--color", default="FFD400"); ap.add_argument("--activa", action="store_true"); ap.add_argument("--fuente", default="Inter ExtraBold")
+ap.add_argument("--estilo", default="contorno", choices=["contorno", "caja"])  # caja: texto blanco sobre recuadro negro, centro de cuadro (referente manosfera)
 a = ap.parse_args()
 W, H = (1080, 1920) if a.formato == "9:16" else (1920, 1080)
 clave = {c.strip().lower() for c in a.clave.split(",") if c.strip()}
@@ -42,6 +43,10 @@ def ts(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 grande = 92 if a.formato == "9:16" else 70
+if a.estilo == "caja":
+    estilo = f"Style: S,{a.fuente},{64 if a.formato == '9:16' else 52},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,12,0,2,60,60,{int(H * (0.40 if a.formato == '9:16' else 0.10))},1"
+else:
+    estilo = f"Style: S,{a.fuente},{grande},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,{int(H * (0.30 if a.formato == '9:16' else 0.08))},1"
 cab = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -50,7 +55,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: S,{a.fuente},{grande},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,{int(H * (0.30 if a.formato == "9:16" else 0.08))},1
+{estilo}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -70,10 +75,10 @@ for seg in salida:
             fj = b[j + 1][0] if j + 1 < len(b) else fin_b
             txt = []
             for jj, (_, _, p) in enumerate(b):
-                p2 = re.sub(r"[,.;:]$", "", p).upper()
+                p2 = re.sub(r"[,.;:]$", "", p); p2 = p2 if a.estilo == "caja" else p2.upper()  # caja: como se habla, sin mayúsculas sostenidas
                 es_clave = limpio(p) in clave
                 if (a.activa and jj == j) or es_clave:
-                    tam = f"\\fs{int(grande * 1.12)}" if es_clave else ""
+                    tam = f"\\fs{int(grande * 1.12)}" if es_clave and a.estilo != "caja" else ""
                     txt.append(f"{{\\c&H{bgr}&{tam}}}{p2}{{\\r}}")
                 else:
                     txt.append(p2)
