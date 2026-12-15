@@ -5,8 +5,8 @@ Uso: python3 subtitulos.py edl.json tr_X_voces.json[:offset] ... --out corte.ass
      [--max 3] [--clave "pecado,miedo"] [--color FFD400]
 - Toma las palabras de las transcripciones (reloj de cada archivo + offset al reloj master) que caen dentro
   de cada segmento del edl y las pasa al reloj del corte (segmentos uno tras otro, como los arma render.py).
-- Muestra bloques de hasta --max palabras; la palabra que suena va en color; las de --clave van siempre en
-  color y un poco más grandes.
+- Muestra bloques de hasta --max palabras. Solo las de --clave van en color y un poco más grandes (la guía de
+  B FUN pide destacar palabras estratégicas sin animar cada palabra). --activa pinta además la que suena.
 - Quemar: ffmpeg -i corte.mp4 -vf "ass=corte.ass" -c:a copy final.mp4
 """
 import argparse, json, re
@@ -14,7 +14,7 @@ import argparse, json, re
 ap = argparse.ArgumentParser(); ap.add_argument("edl"); ap.add_argument("tr", nargs="+")
 ap.add_argument("--out", required=True); ap.add_argument("--formato", default="9:16")
 ap.add_argument("--max", type=int, default=3); ap.add_argument("--clave", default="")
-ap.add_argument("--color", default="FFD400"); ap.add_argument("--fuente", default="Inter ExtraBold")
+ap.add_argument("--color", default="FFD400"); ap.add_argument("--activa", action="store_true"); ap.add_argument("--fuente", default="Inter ExtraBold")
 a = ap.parse_args()
 W, H = (1080, 1920) if a.formato == "9:16" else (1920, 1080)
 clave = {c.strip().lower() for c in a.clave.split(",") if c.strip()}
@@ -50,7 +50,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: S,{a.fuente},{grande},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,{int(H * 0.30)},1
+Style: S,{a.fuente},{grande},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,{int(H * (0.30 if a.formato == "9:16" else 0.08))},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -72,7 +72,7 @@ for seg in salida:
             for jj, (_, _, p) in enumerate(b):
                 p2 = re.sub(r"[,.;:]$", "", p).upper()
                 es_clave = limpio(p) in clave
-                if jj == j or es_clave:
+                if (a.activa and jj == j) or es_clave:
                     tam = f"\\fs{int(grande * 1.12)}" if es_clave else ""
                     txt.append(f"{{\\c&H{bgr}&{tam}}}{p2}{{\\r}}")
                 else:

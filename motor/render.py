@@ -32,9 +32,16 @@ for e in json.load(open(a.edl)):
         z = f",zoompan=z='1+0.08*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={a.fps}" if p.get("zoom") in ("push-in", True) else ""
         f = os.path.join(tmp, f"{len(lista):04d}.mp4")
         net = ["-ca_file", os.environ["BFUN_CA"]] if p["archivo"].startswith("http") and os.environ.get("BFUN_CA") else []
-        subprocess.run(["ffmpeg", "-v", "error", "-y", *net, "-ss", str(p["src_ini"]), "-i", p["archivo"], "-frames:v", str(n), "-an",
-                        "-vf", f"fps={a.fps},{crop},scale={W}:{H}:flags=lanczos{z},setsar=1", "-c:v", "libx264", "-crf", "14",
-                        "-preset", "fast", "-pix_fmt", "yuv420p", f], check=True)
+        for intento in range(4):  # por URL un tramo puede cortarse: se verifica que salgan todos los cuadros
+            subprocess.run(["ffmpeg", "-v", "error", "-y", *net, "-ss", str(p["src_ini"]), "-i", p["archivo"],
+                            "-frames:v", str(n), "-an", "-vf",
+                            f"fps={a.fps},{crop},scale={W}:{H}:flags=lanczos{z},setsar=1", "-c:v", "libx264", "-crf", "14",
+                            "-preset", "fast", "-pix_fmt", "yuv420p", f], check=False)
+            r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries",
+                                "stream=nb_read_frames", "-of", "csv=p=0", f], capture_output=True, text=True)
+            if r.stdout.strip().isdigit() and int(r.stdout.strip()) >= n - 1: break
+        else:
+            raise SystemExit(f"plano incompleto: {p['cam']} {p['src_ini']}–{p['src_fin']} ({r.stdout.strip()} de {n} cuadros)")
         lista.append(f)
     t_audio.append((e["planos"][0]["ini"], e["planos"][-1]["fin"]))
 open(os.path.join(tmp, "l.txt"), "w").write("".join(f"file '{x}'\n" for x in lista))
