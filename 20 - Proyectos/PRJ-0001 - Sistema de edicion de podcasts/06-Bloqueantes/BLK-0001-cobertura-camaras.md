@@ -18,6 +18,7 @@ closed: ""
 **Qué frena:** cortes entre cámaras y reacciones del invitado en esa parte.
 **Quién decide:** Santi, **después de ver el hilo narrativo** (regla 8 de [[CTX-reglas-firmes]]).
 **Lo que dijo el hilo narrativo (15 dic 00:36):** el oro está ahí. El clímax y las virales 1 a 4 caen en ese tramo, Italo habla 25 de esos 37 min y la cámara MEL no lo muestra. Recomendación: subir un video de GENERAL y uno de ITALO que cubran 11:08–11:46 ([[CTX-resultados-piloto]]).
+**Estado (15 dic, 10:10 hora de Colombia):** además, Drive bloqueó por cuota IMG_8554, IMG_5640 e IMG_0007 ([[CTX-aprendizajes]] A19). Pedido a Santi: copias de esas 3 tomas + GENERAL e ITALO de 11:08 a 11:46 en una carpeta pública. El render espera esos archivos.
 **Mientras tanto:** se trabaja con lo que hay; quién habla se resuelve con huella de voz ([[CMP-huella-de-voz]]).
 
 ## 🔗 Relacionado

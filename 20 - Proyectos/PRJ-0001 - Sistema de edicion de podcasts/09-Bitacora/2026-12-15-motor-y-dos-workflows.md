@@ -35,6 +35,8 @@ pid: "PRJ-0001"
 
 **00:40.** Scripts mudados a `motor/` (PR #2 de este repo); nuevo `subtitulos.py` y zoom «punch» en `render.py`. Drive bloqueó por cuota las 3 tomas largas (A19).
 
+**10:10.** Drive sigue bloqueado por cuota en IMG_8554, IMG_5640 e IMG_0007. Se le entregó a Santi la guía de cortes segundo a segundo, 4 cuadros de muestra y la lista exacta de lo que hay que subir: copias de esas 3 tomas, más GENERAL e ITALO de 11:08 a 11:46, en una carpeta pública con nombre `IMG_xxxx_CAMARA_X`. El render arranca cuando lleguen.
+
 **Sigue.** Montaje del capítulo y de la viral con las cámaras disponibles; mudanza de los scripts a `motor/` en este repo.
 
 ## 🔗 Relacionado
