@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""render.py — arma el corte limpio desde la lista de planos (edl.json) con ffmpeg.
+
+Uso: python3 render.py edl.json --audio master.wav --formato 9:16|16:9 --out corte.mp4
+                       [--encuadre encuadre.json] [--fps 30]
+- El audio sale SIEMPRE del master (reloj común), nunca del de cada cámara: no hay saltos.
+- 9:16: recorte vertical centrado en la cara (encuadre.json: {"A": 0.42, ...} = centro x 0..1 por cámara;
+  si no existe, usa el centro). 16:9: cuadro completo.
+- "zoom": "push-in" = acercamiento lento del 100 % al 108 % en el plano; "punch" = zoom de golpe al 115 %
+  (recorte más chico, centrado en la cara; con fuente 4K no se agranda la imagen).
+- "archivo" puede ser una URL de Drive: el plano se baja solo en su tramo (seek HTTP). Si hay proxy con CA
+  propia, ponla en la variable BFUN_CA (ruta del certificado).
+- Salida: 1080x1920 o 1920x1080, 30 fps, H.264 crf 17, AAC 320k. Subtítulos y gráficos los pone el motor
+  después (este es el corte limpio de la versión «sin texto» que pide el cliente).
+"""
+import argparse, json, os, subprocess, tempfile
+ap = argparse.ArgumentParser(); ap.add_argument("edl"); ap.add_argument("--audio", required=True)
+ap.add_argument("--formato", default="9:16"); ap.add_argument("--out", required=True)
+ap.add_argument("--encuadre"); ap.add_argument("--fps", type=int, default=30); a = ap.parse_args()
+W, H = (1080, 1920) if a.formato == "9:16" else (1920, 1080)
+enc = json.load(open(a.encuadre)) if a.encuadre else {}
+tmp = tempfile.mkdtemp(); lista = []; t_audio = []
+for e in json.load(open(a.edl)):
+    for i, p in enumerate(e["planos"]):
+        d = p["src_fin"] - p["src_ini"]; n = int(round(d * a.fps))
+        if n < 1: continue
+        cx = enc.get(p["cam"], 0.5)
+        r = "9/16" if a.formato == "9:16" else "16/9"
+        zf = 1.15 if p.get("zoom") == "punch" else 1
+        cw, ch = f"min(iw\\,ih*{r})/{zf}", f"min(ih\\,iw/({r}))/{zf}"
+        crop = f"crop={cw}:{ch}:max(0\\,min(iw-{cw}\\,iw*{cx}-{cw}/2)):(ih-{ch})*{0.3 if zf > 1 else 0.5}"
+        z = f",zoompan=z='1+0.08*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={a.fps}" if p.get("zoom") in ("push-in", True) else ""
+        f = os.path.join(tmp, f"{len(lista):04d}.mp4")
+        net = ["-ca_file", os.environ["BFUN_CA"]] if p["archivo"].startswith("http") and os.environ.get("BFUN_CA") else []
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *net, "-ss", str(p["src_ini"]), "-i", p["archivo"], "-frames:v", str(n), "-an",
+                        "-vf", f"fps={a.fps},{crop},scale={W}:{H}:flags=lanczos{z},setsar=1", "-c:v", "libx264", "-crf", "14",
+                        "-preset", "fast", "-pix_fmt", "yuv420p", f], check=True)
+        lista.append(f)
+    t_audio.append((e["planos"][0]["ini"], e["planos"][-1]["fin"]))
+open(os.path.join(tmp, "l.txt"), "w").write("".join(f"file '{x}'\n" for x in lista))
+af = "".join(f"[0:a]atrim={s}:{f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={f - s - 0.02:.3f}:d=0.02[a{i}];"
+             for i, (s, f) in enumerate(t_audio))
+af += "".join(f"[a{i}]" for i in range(len(t_audio))) + f"concat=n={len(t_audio)}:v=0:a=1,loudnorm=I=-14:TP=-1:LRA=11[a]"
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.audio, "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "l.txt"),
+                "-filter_complex", af, "-map", "1:v", "-map", "[a]", "-c:v", "libx264", "-crf", "17", "-preset", "slow",
+                "-pix_fmt", "yuv420p", "-r", str(a.fps), "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", a.out], check=True)
+print("->", a.out)
