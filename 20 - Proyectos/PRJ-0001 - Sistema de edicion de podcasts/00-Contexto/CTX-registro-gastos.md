@@ -27,6 +27,7 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-16 | Prueba de metamorfosis gota → semilla, 4 s 480p (start_image + end_image) | Seedance 2.5 omni_reference | 12 | 0,67 | Santi, tarjeta «Probar 1 metamorfosis» | Transforma de verdad: cambio 16,9 (22,6 acelerado ×1,5, OK contra 34,6 del referente). Últimos ~1,4 s quietos. Saldo ≈242,93 cr. |
 | 2026-12-16 | Cadena de 7 metamorfosis del intro, 4 s 720p (start_image + end_image) | Seedance 2.5 omni_reference | 196 | 10,98 | Santi, tarjeta «Directo en 720p» | intro_pintura/v3/intro_metamorfosis_720p.mp4 (20 s, ×1,5, cambio 17,6) y _x2 (15,2 s, cambio 21,2). Uniones sin corte (diferencia 1,4–5,5). Saldo ≈46,93 cr. |
 | 2026-12-16 | Música del intro, 17 s instrumental 118 BPM | ElevenLabs Music v2.5 (Higgsfield) | 2,48 | 0,14 | Santi, tarjeta «Sí, generar 1 pista» | intro_pintura/v3/musica_intro_elevenlabs.mp3; el golpe en 8 s, se repite el compás para que caiga con el rótulo (intro_pintura.py --musica). Saldo ≈44,45 cr. |
+| 2026-12-16 | 2 puentes real↔pintura, 4 s 480p (start_image cuadro real del capítulo, end_image cuadro del intro y al revés) | Seedance 2.5 omni_reference | 24 | 1,34 | Santi, tarjeta «Probar 2 puentes en 480p» | intro_pintura/v3/puente1/2_*.mp4 e intro_puentes_prueba480.mp4 (motor/puentes_intro.py). Transforman en ~1,5 s y quedan quietos el resto. Saldo ≈20,45 cr. |
 
 ## 🔗 Relacionado
 

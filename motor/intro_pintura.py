@@ -15,13 +15,15 @@ from pintura import mancha, hervor, CREMA, NEGRO, ROJO
 
 ap = argparse.ArgumentParser(); ap.add_argument("entrada"); ap.add_argument("salida")
 ap.add_argument("--cortes", default="2.0,1.98,1.81,1.855,1.875,1.875,1.75"); ap.add_argument("--hold", type=float, default=1.6)
+ap.add_argument("--titulo", type=float, help="segundo en que entra el rótulo (por defecto 1 s antes del final del video)")
+ap.add_argument("--titulo-fin", type=float, help="segundo en que el rótulo se derrite y sale (por defecto no sale)")
 ap.add_argument("--musica", help="pista (p. ej. ElevenLabs Music) en lugar del sonido sintetizado")
 ap.add_argument("--golpe", type=float, default=8.0, help="segundo de la pista con el golpe final; cae cuando entra el rótulo")
 ap.add_argument("--compas", type=float, default=1.0, help="el relleno antes del golpe se corta en múltiplos de esto (s)")
 a = ap.parse_args()
 W, H, FPS, SR = 1920, 1080, 30, 48000
 dur_in = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.entrada], capture_output=True, text=True).stdout)
-D = dur_in + a.hold; T0 = dur_in - 1.0          # el título entra 1 s antes de que termine el video
+D = dur_in + a.hold; T0 = a.titulo if a.titulo is not None else dur_in - 1.0; TF = a.titulo_fin or 1e9         # el título entra 1 s antes de que termine el video
 tmp = a.salida + ".tmp"; os.makedirs(tmp, exist_ok=True)
 
 # 1) video a 1080p (lanczos) + sostén del último cuadro
@@ -37,9 +39,10 @@ for i in range(n):
     t = i / FPS
     if i % 2 == 0 or prev is None:
         im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); p = (t - T0) / 0.7
-        mancha(im, (560, 968, 1360, 1048), CREMA, p, t, seed=91, origen=(960, 1008), goteos=3, gota=(10, 22))
-        if t > T0 + 0.35:
-            al = min(1, (t - T0 - 0.35) / 0.3); dd = ImageDraw.Draw(im); j = hervor(t) % 3 - 1
+        sal = max(0.0, (t - TF) / 0.5)
+        mancha(im, (560, 968, 1360, 1048), CREMA, p, t, seed=91, origen=(960, 1008), goteos=3, gota=(10, 22), salida=sal)
+        if t > T0 + 0.35 and sal < 0.4:
+            al = min(1, (t - T0 - 0.35) / 0.3) * (1 - sal / 0.4); dd = ImageDraw.Draw(im); j = hervor(t) % 3 - 1
             dd.text((700 + j * 0.8, 1008), "B FUN", font=FB, fill=NEGRO + (int(255 * al),), anchor="lm")
             dd.text((905 + j * 0.8, 1010), "·  Wake up. Have fun.", font=FR, fill=ROJO + (int(255 * al),), anchor="lm")
         prev = im
