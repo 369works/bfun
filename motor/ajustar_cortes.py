@@ -68,11 +68,12 @@ for s in d:
         ant = [w for w in PW if w[1] < ini - 0.01]
         if ant and ini - ant[-1][1] < 1.0: nuevo = max(nuevo, min(ant[-1][1] + 0.03, ini - 0.05))
     # cola sin hueco (Santi 16 dic: cero silencios incómodos en una unión): el corte cae a --cola s del final REAL de la voz,
-    # medido en el audio (las marcas de la transcripción salen hasta 1 s tarde). Voz = 30 ms seguidos sobre el piso + 7 dB.
+    # medido en el audio (las marcas de la transcripción salen hasta 1 s tarde). Voz = 30 ms seguidos sobre el piso + 5 dB (la voz baja de quien no lleva el micrófono del master también cuenta).
     kf = min(int((nfin - (ini - 2)) / H), len(db) - 1); k_min = max(int((fin - 1.2 - (ini - 2)) / H), 3)
     for k in range(kf, k_min, -1):
-        if (db[k - 2:k + 1] > piso + 7).all():
+        if (db[k - 2:k + 1] > piso + 5).all():
             nfin = min(nfin, max(t(k) + a.cola, fin - 1.2)); break
+    if s.get("fin_fijo"): nfin = s["fin_fijo"]   # medido a mano en el audio de la cámara
     nuevo, nfin = round(nuevo, 2), round(nfin, 2)
     if nuevo >= p0["fin"] - 0.3 or nfin <= p1["ini"] + 0.3: continue
     p0["src_ini"] = round(p0["src_ini"] + nuevo - p0["ini"], 3); p0["ini"] = nuevo

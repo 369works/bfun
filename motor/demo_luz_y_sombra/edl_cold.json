@@ -5,9 +5,9 @@
     "cam": "M9",
     "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
     "ini": 2102.59,
-    "fin": 2109.82,
+    "fin": 2109.87,
     "src_ini": 1211.59,
-    "src_fin": 1218.82
+    "src_fin": 1218.87
    }
   ]
  },
@@ -17,22 +17,30 @@
     "cam": "I2",
     "archivo": "IMG_5643",
     "ini": 2110.42,
-    "fin": 2111.07,
+    "fin": 2111.22,
     "src_ini": 1218.25,
-    "src_fin": 1218.9
+    "src_fin": 1219.05
    }
-  ]
+  ],
+  "fin_fijo": 2111.22
  },
  {
   "planos": [
    {
+    "cam": "G2",
+    "archivo": "IMG_8556",
+    "ini": 1482.5,
+    "fin": 1485.55,
+    "src_ini": 589.45,
+    "src_fin": 592.5
+   },
+   {
     "cam": "I2",
     "archivo": "IMG_5643",
-    "ini": 1482.5,
-    "fin": 1487.74,
-    "src_ini": 590.33,
-    "src_fin": 595.57,
-    "zoom": "punch"
+    "ini": 1485.55,
+    "fin": 1487.78,
+    "src_ini": 593.375,
+    "src_fin": 595.605
    }
   ],
   "hilo_ok": [

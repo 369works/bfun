@@ -34,7 +34,7 @@ def R(t0, w0, t1, w1):
 import unicodedata
 def _n(x): return re.sub(r"[¿?¡!.,;:…\"«»]", "", x.lower()).strip()
 TOK = [_n(w[3]) for w in W]
-def P(t, a, b, ok="", ini=None):
+def P(t, a, b, ok="", ini=None, fin=None):
     """Pieza por texto: desde la frase «a» (cerca de t) hasta el final de la frase «b». ok = avisos de hilo.py aceptados a mano."""
     A, B = [_n(x) for x in a.split()], [_n(x) for x in b.split()]
     cand = [i for i in range(len(W)) if abs(W[i][0] - t) < 30 and TOK[i:i + len(A)] == A]
@@ -42,11 +42,13 @@ def P(t, a, b, ok="", ini=None):
     i = min(cand, key=lambda k: abs(W[k][0] - t))
     for j in range(i + len(A) - len(B), min(i + 400, len(W))):
         if j >= i and TOK[j:j + len(B)] == B:
-            r = (ini if ini is not None else round(W[i][0] - 0.08, 2), round(W[j + len(B) - 1][1], 2)); OK[r] = ok; return r   # ini: inicio medido en el audio cuando la marca miente
+            r = (ini if ini is not None else round(W[i][0] - 0.08, 2), round(W[j + len(B) - 1][1], 2)); OK[r] = ok
+            if fin is not None: FIN_FIJO[r[1]] = fin   # fin medido en el audio propio de la cámara (el master no lo oye)
+            return r   # ini: inicio medido en el audio cuando la marca miente
     raise SystemExit(f"no encuentro el final «{b}» después de «{a}»")
-OK = {}
+OK = {}; FIN_FIJO = {}
 GUION = [  # (bloque, demo?, piezas)
- ("cold open", True, [P(2102, "tú crees que la medicina del bufo", "después de la muerte"), P(2110, "por supuesto", "por supuesto"),
+ ("cold open", True, [P(2102, "tú crees que la medicina del bufo", "después de la muerte"), P(2110, "por supuesto", "por supuesto", fin=2111.22),
                       P(1483, "en ese momento sentí que la muerte", "estado total de liberación", "H1H2H3")]),
  ("contexto: el espacio y el invitado", True, [P(10, "bienvenidos a todos a este espacio de luz y sombra", "un poquito de lo trascendental", "H2"),
                       P(100, "tu historia me parece muy linda", "camino tan profundo de la espiritualidad", "H1"),
@@ -193,13 +195,35 @@ def armar(bloques):
                     else: k += 1
                 edl.append({"planos": seg})
     return edl
+GEN = {"M": "G", "I": "G", "M9": "G2", "I2": "G2"}
+def sin_salto(e):
+    """Formato sobrio: dos planos seguidos de la misma cámara con un salto en el tiempo serían un jump cut. En vez de un zoom,
+    el plano nuevo abre en el general (los dos en cuadro, en tiempo real) hasta 4 s y luego vuelve a quien habla."""
+    ps = [p for sg in e for p in sg["planos"]]; n = 0
+    for sg in e:
+        pl = sg["planos"]; k = 0
+        while k < len(pl):
+            b = pl[k]; idx = ps.index(b); a = ps[idx - 1] if idx else None
+            salto = a is not None and (b["ini"] - a["fin"] > 2.5 or b["ini"] < a["fin"] - 0.05)   # salto en el episodio, no una pausa
+            if salto and a["cam"] == b["cam"] and GEN.get(b["cam"]) in ID:
+                d = b["fin"] - b["ini"]; g = GEN[b["cam"]]; corte = b["ini"] + (d if d < 3 else min(4.0, d / 2))
+                q = plano(g, b["ini"], corte); pl.insert(k, q)
+                if corte < b["fin"] - 0.01:
+                    b["src_ini"] = round(b["src_ini"] + corte - b["ini"], 3); b["ini"] = round(corte, 2)
+                else: pl.pop(k + 1)
+                n += 1; ps = [p for sg2 in e for p in sg2["planos"]]
+            k += 1
+    return n
 for nom, bl in [("cold", COLD), ("resto", RESTO)]:
     e = armar(bl)
+    if SOBRIO: print(nom, "saltos al general:", sin_salto(e))
     for sg in e:
         for p in sg["planos"]: p.pop("turno", None)
         a0, b0 = sg["planos"][0]["ini"], sg["planos"][-1]["fin"]
         ok = "".join(v for (x, y), v in OK.items() if x < b0 and y > a0)
         if ok: sg["hilo_ok"] = sorted(set(re.findall(r"H\d", ok)))
+        for y, v in FIN_FIJO.items():
+            if a0 < y <= b0 + 0.6: sg["fin_fijo"] = v
     json.dump(e, open(f"edl_{nom}.json", "w"), ensure_ascii=False, indent=1)
     ps = [p for s in e for p in s["planos"]]
     print(nom, f"{sum(p['fin']-p['ini'] for p in ps):.1f} s", len(ps), "planos", dict(Counter(p["cam"] for p in ps)), dict(Counter(p.get("zoom") for p in ps)))
