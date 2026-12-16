@@ -22,7 +22,9 @@ python3 "$H/../render.py" edl_resto_local.json --audio master48.wav --formato 16
 ENC=(-c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -r 30 -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart)
 sub() { ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v][1:v]overlay=eof_action=pass:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]" -map "[v]" -map 0:a "${ENC[@]}" "$3"; }
 une() { local out="${@: -1}"; local n=$(($#-1)); local ins=(); local f=""; local i=0
-  for x in "${@:1:$n}"; do ins+=(-i "$x"); f+="[$i:v]setsar=1,fps=30,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v$i];[$i:a]aresample=48000,aformat=channel_layouts=stereo[a$i];"; i=$((i+1)); done
+  # cada pedazo: el audio se rellena/corta a la duración exacta de su video (el AAC puede decodificar menos muestras y adelantar la voz)
+  for x in "${@:1:$n}"; do local d; d=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$x" | head -1); ins+=(-i "$x")
+    f+="[$i:v]setsar=1,fps=30,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v$i];[$i:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=end=$d,asetpts=PTS-STARTPTS[a$i];"; i=$((i+1)); done
   for ((i=0;i<n;i++)); do f+="[v$i][a$i]"; done; f+="concat=n=$n:v=1:a=1[v][a]"
   ffmpeg -v error -y "${ins[@]}" -filter_complex "$f" -map "[v]" -map "[a]" "${ENC[@]}" "$out"; }
 # gráficas explicativas (graficos_cap.py): split = quien habla pasa a la mitad izquierda (recorte centrado en SPLIT_X) y el

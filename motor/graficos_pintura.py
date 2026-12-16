@@ -35,7 +35,7 @@ def salida_de(t, T): return 0.0   # la salida se hace sobre la capa entera en ha
 # ── 1) SPLIT · «trascendí el cuerpo y la mente y llegué a un estado de conciencia donde solo había luz» ──
 def split_muerte(t, T):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sal = salida_de(t, T); cx = 1440
-    inunda(img, (960, 0, 1920, 1080), AZUL, ap(t, T["ini"], 0.9), t, seed=3, salida=sal)
+    inunda(img, (960, 0, 1920, 1140), AZUL, ap(t, T["ini"], 0.9), t, seed=3, salida=sal)
     if sal >= 1: return img
     a0 = ap(t, T["ini"] + 0.5, 0.4) * (1 - sal)
     txt(img, (cx, 112), "LA MUERTE, SEGÚN SU EXPERIENCIA", f("ExtraBold", 34), CREMA, a0, t=t)
