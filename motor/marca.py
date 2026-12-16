@@ -9,10 +9,11 @@ Regla de nuggets (manual, punto 13): sin intro institucional al inicio; firma fi
   python3 marca.py sello  DURACION salida.mov   → capa transparente: el símbolo se dibuja arriba (1 s) y vuela a la
                                                   esquina superior derecha, donde queda girando la línea (1 vuelta/10 s)
   python3 marca.py cierre salida.mp4 --titulo "Luz y Sombra" --invitado "con Ítalo" [--donde "Enlace en el perfil"]
-                                                → tarjeta final de 3,5 s: «Mira el episodio completo», símbolo, B FUN y tagline
+                                                → tarjeta final de 4,5 s: ventana con las espirales naturales de la guía (galaxia→…→iris),
+                                                  «Mira el episodio completo», botón «Ver episodio completo», B FUN y tagline
 Dibujo con supermuestreo ×3 y posiciones en coma flotante: el movimiento es subpíxel (sin temblor)."""
 import argparse, math, os, subprocess, tempfile
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter
 NOCHE, AGUA, CREMA, GRIS, BLANCO = (16, 35, 44), (155, 213, 197), (227, 188, 134), (168, 189, 185), (255, 255, 255)
 W, H, FPS, SS = 1080, 1920, 30, 3
 F = "/usr/share/fonts/truetype/liberation/"
@@ -89,33 +90,57 @@ def pastilla(d, cx, cy, w, h, prog_borde, prog_relleno, alfa, pulso=0.0):
         m = Image.new("L", capa.size, 0); ImageDraw.Draw(m).rectangle([x0, y0, x0 + (x1 - x0) * prog_relleno, y1], fill=255)
         capa.putalpha(Image.composite(capa.split()[3], m, m)); d._image.alpha_composite(capa)
     if prog_borde > 0: d.rounded_rectangle([x0, y0, x1, y1], radius=rad, outline=AGUA + (int(255 * min(prog_borde * 2, 1) * alfa / 255),), width=3 * SS)
-def cierre(out, titulo, invitado, donde, dur=4.0):
+REFS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "marca_refs")
+def ventana_refs(dur_img=0.42, wv=864, hv=486):
+    """Imágenes de la guía creativa («Correspondencias visuales»): espirales naturales en corte por coincidencia
+    (galaxia → remolino → nautilus → anillos del árbol → huella → iris). Recorte central del 88 % (quita íconos de las capturas)."""
+    ims = []
+    for f in sorted(os.listdir(REFS)):
+        im = Image.open(os.path.join(REFS, f)).convert("RGB"); w, h = im.size
+        cw, ch = w * 0.88, w * 0.88 * hv / wv
+        if ch > h * 0.88: ch = h * 0.88; cw = ch * wv / hv
+        x0, y0 = (w - cw) / 2, (h - ch) / 2
+        ims.append(im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((wv * SS, hv * SS), Image.LANCZOS).convert("RGBA"))
+    mask = Image.new("L", (wv * SS, hv * SS), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, wv * SS - 1, hv * SS - 1], radius=30 * SS, fill=255)
+    return ims, mask, wv, hv
+def cierre(out, titulo, invitado, donde, dur=4.5):
     """Tarjeta final animada (entra con transición circular desde el video en viral_mac.sh)."""
     tmp = tempfile.mkdtemp(); n = int(dur * FPS)
     f1, f2, f3, f4, f5 = fuente("LiberationSerif-Regular.ttf", 36), fuente("LiberationSans-Bold.ttf", 100), fuente("LiberationSans-Regular.ttf", 46), \
         fuente("LiberationSans-Bold.ttf", 40), fuente("LiberationSerif-Italic.ttf", 40)
     kicker = "MIRA EL EPISODIO COMPLETO"
+    ims, mask, wv, hv = ventana_refs(); VY = 560; BY = 1245   # centro de la ventana de imágenes
     for i in range(n):
         t = i / FPS; im = Image.new("RGBA", (W * SS, H * SS), NOCHE + (255,)); d = ImageDraw.Draw(im)
-        simbolo(d, W / 2, 560, 150, 2 * math.pi * t / 6, ease((t - 0.15) / 0.8))
+        # ventana: se abre como el círculo del manual y pasa por las espirales naturales; termina en el ojo (el símbolo B FUN)
+        ab = ease((t - 0.05) / 0.5)
+        if ab > 0:
+            k = min(int(max(t - 0.05, 0) / 0.42), len(ims) - 1); x0, y0 = int((W - wv) / 2 * SS), int((VY - hv / 2) * SS)
+            m = mask.copy()
+            if ab < 1:
+                c = Image.new("L", m.size, 0); rr = ab * math.hypot(wv, hv) / 2 * SS
+                ImageDraw.Draw(c).ellipse([wv * SS / 2 - rr, hv * SS / 2 - rr, wv * SS / 2 + rr, hv * SS / 2 + rr], fill=255)
+                m = ImageChops.darker(m, c)
+            im.paste(ims[k], (x0, y0), m)
+            d.rounded_rectangle([x0, y0, x0 + wv * SS - 1, y0 + hv * SS - 1], radius=30 * SS, outline=AGUA + (int(200 * ab),), width=2 * SS)
         def bloque(t0, y, s, f, c, esp=0):
             p = ease((t - t0) / 0.45); texto(d, y + 28 * (1 - p), s, f, c, int(255 * p), esp)
         k = int(len(kicker) * ease((t - 0.45) / 0.6))                       # el rótulo se escribe letra por letra
-        if k: texto(d, 800, kicker, f1, CREMA, 255, 9, hasta=k)   # posiciones del rótulo completo: no se corre al escribirse
-        bloque(0.70, 860, titulo, f2, BLANCO)
-        bloque(0.85, 990, invitado, f3, GRIS)
+        if k: texto(d, 880, kicker, f1, CREMA, 255, 9, hasta=k)   # posiciones del rótulo completo: no se corre al escribirse
+        bloque(0.70, 935, titulo, f2, BLANCO)
+        bloque(0.85, 1065, invitado, f3, GRIS)
         pb = ease((t - 1.05) / 0.4); pr = ease((t - 1.35) / 0.8); al = int(255 * pb)
         pul = ((t - 2.2) % 0.9) / 0.9 if t > 2.2 else 0
-        pastilla(d, W / 2, 1180, 740, 112, pb, pr, al, pul)
+        pastilla(d, W / 2, BY, 740, 112, pb, pr, al, pul)
         if pb > 0:                                                              # play + texto del botón (cambia a oscuro al llenarse)
             col = NOCHE if pr > 0.55 else AGUA
             anchob = 36 + 24 + d.textlength("VER EPISODIO COMPLETO", font=f4) / SS; tx = W / 2 - anchob / 2 + 18   # play + texto centrados en el botón
-            d.polygon([((tx - 18) * SS, 1158 * SS), ((tx - 18) * SS, 1202 * SS), ((tx + 18) * SS, 1180 * SS)], fill=col + (al,))
+            d.polygon([((tx - 18) * SS, (BY - 22) * SS), ((tx - 18) * SS, (BY + 22) * SS), ((tx + 18) * SS, BY * SS)], fill=col + (al,))
             capa = Image.new("RGBA", im.size, (0, 0, 0, 0)); dc = ImageDraw.Draw(capa)
-            dc.text(((tx + 42) * SS, 1180 * SS), "VER EPISODIO COMPLETO", font=f4, fill=col + (al,), anchor="lm"); im.alpha_composite(capa)
-        bloque(1.55, 1268, donde, fuente("LiberationSans-Regular.ttf", 38), GRIS)
-        bloque(1.70, 1560, "B FUN", fuente("LiberationSans-Bold.ttf", 54), BLANCO, 14)
-        bloque(1.85, 1640, "Wake up. Have fun.", f5, CREMA)
+            dc.text(((tx + 42) * SS, BY * SS), "VER EPISODIO COMPLETO", font=f4, fill=col + (al,), anchor="lm"); im.alpha_composite(capa)
+        bloque(1.55, BY + 88, donde, fuente("LiberationSans-Regular.ttf", 38), GRIS)
+        bloque(1.70, 1470, "B FUN", fuente("LiberationSans-Bold.ttf", 54), BLANCO, 14)
+        bloque(1.85, 1548, "Wake up. Have fun.", f5, CREMA)
         fin = ease((t - (dur - 0.35)) / 0.35)
         if fin > 0: im = Image.alpha_composite(im, Image.new("RGBA", im.size, (0, 0, 0, int(255 * fin))))
         bajar(im).convert("RGB").save(f"{tmp}/{i:05d}.png")
