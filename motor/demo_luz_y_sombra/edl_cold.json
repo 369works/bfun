@@ -2,26 +2,25 @@
  {
   "planos": [
    {
-    "cam": "M9",
-    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
-    "ini": 1470.38,
+    "cam": "G2",
+    "archivo": "IMG_8556",
+    "ini": 1470.4,
     "fin": 1475.16,
-    "src_ini": 579.38,
-    "src_fin": 584.16,
-    "zoom": "push-in"
+    "src_ini": 577.35,
+    "src_fin": 582.11
    }
   ]
  },
  {
   "planos": [
    {
-    "cam": "M9",
-    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
+    "cam": "I2",
+    "archivo": "IMG_5643",
     "ini": 1482.5,
     "fin": 1487.95,
-    "src_ini": 591.5,
-    "src_fin": 596.95,
-    "zoom": "cara"
+    "src_ini": 590.33,
+    "src_fin": 595.78,
+    "zoom": "golpe"
    }
   ]
  }

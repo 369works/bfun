@@ -16,6 +16,7 @@ import argparse, math, os, subprocess, tempfile
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter
 NOCHE, AGUA, CREMA, GRIS, BLANCO = (16, 35, 44), (155, 213, 197), (227, 188, 134), (168, 189, 185), (255, 255, 255)
 W, H, FPS, SS = 1080, 1920, 30, 3
+CX = W / 2
 F = "/usr/share/fonts/truetype/liberation/"
 def fuente(n, t): return ImageFont.truetype(F + n, t * SS)
 def ease(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
@@ -72,12 +73,12 @@ def sello(dur, out):
 def texto(d, y, s, f, color, alfa, esp=0, hasta=None):
     capa = Image.new("RGBA", d.im.size if False else d._image.size, (0, 0, 0, 0)); d0 = d; d = ImageDraw.Draw(capa)
     if esp:   # mayúsculas espaciadas (rótulos del manual)
-        anchos = [d.textlength(c, font=f) for c in s]; tot = sum(anchos) + esp * SS * (len(s) - 1); x = (W * SS - tot) / 2
+        anchos = [d.textlength(c, font=f) for c in s]; tot = sum(anchos) + esp * SS * (len(s) - 1); x = CX * SS - tot / 2
         for j, (c, w) in enumerate(zip(s, anchos)):
             if hasta is None or j < hasta: d.text((x, y * SS), c, font=f, fill=color + (alfa,))
             x += w + esp * SS
     else:
-        w = d.textlength(s, font=f); d.text(((W * SS - w) / 2, y * SS), s, font=f, fill=color + (alfa,))
+        w = d.textlength(s, font=f); d.text((CX * SS - w / 2, y * SS), s, font=f, fill=color + (alfa,))
     d0._image.alpha_composite(capa)   # mezcla real: el texto que aparece se funde, no se oscurece
 def pastilla(d, cx, cy, w, h, prog_borde, prog_relleno, alfa, pulso=0.0):
     """Botón: borde verde agua que se dibuja, relleno que avanza como una barra de carga, triángulo de play."""
@@ -104,18 +105,22 @@ def ventana_refs(dur_img=0.42, wv=864, hv=486):
     mask = Image.new("L", (wv * SS, hv * SS), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, wv * SS - 1, hv * SS - 1], radius=30 * SS, fill=255)
     return ims, mask, wv, hv
 def cierre(out, titulo, invitado, donde, dur=4.5):
-    """Tarjeta final animada (entra con transición circular desde el video en viral_mac.sh)."""
+    """Tarjeta final animada (entra con transición circular desde el video). 9:16: ventana arriba y texto abajo; 16:9: ventana a la izquierda y texto a la derecha."""
+    global CX
     tmp = tempfile.mkdtemp(); n = int(dur * FPS)
     f1, f2, f3, f4, f5 = fuente("LiberationSerif-Regular.ttf", 36), fuente("LiberationSans-Bold.ttf", 100), fuente("LiberationSans-Regular.ttf", 46), \
         fuente("LiberationSans-Bold.ttf", 40), fuente("LiberationSerif-Italic.ttf", 40)
     kicker = "MIRA EL EPISODIO COMPLETO"
-    ims, mask, wv, hv = ventana_refs(); VY = 560; BY = 1245   # centro de la ventana de imágenes
+    ims, mask, wv, hv = ventana_refs()
+    if W > H: VX, VY, CX, Y = W * 0.255, H / 2, W * 0.735, dict(k=300, ti=355, inv=485, b=640, bf=830, wk=905)
+    else: VX, VY, CX, Y = W / 2, 560, W / 2, dict(k=880, ti=935, inv=1065, b=1245, bf=1470, wk=1548)
+    BY = Y["b"]
     for i in range(n):
         t = i / FPS; im = Image.new("RGBA", (W * SS, H * SS), NOCHE + (255,)); d = ImageDraw.Draw(im)
         # ventana: se abre como el círculo del manual y pasa por las espirales naturales; termina en el ojo (el símbolo B FUN)
         ab = ease((t - 0.05) / 0.5)
         if ab > 0:
-            k = min(int(max(t - 0.05, 0) / 0.42), len(ims) - 1); x0, y0 = int((W - wv) / 2 * SS), int((VY - hv / 2) * SS)
+            k = min(int(max(t - 0.05, 0) / 0.42), len(ims) - 1); x0, y0 = int((VX - wv / 2) * SS), int((VY - hv / 2) * SS)
             m = mask.copy()
             if ab < 1:
                 c = Image.new("L", m.size, 0); rr = ab * math.hypot(wv, hv) / 2 * SS
@@ -126,21 +131,21 @@ def cierre(out, titulo, invitado, donde, dur=4.5):
         def bloque(t0, y, s, f, c, esp=0):
             p = ease((t - t0) / 0.45); texto(d, y + 28 * (1 - p), s, f, c, int(255 * p), esp)
         k = int(len(kicker) * ease((t - 0.45) / 0.6))                       # el rótulo se escribe letra por letra
-        if k: texto(d, 880, kicker, f1, CREMA, 255, 9, hasta=k)   # posiciones del rótulo completo: no se corre al escribirse
-        bloque(0.70, 935, titulo, f2, BLANCO)
-        bloque(0.85, 1065, invitado, f3, GRIS)
+        if k: texto(d, Y["k"], kicker, f1, CREMA, 255, 9, hasta=k)   # posiciones del rótulo completo: no se corre al escribirse
+        bloque(0.70, Y["ti"], titulo, f2, BLANCO)
+        bloque(0.85, Y["inv"], invitado, f3, GRIS)
         pb = ease((t - 1.05) / 0.4); pr = ease((t - 1.35) / 0.8); al = int(255 * pb)
         pul = ((t - 2.2) % 0.9) / 0.9 if t > 2.2 else 0
-        pastilla(d, W / 2, BY, 740, 112, pb, pr, al, pul)
+        pastilla(d, CX, BY, 740, 112, pb, pr, al, pul)
         if pb > 0:                                                              # play + texto del botón (cambia a oscuro al llenarse)
             col = NOCHE if pr > 0.55 else AGUA
-            anchob = 36 + 24 + d.textlength("VER EPISODIO COMPLETO", font=f4) / SS; tx = W / 2 - anchob / 2 + 18   # play + texto centrados en el botón
+            anchob = 36 + 24 + d.textlength("VER EPISODIO COMPLETO", font=f4) / SS; tx = CX - anchob / 2 + 18   # play + texto centrados en el botón
             d.polygon([((tx - 18) * SS, (BY - 22) * SS), ((tx - 18) * SS, (BY + 22) * SS), ((tx + 18) * SS, BY * SS)], fill=col + (al,))
             capa = Image.new("RGBA", im.size, (0, 0, 0, 0)); dc = ImageDraw.Draw(capa)
             dc.text(((tx + 42) * SS, BY * SS), "VER EPISODIO COMPLETO", font=f4, fill=col + (al,), anchor="lm"); im.alpha_composite(capa)
         bloque(1.55, BY + 88, donde, fuente("LiberationSans-Regular.ttf", 38), GRIS)
-        bloque(1.70, 1470, "B FUN", fuente("LiberationSans-Bold.ttf", 54), BLANCO, 14)
-        bloque(1.85, 1548, "Wake up. Have fun.", f5, CREMA)
+        bloque(1.70, Y["bf"], "B FUN", fuente("LiberationSans-Bold.ttf", 54), BLANCO, 14)
+        bloque(1.85, Y["wk"], "Wake up. Have fun.", f5, CREMA)
         fin = ease((t - (dur - 0.35)) / 0.35)
         if fin > 0: im = Image.alpha_composite(im, Image.new("RGBA", im.size, (0, 0, 0, int(255 * fin))))
         bajar(im).convert("RGB").save(f"{tmp}/{i:05d}.png")
@@ -155,6 +160,7 @@ def cierre(out, titulo, invitado, donde, dur=4.5):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("modo", choices=["sello", "cierre"]); ap.add_argument("args", nargs="+")
     ap.add_argument("--titulo", default="Luz y Sombra"); ap.add_argument("--invitado", default="con Ítalo")
-    ap.add_argument("--donde", default="Enlace en el perfil"); a = ap.parse_args()
+    ap.add_argument("--donde", default="Enlace en el perfil"); ap.add_argument("--formato", default="9:16"); a = ap.parse_args()
+    if a.formato == "16:9": W, H = 1920, 1080
     if a.modo == "sello": sello(float(a.args[0]), a.args[1])
     else: cierre(a.args[0], a.titulo, a.invitado, a.donde)

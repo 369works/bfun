@@ -9,6 +9,17 @@ from collections import Counter
 W = json.load(open('../demo/palabras_master.json'))
 ID = {"I": ("http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t", 1.07), "G": ("http://127.0.0.1:8765/110mTARhv4Xi7CBDjpDudFpfCQ4CoOGnU", 3.98),
       "M": ("http://127.0.0.1:8765/1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU", 0.0), "M9": ("http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n", 891.0)}
+# Toma larga paralela a MEL 0009 (Premiere: ITALO IMG_5643 2197,9 s, GENERAL IMG_8556 2196,6 s), sincronizada en el Mac:
+# tiempo_en_archivo = tiempo_en_0009 + X  →  offset en el reloj del episodio = 891 − X
+import os
+X_I2, X_G2 = float(os.environ.get("X_5643", "nan")), float(os.environ.get("X_8556", "nan"))
+if X_I2 == X_I2: ID["I2"] = ("IMG_5643", 891.0 - X_I2)
+if X_G2 == X_G2: ID["G2"] = ("IMG_8556", 891.0 - X_G2)
+def juego(t):
+    """Cámaras con las tres tomas en ese instante: (Mel, Ítalo, general) o None."""
+    if t < 622: return ("M", "I", "G")
+    if "I2" in ID and "G2" in ID and 891 + 2 < t < 891 + 2190: return ("M9", "I2", "G2")
+    return None
 CLAVE = re.compile(r"muerte|muerto|condena|pecado|juicio|bufo|liberaci|dios|divina|guerra|sexual|renuncio|mierda|psic|brote|choque|incondicional|oscuridad|sombra|obsesionado|eras tú|tú eras", re.I)
 def R(t0, w0, t1, w1):
     """Tramo por palabras: desde la palabra w0 (cerca de t0) hasta el final de w1 (cerca de t1)."""
@@ -65,7 +76,7 @@ def armar(bloques):
     for rangos in bloques:
         pl = []
         for ti, t in enumerate(turnos(rangos)):
-            habla = quien(t[0]); zona3 = t[0][0] < 622; fuerte_prev = False; ya_reacciono = False
+            habla = quien(t[0]); J = juego(t[0][0]); zona3 = J is not None; fuerte_prev = False; ya_reacciono = False
             fr = frases(t)
             for k, f in enumerate(fr):
                 i = f[0][0] - 0.06; fin = (fr[k + 1][0][0] - 0.06) if k + 1 < len(fr) else f[-1][1] + 0.2
@@ -73,8 +84,8 @@ def armar(bloques):
                 le_habla = bool(re.search(r"\b(tú|tu|te|ti|contigo|ítalo)\b", txt.lower())) and k > 0   # se dirige al otro: su reacción
                 reaccion = (fuerte_prev or le_habla) and not ya_reacciono
                 if zona3:
-                    yo, otro = ("M", "I") if habla == "Mel" else ("I", "M")
-                    if ti == 0 and k == 0 and len(rangos) > 1: cam, z, src = "G", None, None            # abre el intercambio: los dos
+                    yo, otro = (J[0], J[1]) if habla == "Mel" else (J[1], J[0])
+                    if ti == 0 and k == 0 and len(rangos) > 1: cam, z, src = J[2], None, None            # abre el intercambio: los dos
                     elif reaccion and fin - i <= 5: cam, z, src = otro, "punch", None                # reacción sincrónica
                     else: cam, z, src = yo, zoom_de(emo, i, fin, k), None
                 else:
@@ -82,7 +93,7 @@ def armar(bloques):
                     elif reaccion and fin - i <= 5: cam, z, src = "M9", "punch", None                  # Mel reacciona (sincrónico)
                     else:   # sin cámara de Ítalo en este tramo: Mel escuchando en sincronía (nunca un Ítalo mudo sobre su voz)
                         cam, z, src = "M9", zoom_de(emo, i, fin, k), None
-                es_reac = (zona3 and cam != {"Mel": "M", "Italo": "I"}.get(habla) and cam != "G") or (not zona3 and habla != "Mel" and cam == "M9")
+                es_reac = (zona3 and cam != {"Mel": J[0], "Italo": J[1]}.get(habla) and cam != J[2]) or (not zona3 and habla != "Mel" and cam == "M9")
                 p = plano(cam, i, fin, src, z); p["turno"] = ti; pl.append(p)
                 ya_reacciono = es_reac          # tras una reacción se vuelve siempre a quien habla
                 fuerte_prev = fuerte and not es_reac

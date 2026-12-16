@@ -8,7 +8,8 @@ python3 - "$B" "$H" "$O" <<'PY'
 import json, sys
 B, H, O = sys.argv[1:4]
 M = {"1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t": "IMG_5640.MOV", "110mTARhv4Xi7CBDjpDudFpfCQ4CoOGnU": "IMG_8554.MOV",
-     "1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU": "IMG_0007.MOV", "15b7CvDov5ntocFTzxRquxgnPy1FMBw3n": "IMG_0009.MOV"}
+     "1tf-GUpnOVBAmnZZDzUgRRlXYqIPZZcEU": "IMG_0007.MOV", "15b7CvDov5ntocFTzxRquxgnPy1FMBw3n": "IMG_0009.MOV",
+     "IMG_5643": "IMG_5643.MOV", "IMG_8556": "IMG_8556.MOV"}   # toma larga de ITALO y GENERAL en paralelo con 0009
 for n in ["cold", "resto"]:
     d = json.load(open(f"{H}/edl_{n}.json"))
     for s in d:
@@ -25,6 +26,11 @@ une() { local out="${@: -1}"; local n=$(($#-1)); local ins=(); local f=""; local
   for ((i=0;i<n;i++)); do f+="[v$i][a$i]"; done; f+="concat=n=$n:v=1:a=1[v][a]"
   ffmpeg -v error -y "${ins[@]}" -filter_complex "$f" -map "[v]" -map "[a]" "${ENC[@]}" "$out"; }
 sub cold.mp4 "$C/cold_v.mov" _cold_sub.mp4; sub resto.mp4 "$C/resto_v.mov" _resto_sub.mp4
-une cold.mp4 "$C/firma5_169.mp4" resto.mp4 "$F/capitulo_limpio.mp4"
-une _cold_sub.mp4 "$C/firma5_169.mp4" _resto_sub.mp4 "$F/capitulo_diseno.mp4"; rm -f _cold_sub.mp4 _resto_sub.mp4
+# cierre CTA de marca (16:9) con la transición circular del manual: 0,6 s de cruce de imagen y de audio
+cta() { local D; D=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$1"); local OF; OF=$(python3 -c "print(max(float('$D'.split(',')[0])-0.6,0))")
+  ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v0];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v1];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][v1]xfade=transition=circleopen:duration=0.6:offset=$OF,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v];[a0][a1]acrossfade=d=0.6:c1=tri:c2=tri[a]" -map "[v]" -map "[a]" "${ENC[@]}" -shortest "$3"; }
+CTA="$C/cierre_169.mp4"
+une cold.mp4 "$C/firma5_169.mp4" resto.mp4 _cap_limpio.mp4; cta _cap_limpio.mp4 "$CTA" "$F/capitulo_limpio.mp4"
+une _cold_sub.mp4 "$C/firma5_169.mp4" _resto_sub.mp4 _cap_diseno.mp4; cta _cap_diseno.mp4 "$CTA" "$F/capitulo_diseno.mp4"
+rm -f _cold_sub.mp4 _resto_sub.mp4 _cap_limpio.mp4 _cap_diseno.mp4
 for f in "$F/capitulo_limpio.mp4" "$F/capitulo_diseno.mp4"; do echo "$(basename "$f") video $(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$f") audio $(ffprobe -v error -select_streams a -show_entries stream=duration -of csv=p=0 "$f")"; done
