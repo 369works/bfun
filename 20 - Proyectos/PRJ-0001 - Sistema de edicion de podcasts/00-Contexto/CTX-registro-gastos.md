@@ -18,6 +18,7 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | Fecha | Qué | Modelo | cr | USD | OK | Resultado |
 |---|---|---|---|---|---|---|
 | 2026-12-16 | Borrador del intro (helecho → nautilus → remolino → galaxia → iris), 8 s 480p | Seedance 2.5 omni_reference | 24 | 1,34 | Santi, tarjeta «Borrador 480p» | Rechazado («impresionantemente mediocre»). Se rehace con la estética de pintura animada del referente. |
+| 2026-12-16 | 8 cuadros clave del intro en estilo pintura (7 salieron; el 6 lo bloqueó el filtro y no cobró) | gpt_image_2_6 | 7 | 0,39 | Santi, tarjeta «Sí, los 8 cuadros» | Hoja en /mnt/project-files/b-fun/intro_pintura/cuadros_hoja.jpg; se rehacen el 5 (estereotipo) y el 6. |
 
 ## 🔗 Relacionado
 
