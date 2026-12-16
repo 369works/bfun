@@ -33,10 +33,12 @@ COLOR709 = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "
 W, H = (1080, 1920) if a.formato == "9:16" else (1920, 1080)
 enc = json.load(open(a.encuadre)) if a.encuadre else {}
 tmp = tempfile.mkdtemp(); lista = []; t_audio = []
+T_ACUM, F_ACUM = 0.0, 0   # reloj acumulado: los cuadros de cada plano salen de él, así el video no se atrasa frente al audio
 for e in json.load(open(a.edl)):
     for i, p in enumerate(e["planos"]):
-        d = p["src_fin"] - p["src_ini"]; n = int(round(d * a.fps))
+        d = p["src_fin"] - p["src_ini"]; T_ACUM += d; n = int(round(T_ACUM * a.fps)) - F_ACUM
         if n < 1: continue
+        F_ACUM += n
         cx = enc.get(p["cam"], 0.5)
         r = "9/16" if a.formato == "9:16" else "16/9"
         # "cara": primer plano de expresión (1,4x en 16:9 desde 4K; en 9:16 se limita a 1,15x para no escalar hacia arriba)
