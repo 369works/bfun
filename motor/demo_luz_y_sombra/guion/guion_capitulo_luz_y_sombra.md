@@ -2,9 +2,11 @@
 
 Es una entrevista, así que el guion sigue la conversación real: cada tema lo abre una pregunta o un puente de Mel, cada respuesta va después de su pregunta, en el orden en que se habló, y cada pieza entra y sale en una frase completa. Se armó como un capítulo de 10 minutos con la arquitectura del manual (cold open, firma, contextualización, desarrollo, clímax y cierre). El demo es el mismo guion cortado en el primer cierre natural, cerca del minuto 4.
 
-**Duraciones.** Demo: 4:18 más el cierre animado «Ver episodio completo» (4,5 s). Capítulo completo: 10:25 más el cierre.
+**Duraciones.** Demo: 4:30 más el cierre animado «Ver episodio completo» (4,5 s). Capítulo completo: 10:25 más el cierre.
 
 **Qué queda fuera del demo.** Los dos bloques marcados «solo en 10 min» (la doctrina y el cuerpo; el actor) y todo lo que va después de la marca ✂. Los tiempos de abajo son los del capítulo de 10 minutos.
+
+**Cámaras (formato largo).** Entrevista sobria: quien habla queda en su cámara, sin zoom ni cortes rápidos; cada tema abre en el plano de los dos y en las respuestas largas se respira en el general cada 16 s o más. Los cortes rápidos y los zooms quedan para los nuggets y shorts.
 
 **Cómo se lee.** Cada intervención lleva su tiempo dentro del capítulo. El texto es la transcripción automática tal cual, con sus errores de palabra (por ejemplo «Alvarius»); el audio es el real.
 
@@ -19,9 +21,7 @@ Es una entrevista, así que el guion sigue la conversación real: cada tema lo a
 
 ### Firma de 5 s · Contexto: el espacio y el invitado
 
-**Mel** (0:19): Bienvenidos a todos a este espacio de luz y sombra
-
-**Mel** (0:23): este es un espacio donde vamos a hablar sin juicio, sin máscaras, vamos a hablar un poquito de lo trascendental
+**Mel** (0:18): Bienvenidos a todos a este espacio de luz y sombra. Bueno, acá es donde nace de esta búsqueda constante que hay más allá de la vida, de estas conversaciones que nos hacen mirar hacia adentro. Este es un espacio donde vamos a hablar sin juicio, sin máscaras, vamos a hablar un poquito de lo trascendental
 
 **Mel** (0:30): tu historia me parece muy linda, modelo, actor y ahora estás en este camino de servicio, entonces quiero que nos cuentes un poquito cómo Ítalo llegó a este camino tan profundo de la espiritualidad?
 
@@ -82,7 +82,7 @@ Es una entrevista, así que el guion sigue la conversación real: cada tema lo a
 
 **Mel**: Así es.
 
-> ✂ **Aquí termina el demo de 4 min** (≈4:18, en «el amor es la gran medicina» / «Así es»). Sigue el cierre «Ver episodio completo».
+> ✂ **Aquí termina el demo de 4 min** (≈4:30, en «el amor es la gran medicina» / «Así es»). Sigue el cierre «Ver episodio completo».
 
 **Ítalo**: Y si esta es una llave que abre una puerta para conectar con ese estado de amor infinito, pues quiero que todo el mundo la conozca, porque es algo invaluable, es un regalo...
 

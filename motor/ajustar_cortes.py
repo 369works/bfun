@@ -11,6 +11,7 @@ Solo cambia el primer plano (ini) y el último (fin) de cada segmento; los corte
 import argparse, json, subprocess, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument("edl"); ap.add_argument("wav"); ap.add_argument("--aire", type=float, default=0.35)
 ap.add_argument("--max-entrada", type=float, default=0.12, help="silencio máximo al inicio de un segmento antes de la voz (regla Santi 16 dic: sin segundos incómodos)")
+ap.add_argument("--cola", type=float, default=0.15, help="aire tras el final real de la voz")
 ap.add_argument("--palabras", default="", help="palabras_master.json: las ventanas se miden desde la primera y la última palabra")
 a = ap.parse_args(); SR = 16000; H = 0.01
 def leer(t0, t1):
@@ -66,6 +67,12 @@ for s in d:
         if sig and sig[0][0] - fin < 1.0: nfin = min(nfin, max(sig[0][0] - 0.04, fin))
         ant = [w for w in PW if w[1] < ini - 0.01]
         if ant and ini - ant[-1][1] < 1.0: nuevo = max(nuevo, min(ant[-1][1] + 0.03, ini - 0.05))
+    # cola sin hueco (Santi 16 dic: cero silencios incómodos en una unión): el corte cae a --cola s del final REAL de la voz,
+    # medido en el audio (las marcas de la transcripción salen hasta 1 s tarde). Voz = 30 ms seguidos sobre el piso + 7 dB.
+    kf = min(int((nfin - (ini - 2)) / H), len(db) - 1); k_min = max(int((fin - 1.2 - (ini - 2)) / H), 3)
+    for k in range(kf, k_min, -1):
+        if (db[k - 2:k + 1] > piso + 7).all():
+            nfin = min(nfin, max(t(k) + a.cola, fin - 1.2)); break
     nuevo, nfin = round(nuevo, 2), round(nfin, 2)
     if nuevo >= p0["fin"] - 0.3 or nfin <= p1["ini"] + 0.3: continue
     p0["src_ini"] = round(p0["src_ini"] + nuevo - p0["ini"], 3); p0["ini"] = nuevo

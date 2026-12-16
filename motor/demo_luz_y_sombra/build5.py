@@ -34,7 +34,7 @@ def R(t0, w0, t1, w1):
 import unicodedata
 def _n(x): return re.sub(r"[¿?¡!.,;:…\"«»]", "", x.lower()).strip()
 TOK = [_n(w[3]) for w in W]
-def P(t, a, b, ok=""):
+def P(t, a, b, ok="", ini=None):
     """Pieza por texto: desde la frase «a» (cerca de t) hasta el final de la frase «b». ok = avisos de hilo.py aceptados a mano."""
     A, B = [_n(x) for x in a.split()], [_n(x) for x in b.split()]
     cand = [i for i in range(len(W)) if abs(W[i][0] - t) < 30 and TOK[i:i + len(A)] == A]
@@ -42,14 +42,13 @@ def P(t, a, b, ok=""):
     i = min(cand, key=lambda k: abs(W[k][0] - t))
     for j in range(i + len(A) - len(B), min(i + 400, len(W))):
         if j >= i and TOK[j:j + len(B)] == B:
-            r = (round(W[i][0] - 0.08, 2), round(W[j + len(B) - 1][1], 2)); OK[r] = ok; return r
+            r = (ini if ini is not None else round(W[i][0] - 0.08, 2), round(W[j + len(B) - 1][1], 2)); OK[r] = ok; return r   # ini: inicio medido en el audio cuando la marca miente
     raise SystemExit(f"no encuentro el final «{b}» después de «{a}»")
 OK = {}
 GUION = [  # (bloque, demo?, piezas)
  ("cold open", True, [P(2102, "tú crees que la medicina del bufo", "después de la muerte"), P(2110, "por supuesto", "por supuesto"),
                       P(1483, "en ese momento sentí que la muerte", "estado total de liberación", "H1H2H3")]),
- ("contexto: el espacio y el invitado", True, [P(10, "bienvenidos a todos a este espacio de luz y sombra", "luz y sombra", "H2"),
-                      P(30, "este es un espacio donde vamos a hablar sin juicio", "un poquito de lo trascendental", "H1H2"),
+ ("contexto: el espacio y el invitado", True, [P(10, "bienvenidos a todos a este espacio de luz y sombra", "un poquito de lo trascendental", "H2"),
                       P(100, "tu historia me parece muy linda", "camino tan profundo de la espiritualidad", "H1"),
                       P(114, "bueno pues es algo que me ha acompañado", "desde hace 50 años")]),
  ("contexto: la meditación y la iglesia", True, [P(205, "me acuerdo mucho que al mismo tiempo", "condena no del pecado", "H1H3"),
@@ -58,7 +57,7 @@ GUION = [  # (bloque, demo?, piezas)
  ("contexto: la búsqueda", True, [P(324, "entonces empecé a explorar muchas cosas", "llegué a la ayahuasca", "H1H2H3")]),
  ("desarrollo: la pregunta por la muerte", True, [P(899, "entonces ayahuasca 18 años", "envolviendo en este camino", "H1H2H3H5")]),
  ("desarrollo: el actor", False, [P(930, "entonces empecé mi carrera de actor", "se pregunta muchas cosas", "H5")]),
- ("desarrollo: la muerte", True, [P(980, "más o menos a los 28", "pues nadie", "H1H2H3"),
+ ("desarrollo: la muerte", True, [P(980, "más o menos a los 28", "pues nadie", "H1H2H3", ini=980.38),
                       P(1036, "entonces un amigo que había tomado", "oportunidad a esta medicina", "H5")]),
  ("desarrollo: la experiencia con el bufo", True, [P(1459, "ok o sea tu acercamiento", "más allá de este cuerpo físico"),
                       P(1469, "exactamente", "exactamente"), P(1470, "nos puedes compartir esa respuesta", "esa medicina"),
@@ -88,6 +87,7 @@ GUION = [  # (bloque, demo?, piezas)
                       P(3006, "la respiración es el anclar la meditación", "saber respirar", "H1"), P(3020, "así es", "así es", "H2")]),
 ]
 DEMO = os.environ.get("CAPITULO", "demo") == "demo"
+SOBRIO = os.environ.get("ESTILO", "sobrio") == "sobrio"   # «viral» = cortes rápidos y zoom (solo nuggets/shorts)
 COLD = [GUION[0][2]]
 RESTO = [b for _, d, b in GUION[1:] if d or not DEMO]
 EMO = re.compile(r"muerte|liberaci|incondicional|eras tú|tú eras|renuncio|condena|guerra|sexual|obsesionado|precauci|gran medicina", re.I)
@@ -129,6 +129,18 @@ def armar(bloques):
         for ti, t in enumerate(turnos(rangos)):
             habla = quien(t[0]); J = juego(t[0][0]); zona3 = J is not None; fuerte_prev = False; ya_reacciono = False
             fr = frases(t)
+            if SOBRIO:   # formato largo (Santi 16 dic): entrevista sobria, quien habla en su cámara, sin zoom ni cortes rápidos
+                yo = ({"Mel": J[0], "Italo": J[1]}[habla] if zona3 else "M9"); en_cam, t_cam = None, None
+                for k, f in enumerate(fr):
+                    i = f[0][0] - 0.06; sig = fr[k + 1][0][0] if k + 1 < len(fr) else None
+                    fin = (sig - 0.06) if (sig is not None and 0 <= sig - f[-1][1] < 2) else f[-1][1] + 0.2
+                    if en_cam is None: cam = J[2] if (zona3 and ti == 0 and len(rangos) > 1 and bloques is not COLD) else yo   # abre el tema en el plano de los dos
+                    elif en_cam == J[2] if zona3 else False: cam = yo if i - t_cam >= 5 else en_cam   # del general a quien habla tras ≥5 s
+                    elif zona3 and i - t_cam >= 16 and fin - i >= 4: cam = J[2]                      # turno largo: respiro en el general cada ≥16 s
+                    else: cam = en_cam
+                    if cam != en_cam: en_cam, t_cam = cam, i
+                    p = plano(cam, i, fin); p["turno"] = ti; pl.append(p)
+                continue
             for k, f in enumerate(fr):
                 i = f[0][0] - 0.06; sig = fr[k + 1][0][0] if k + 1 < len(fr) else None
                 fin = (sig - 0.06) if (sig is not None and 0 <= sig - f[-1][1] < 2) else f[-1][1] + 0.2
