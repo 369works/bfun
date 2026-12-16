@@ -51,7 +51,7 @@ cta() { local D; D=$(ffprobe -v error -select_streams v -show_entries stream=dur
   ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v0];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v1];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][v1]xfade=transition=circleopen:duration=0.6:offset=$OF,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v];[a0][a1]acrossfade=d=0.6:c1=tri:c2=tri[a]" -map "[v]" -map "[a]" "${ENC[@]}" -shortest "$3"; }
 CTA="$C/cierre_169.mp4"
 # intro del podcast: metamorfosis en pintura (intro_pintura.py); INTRO=$C/firma5_169.mp4 vuelve a la firma de 5 s
-INTRO="${INTRO:-$C/intro_bfun_169.mp4}"
+INTRO="${INTRO:-$C/intro_puentes_169.mp4}"
 une cold.mp4 "$INTRO" resto.mp4 _cap_limpio.mp4; cta _cap_limpio.mp4 "$CTA" "$F/capitulo_limpio.mp4"
 une _cold_sub.mp4 "$INTRO" _resto_sub.mp4 _cap_diseno.mp4; cta _cap_diseno.mp4 "$CTA" "$F/capitulo_diseno.mp4"
 rm -f _cold_sub.mp4 _resto_sub.mp4 _cap_limpio.mp4 _cap_diseno.mp4
