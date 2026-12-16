@@ -59,7 +59,7 @@ grande = 92 if a.formato == "9:16" else 70
 if a.estilo == "bfun":
     mv = int(H * (0.40 if a.formato == '9:16' else 0.10)); tam = 78 if a.formato == '9:16' else 58
     estilo = (f"Style: S,{a.fuente},{tam},&H00EAF1F6,&H00EAF1F6,&H1A2B2313,&H1A2B2313,0,0,0,0,100,100,0,0,3,16,0,2,60,60,{mv},1\n"
-              f"Style: N,Inter Bold,{38 if a.formato == '9:16' else 30},&H00C6D99A,&H00C6D99A,&H1A2B2313,&H1A2B2313,0,0,0,0,100,100,3,0,3,11,0,2,60,60,{mv + tam + 52},1")
+              f"Style: N,Inter Bold,{38 if a.formato == '9:16' else 30},&H00EAF1F6,&H00EAF1F6,&H1A2B2313,&H1A2B2313,0,0,0,0,100,100,3,0,3,11,0,2,60,60,{mv + tam + 52},1")
 elif a.estilo == "caja":
     estilo = f"Style: S,{a.fuente},{64 if a.formato == '9:16' else 52},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,12,0,2,60,60,{int(H * (0.40 if a.formato == '9:16' else 0.10))},1"
 else:
@@ -92,7 +92,7 @@ for seg in salida:
         q = b[0][3]
         if a.estilo == "bfun" and q in nombres and q not in vistos:
             vistos.add(q); ev.append(f"Dialogue: 1,{ts(b[0][0])},{ts(b[0][0] + 2.6)},N,,0,0,0,,{nombres[q]}")
-        base = "{\\c&HC6D99A&}" if a.estilo == "bfun" and q == a.host else ""
+        base = ""  # todos los subtítulos blancos (Santi 15 dic 23:53Z)
         for j, (i, f, *_) in enumerate(b):
             fj = b[j + 1][0] if j + 1 < len(b) else fin_b
             txt = []

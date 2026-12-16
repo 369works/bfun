@@ -18,7 +18,7 @@ PY
 cd "$O"
 python3 "$H/../render.py" edl_cold_local.json --audio master48.wav --formato 16:9 --encuadre "$H/encuadre169.json" --out cold.mp4
 python3 "$H/../render.py" edl_resto_local.json --audio master48.wav --formato 16:9 --encuadre "$H/encuadre169.json" --out resto.mp4
-ENC=(-c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -r 30 -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart)
+ENC=(-c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -r 30 -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart)
 sub() { ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v][1:v]overlay=eof_action=pass:format=auto[v]" -map "[v]" -map 0:a "${ENC[@]}" "$3"; }
 une() { local out="${@: -1}"; local n=$(($#-1)); local ins=(); local f=""; local i=0
   for x in "${@:1:$n}"; do ins+=(-i "$x"); f+="[$i:v]setsar=1,fps=30,format=yuv420p[v$i];[$i:a]aresample=48000,aformat=channel_layouts=stereo[a$i];"; i=$((i+1)); done

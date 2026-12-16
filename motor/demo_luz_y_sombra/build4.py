@@ -80,10 +80,8 @@ def armar(bloques):
                 else:
                     if habla == "Mel": cam, z, src = "M9", zoom_de(emo, i, fin, k), None
                     elif reaccion and fin - i <= 5: cam, z, src = "M9", "punch", None                  # Mel reacciona (sincrónico)
-                    else:
-                        cam = "G" if (k % 3 == 2) else "I"
-                        z = "cara" if cam == "G" else zoom_de(emo, i, fin, k)
-                        src = cutaway(fin - i) - ID[cam][1]
+                    else:   # sin cámara de Ítalo en este tramo: Mel escuchando en sincronía (nunca un Ítalo mudo sobre su voz)
+                        cam, z, src = "M9", zoom_de(emo, i, fin, k), None
                 es_reac = (zona3 and cam != {"Mel": "M", "Italo": "I"}.get(habla) and cam != "G") or (not zona3 and habla != "Mel" and cam == "M9")
                 p = plano(cam, i, fin, src, z); p["turno"] = ti; pl.append(p)
                 ya_reacciono = es_reac          # tras una reacción se vuelve siempre a quien habla

@@ -7,7 +7,7 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: S,Inter ExtraBold,78,&H00EAF1F6,&H00EAF1F6,&H1A2B2313,&H1A2B2313,0,0,0,0,100,100,0,0,3,16,0,2,60,60,768,1
-Style: N,Inter Bold,38,&H00C6D99A,&H00C6D99A,&H1A2B2313,&H1A2B2313,0,0,0,0,100,100,3,0,3,11,0,2,60,60,898,1
+Style: N,Inter Bold,38,&H00EAF1F6,&H00EAF1F6,&H1A2B2313,&H1A2B2313,0,0,0,0,100,100,3,0,3,11,0,2,60,60,898,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -82,18 +82,18 @@ Dialogue: 0,0:00:20.24,0:00:20.48,S,,0,0,0,,al cuerpo también
 Dialogue: 0,0:00:20.48,0:00:20.88,S,,0,0,0,,al cuerpo también
 Dialogue: 0,0:00:20.88,0:00:21.90,S,,0,0,0,,al cuerpo también
 Dialogue: 1,0:00:21.96,0:00:24.56,N,,0,0,0,,MEL · HOST
-Dialogue: 0,0:00:21.96,0:00:22.60,S,,0,0,0,,{\c&HC6D99A&}porque la luz
-Dialogue: 0,0:00:22.60,0:00:23.06,S,,0,0,0,,{\c&HC6D99A&}porque la luz
-Dialogue: 0,0:00:23.06,0:00:23.14,S,,0,0,0,,{\c&HC6D99A&}porque la luz
-Dialogue: 0,0:00:23.14,0:00:23.36,S,,0,0,0,,{\c&HC6D99A&}no puede coexistir
-Dialogue: 0,0:00:23.36,0:00:23.50,S,,0,0,0,,{\c&HC6D99A&}no puede coexistir
-Dialogue: 0,0:00:23.50,0:00:24.02,S,,0,0,0,,{\c&HC6D99A&}no puede coexistir
-Dialogue: 0,0:00:24.02,0:00:24.14,S,,0,0,0,,{\c&HC6D99A&}sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:24.14,0:00:24.30,S,,0,0,0,,{\c&HC6D99A&}sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:24.30,0:00:24.88,S,,0,0,0,,{\c&HC6D99A&}sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:24.93,0:00:25.19,S,,0,0,0,,{\c&HC6D99A&}Cuéntame un poquito
-Dialogue: 0,0:00:25.19,0:00:25.33,S,,0,0,0,,{\c&HC6D99A&}Cuéntame un poquito
-Dialogue: 0,0:00:25.33,0:00:25.53,S,,0,0,0,,{\c&HC6D99A&}Cuéntame un poquito
-Dialogue: 0,0:00:25.53,0:00:25.67,S,,0,0,0,,{\c&HC6D99A&}de tu {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:25.67,0:00:25.77,S,,0,0,0,,{\c&HC6D99A&}de tu {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:25.77,0:00:26.57,S,,0,0,0,,{\c&HC6D99A&}de tu {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:21.96,0:00:22.60,S,,0,0,0,,porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}
+Dialogue: 0,0:00:22.60,0:00:23.06,S,,0,0,0,,porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}
+Dialogue: 0,0:00:23.06,0:00:23.14,S,,0,0,0,,porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}
+Dialogue: 0,0:00:23.14,0:00:23.36,S,,0,0,0,,no puede coexistir
+Dialogue: 0,0:00:23.36,0:00:23.50,S,,0,0,0,,no puede coexistir
+Dialogue: 0,0:00:23.50,0:00:24.02,S,,0,0,0,,no puede coexistir
+Dialogue: 0,0:00:24.02,0:00:24.14,S,,0,0,0,,sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}
+Dialogue: 0,0:00:24.14,0:00:24.30,S,,0,0,0,,sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}
+Dialogue: 0,0:00:24.30,0:00:24.88,S,,0,0,0,,sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}
+Dialogue: 0,0:00:24.93,0:00:25.19,S,,0,0,0,,Cuéntame un poquito
+Dialogue: 0,0:00:25.19,0:00:25.33,S,,0,0,0,,Cuéntame un poquito
+Dialogue: 0,0:00:25.33,0:00:25.53,S,,0,0,0,,Cuéntame un poquito
+Dialogue: 0,0:00:25.53,0:00:25.67,S,,0,0,0,,de tu {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}
+Dialogue: 0,0:00:25.67,0:00:25.77,S,,0,0,0,,de tu {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}
+Dialogue: 0,0:00:25.77,0:00:26.57,S,,0,0,0,,de tu {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}

@@ -15,13 +15,13 @@
  {
   "planos": [
    {
-    "cam": "I",
-    "archivo": "http://127.0.0.1:8765/1lxFu3dabfyxWvTyufBKZoE7EX_C_rS2t",
+    "cam": "M9",
+    "archivo": "http://127.0.0.1:8765/15b7CvDov5ntocFTzxRquxgnPy1FMBw3n",
     "ini": 1482.5,
     "fin": 1487.95,
-    "src_ini": 11.64,
-    "src_fin": 17.09,
-    "zoom": "golpe"
+    "src_ini": 591.5,
+    "src_fin": 596.95,
+    "zoom": "cara"
    }
   ]
  }

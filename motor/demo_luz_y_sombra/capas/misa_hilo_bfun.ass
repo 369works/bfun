@@ -7,7 +7,7 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: S,Inter ExtraBold,78,&H00EAF1F6,&H00EAF1F6,&H1A2B2313,&H1A2B2313,0,0,0,0,100,100,0,0,3,16,0,2,60,60,768,1
-Style: N,Inter Bold,38,&H00C6D99A,&H00C6D99A,&H1A2B2313,&H1A2B2313,0,0,0,0,100,100,3,0,3,11,0,2,60,60,898,1
+Style: N,Inter Bold,38,&H00EAF1F6,&H00EAF1F6,&H1A2B2313,&H1A2B2313,0,0,0,0,100,100,3,0,3,11,0,2,60,60,898,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -45,8 +45,8 @@ Dialogue: 0,0:00:09.36,0:00:10.32,S,,0,0,0,,el sermón
 Dialogue: 0,0:00:10.34,0:00:10.42,S,,0,0,0,,pues que ahora
 Dialogue: 0,0:00:10.42,0:00:10.52,S,,0,0,0,,pues que ahora
 Dialogue: 0,0:00:10.52,0:00:10.60,S,,0,0,0,,pues que ahora
-Dialogue: 0,0:00:10.60,0:00:10.82,S,,0,0,0,,había {\c&H8CC4E9&\fscx110\fscy110}juicio{\r}
-Dialogue: 0,0:00:10.82,0:00:11.60,S,,0,0,0,,había {\c&H8CC4E9&\fscx110\fscy110}juicio{\r}
+Dialogue: 0,0:00:10.60,0:00:10.82,S,,0,0,0,,había juicio
+Dialogue: 0,0:00:10.82,0:00:11.60,S,,0,0,0,,había juicio
 Dialogue: 0,0:00:11.60,0:00:11.66,S,,0,0,0,,había más separación
 Dialogue: 0,0:00:11.66,0:00:11.86,S,,0,0,0,,había más separación
 Dialogue: 0,0:00:11.86,0:00:12.68,S,,0,0,0,,había más separación
@@ -110,18 +110,18 @@ Dialogue: 0,0:00:31.25,0:00:31.49,S,,0,0,0,,al cuerpo también
 Dialogue: 0,0:00:31.49,0:00:31.89,S,,0,0,0,,al cuerpo también
 Dialogue: 0,0:00:31.89,0:00:32.91,S,,0,0,0,,al cuerpo también
 Dialogue: 1,0:00:32.95,0:00:35.55,N,,0,0,0,,MEL · HOST
-Dialogue: 0,0:00:32.95,0:00:33.35,S,,0,0,0,,{\c&HC6D99A&}El {\c&H8CC4E9&\fscx110\fscy110}pecado{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:33.35,0:00:34.37,S,,0,0,0,,{\c&HC6D99A&}El {\c&H8CC4E9&\fscx110\fscy110}pecado{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:35.05,0:00:35.33,S,,0,0,0,,{\c&HC6D99A&}la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:35.33,0:00:36.11,S,,0,0,0,,{\c&HC6D99A&}la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:36.83,0:00:37.07,S,,0,0,0,,{\c&HC6D99A&}la {\c&H8CC4E9&\fscx110\fscy110}sombra{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:37.07,0:00:37.82,S,,0,0,0,,{\c&HC6D99A&}la {\c&H8CC4E9&\fscx110\fscy110}sombra{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:37.82,0:00:38.37,S,,0,0,0,,{\c&HC6D99A&}porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:38.37,0:00:38.83,S,,0,0,0,,{\c&HC6D99A&}porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:38.83,0:00:38.91,S,,0,0,0,,{\c&HC6D99A&}porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:38.91,0:00:39.13,S,,0,0,0,,{\c&HC6D99A&}no puede coexistir
-Dialogue: 0,0:00:39.13,0:00:39.27,S,,0,0,0,,{\c&HC6D99A&}no puede coexistir
-Dialogue: 0,0:00:39.27,0:00:39.79,S,,0,0,0,,{\c&HC6D99A&}no puede coexistir
-Dialogue: 0,0:00:39.79,0:00:39.91,S,,0,0,0,,{\c&HC6D99A&}sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:39.91,0:00:40.07,S,,0,0,0,,{\c&HC6D99A&}sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
-Dialogue: 0,0:00:40.07,0:00:40.54,S,,0,0,0,,{\c&HC6D99A&}sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}{\c&HC6D99A&}
+Dialogue: 0,0:00:32.95,0:00:33.35,S,,0,0,0,,El {\c&H8CC4E9&\fscx110\fscy110}pecado{\r}
+Dialogue: 0,0:00:33.35,0:00:34.37,S,,0,0,0,,El {\c&H8CC4E9&\fscx110\fscy110}pecado{\r}
+Dialogue: 0,0:00:35.05,0:00:35.33,S,,0,0,0,,la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}
+Dialogue: 0,0:00:35.33,0:00:36.11,S,,0,0,0,,la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}
+Dialogue: 0,0:00:36.83,0:00:37.07,S,,0,0,0,,la {\c&H8CC4E9&\fscx110\fscy110}sombra{\r}
+Dialogue: 0,0:00:37.07,0:00:37.82,S,,0,0,0,,la {\c&H8CC4E9&\fscx110\fscy110}sombra{\r}
+Dialogue: 0,0:00:37.82,0:00:38.37,S,,0,0,0,,porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}
+Dialogue: 0,0:00:38.37,0:00:38.83,S,,0,0,0,,porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}
+Dialogue: 0,0:00:38.83,0:00:38.91,S,,0,0,0,,porque la {\c&H8CC4E9&\fscx110\fscy110}luz{\r}
+Dialogue: 0,0:00:38.91,0:00:39.13,S,,0,0,0,,no puede coexistir
+Dialogue: 0,0:00:39.13,0:00:39.27,S,,0,0,0,,no puede coexistir
+Dialogue: 0,0:00:39.27,0:00:39.79,S,,0,0,0,,no puede coexistir
+Dialogue: 0,0:00:39.79,0:00:39.91,S,,0,0,0,,sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}
+Dialogue: 0,0:00:39.91,0:00:40.07,S,,0,0,0,,sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}
+Dialogue: 0,0:00:40.07,0:00:40.54,S,,0,0,0,,sin la {\c&H8CC4E9&\fscx110\fscy110}oscuridad{\r}

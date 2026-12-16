@@ -48,6 +48,12 @@ resumen: "Lo que aprendimos en B-Fun y que cambia cómo trabajamos la próxima v
 - Qué reglas de cámara funcionaron en el montaje y cuáles hubo que cambiar.
 - Qué faltó para que el capítulo y el viral quedaran «de podcast internacional».
 
+## A24 · Color HDR, voces y planos de relleno (15–16 dic)
+
+- El rosado y la imagen quemada venían de pasar video HLG BT.2020 a H.264 sin convertir y con las etiquetas HDR. Arreglo: LUT HLG→SDR (mobius) y etiquetas bt709 en todo encode. Se probó la LUT contra zscale (diferencia media 2,5/255).
+- Un plano de Ítalo en silencio sobre su voz se nota enseguida (Santi lo detectó en el segundo plano del capítulo). Fuera de la zona con tres cámaras se usa a Mel escuchando.
+- Una risa no se corta en una bajada de 50 ms: se deja terminar hasta una pausa real (medida con energía cada 50 ms).
+
 ## 🔗 Relacionado
 
 - [[CTX-reglas-firmes]]

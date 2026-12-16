@@ -17,6 +17,19 @@ import argparse, json, os, subprocess, tempfile
 ap = argparse.ArgumentParser(); ap.add_argument("edl"); ap.add_argument("--audio", required=True)
 ap.add_argument("--formato", default="9:16"); ap.add_argument("--out", required=True)
 ap.add_argument("--encuadre"); ap.add_argument("--fps", type=int, default=30); a = ap.parse_args()
+# COLOR (regla firme, 15 dic): los iPhone graban en HDR (HLG, BT.2020, 10 bits). Sin convertir, el video normal sale con la piel
+# rosada y quemada. Cada fuente HDR pasa por luts/hlg2020_a_sdr709.cube (HLG → lineal a 203 nits → BT.709 → tonemap mobius,
+# hecho con zscale y verificado contra él: diferencia media 2,5/255) y la salida se marca BT.709. El LUT funciona en
+# cualquier ffmpeg, también sin zscale (el del Mac).
+LUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "luts", "hlg2020_a_sdr709.cube")
+_hdr = {}
+def es_hdr(f):
+    if f not in _hdr:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
+                            "-of", "csv=p=0", f], capture_output=True, text=True)
+        _hdr[f] = r.stdout.strip().split(",")[0] in ("arib-std-b67", "smpte2084")
+    return _hdr[f]
+COLOR709 = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
 W, H = (1080, 1920) if a.formato == "9:16" else (1920, 1080)
 enc = json.load(open(a.encuadre)) if a.encuadre else {}
 tmp = tempfile.mkdtemp(); lista = []; t_audio = []
@@ -48,7 +61,9 @@ for e in json.load(open(a.edl)):
         for intento in range(4):  # por URL un tramo puede cortarse: se verifica que salgan todos los cuadros
             subprocess.run(["ffmpeg", "-v", "error", "-y", *net, "-ss", str(p["src_ini"]), "-i", p["archivo"],
                             "-frames:v", str(n), "-an", "-vf",
-                            f"fps={a.fps},{crop}{z},scale={W}:{H}:flags=lanczos,setsar=1", "-c:v", "libx264", "-crf", "14",
+                            (f"fps={a.fps}," + (f"scale=in_color_matrix=bt2020:in_range=tv,format=gbrp16le,lut3d='{LUT}':interp=tetrahedral," if es_hdr(p["archivo"]) else "")
+                             + f"{crop}{z},scale={W}:{H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1"),
+                            *COLOR709, "-c:v", "libx264", "-crf", "14",
                             "-preset", "fast", "-pix_fmt", "yuv420p", f], check=False)
             r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries",
                                 "stream=nb_read_frames", "-of", "csv=p=0", f], capture_output=True, text=True)
@@ -66,5 +81,5 @@ af = "".join(f"[0:a]atrim={s}:{f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t
 af += "".join(f"[a{i}]" for i in range(len(t_audio))) + f"concat=n={len(t_audio)}:v=0:a=1,loudnorm=I=-14:TP=-1:LRA=11[a]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.audio, "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "l.txt"),
                 "-filter_complex", af, "-map", "1:v", "-map", "[a]", "-c:v", "libx264", "-crf", "17", "-preset", "slow",
-                "-pix_fmt", "yuv420p", "-r", str(a.fps), "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", a.out], check=True)
+                "-pix_fmt", "yuv420p", *COLOR709, "-r", str(a.fps), "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", a.out], check=True)
 print("->", a.out)

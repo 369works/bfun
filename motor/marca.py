@@ -68,33 +68,65 @@ def sello(dur, out):
                     "-i", f"{tmp}/intro.mov", "-stream_loop", "-1", "-i", f"{tmp}/giro.mov", "-filter_complex",
                     f"[2:v]setpts=PTS+1.1/TB[g];[0:v][1:v]overlay=eof_action=pass:format=auto[x];[x][g]overlay={x}:{y}:enable='gte(t,1.1)':format=auto:shortest=1,"
                     f"trim=duration={dur:.3f}", "-c:v", "qtrle", "-pix_fmt", "argb", out], check=True)
-def texto(d, y, s, f, color, alfa, esp=0):
+def texto(d, y, s, f, color, alfa, esp=0, hasta=None):
     capa = Image.new("RGBA", d.im.size if False else d._image.size, (0, 0, 0, 0)); d0 = d; d = ImageDraw.Draw(capa)
     if esp:   # mayúsculas espaciadas (rótulos del manual)
         anchos = [d.textlength(c, font=f) for c in s]; tot = sum(anchos) + esp * SS * (len(s) - 1); x = (W * SS - tot) / 2
-        for c, w in zip(s, anchos): d.text((x, y * SS), c, font=f, fill=color + (alfa,)); x += w + esp * SS
+        for j, (c, w) in enumerate(zip(s, anchos)):
+            if hasta is None or j < hasta: d.text((x, y * SS), c, font=f, fill=color + (alfa,))
+            x += w + esp * SS
     else:
         w = d.textlength(s, font=f); d.text(((W * SS - w) / 2, y * SS), s, font=f, fill=color + (alfa,))
     d0._image.alpha_composite(capa)   # mezcla real: el texto que aparece se funde, no se oscurece
-def cierre(out, titulo, invitado, donde, dur=3.5):
+def pastilla(d, cx, cy, w, h, prog_borde, prog_relleno, alfa, pulso=0.0):
+    """Botón: borde verde agua que se dibuja, relleno que avanza como una barra de carga, triángulo de play."""
+    x0, y0, x1, y1 = (cx - w / 2) * SS, (cy - h / 2) * SS, (cx + w / 2) * SS, (cy + h / 2) * SS; rad = h / 2 * SS
+    if pulso > 0:   # onda que sale del botón y se desvanece
+        e = 26 * pulso * SS; d.rounded_rectangle([x0 - e, y0 - e, x1 + e, y1 + e], radius=rad + e, outline=AGUA + (int(150 * (1 - pulso) * alfa / 255),), width=2 * SS)
+    if prog_relleno > 0:
+        capa = Image.new("RGBA", d._image.size, (0, 0, 0, 0)); dc = ImageDraw.Draw(capa)
+        dc.rounded_rectangle([x0, y0, x1, y1], radius=rad, fill=AGUA + (int(255 * alfa / 255),))
+        m = Image.new("L", capa.size, 0); ImageDraw.Draw(m).rectangle([x0, y0, x0 + (x1 - x0) * prog_relleno, y1], fill=255)
+        capa.putalpha(Image.composite(capa.split()[3], m, m)); d._image.alpha_composite(capa)
+    if prog_borde > 0: d.rounded_rectangle([x0, y0, x1, y1], radius=rad, outline=AGUA + (int(255 * min(prog_borde * 2, 1) * alfa / 255),), width=3 * SS)
+def cierre(out, titulo, invitado, donde, dur=4.0):
+    """Tarjeta final animada (entra con transición circular desde el video en viral_mac.sh)."""
     tmp = tempfile.mkdtemp(); n = int(dur * FPS)
-    f1, f2, f3, f4, f5 = fuente("LiberationSerif-Regular.ttf", 38), fuente("LiberationSans-Bold.ttf", 96), fuente("LiberationSans-Regular.ttf", 46), \
-        fuente("LiberationSans-Bold.ttf", 42), fuente("LiberationSerif-Italic.ttf", 40)
+    f1, f2, f3, f4, f5 = fuente("LiberationSerif-Regular.ttf", 36), fuente("LiberationSans-Bold.ttf", 100), fuente("LiberationSans-Regular.ttf", 46), \
+        fuente("LiberationSans-Bold.ttf", 40), fuente("LiberationSerif-Italic.ttf", 40)
+    kicker = "MIRA EL EPISODIO COMPLETO"
     for i in range(n):
         t = i / FPS; im = Image.new("RGBA", (W * SS, H * SS), NOCHE + (255,)); d = ImageDraw.Draw(im)
-        simbolo(d, W / 2, 640, 170, 2 * math.pi * t / 10, ease(t / 0.8))
+        simbolo(d, W / 2, 560, 150, 2 * math.pi * t / 6, ease((t - 0.15) / 0.8))
         def bloque(t0, y, s, f, c, esp=0):
-            p = ease((t - t0) / 0.45); texto(d, y + 24 * (1 - p), s, f, c, int(255 * p), esp)
-        bloque(0.45, 905, "MIRA EL EPISODIO COMPLETO", f1, CREMA, 9)
-        bloque(0.60, 975, titulo, f2, BLANCO)
-        bloque(0.75, 1100, invitado, f3, GRIS)
-        bloque(1.00, 1230, donde, f4, AGUA)
-        bloque(1.30, 1560, "B FUN", fuente("LiberationSans-Bold.ttf", 54), BLANCO, 14)
-        bloque(1.45, 1640, "Wake up. Have fun.", f5, CREMA)
-        fin = ease((t - (dur - 0.35)) / 0.35)                      # fundido a negro al final
+            p = ease((t - t0) / 0.45); texto(d, y + 28 * (1 - p), s, f, c, int(255 * p), esp)
+        k = int(len(kicker) * ease((t - 0.45) / 0.6))                       # el rótulo se escribe letra por letra
+        if k: texto(d, 800, kicker, f1, CREMA, 255, 9, hasta=k)   # posiciones del rótulo completo: no se corre al escribirse
+        bloque(0.70, 860, titulo, f2, BLANCO)
+        bloque(0.85, 990, invitado, f3, GRIS)
+        pb = ease((t - 1.05) / 0.4); pr = ease((t - 1.35) / 0.8); al = int(255 * pb)
+        pul = ((t - 2.2) % 0.9) / 0.9 if t > 2.2 else 0
+        pastilla(d, W / 2, 1180, 740, 112, pb, pr, al, pul)
+        if pb > 0:                                                              # play + texto del botón (cambia a oscuro al llenarse)
+            col = NOCHE if pr > 0.55 else AGUA
+            anchob = 36 + 24 + d.textlength("VER EPISODIO COMPLETO", font=f4) / SS; tx = W / 2 - anchob / 2 + 18   # play + texto centrados en el botón
+            d.polygon([((tx - 18) * SS, 1158 * SS), ((tx - 18) * SS, 1202 * SS), ((tx + 18) * SS, 1180 * SS)], fill=col + (al,))
+            capa = Image.new("RGBA", im.size, (0, 0, 0, 0)); dc = ImageDraw.Draw(capa)
+            dc.text(((tx + 42) * SS, 1180 * SS), "VER EPISODIO COMPLETO", font=f4, fill=col + (al,), anchor="lm"); im.alpha_composite(capa)
+        bloque(1.55, 1268, donde, fuente("LiberationSans-Regular.ttf", 38), GRIS)
+        bloque(1.70, 1560, "B FUN", fuente("LiberationSans-Bold.ttf", 54), BLANCO, 14)
+        bloque(1.85, 1640, "Wake up. Have fun.", f5, CREMA)
+        fin = ease((t - (dur - 0.35)) / 0.35)
         if fin > 0: im = Image.alpha_composite(im, Image.new("RGBA", im.size, (0, 0, 0, int(255 * fin))))
         bajar(im).convert("RGB").save(f"{tmp}/{i:05d}.png")
-    video(tmp, n, out, alfa=False)
+    # sonido de firma: un acorde suave que despierta (sin clichés), −22 dB
+    son = f"{tmp}/s.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                    f"aevalsrc='0.07*(sin(2*PI*220*t)+0.7*sin(2*PI*330*t)+0.4*sin(2*PI*440*t))*min(t/0.6,1)*exp(-max(t-1.2,0)*1.1)':s=48000:d={dur}",
+                    "-af", "aformat=channel_layouts=stereo,afade=t=out:st=" + f"{dur - 0.4}:d=0.4", son], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{tmp}/%05d.png", "-i", son, "-c:v", "libx264", "-crf", "16",
+                    "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("modo", choices=["sello", "cierre"]); ap.add_argument("args", nargs="+")
     ap.add_argument("--titulo", default="Luz y Sombra"); ap.add_argument("--invitado", default="con Ítalo")
