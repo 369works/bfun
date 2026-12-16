@@ -59,3 +59,9 @@ resumen: "Lo que aprendimos en B-Fun y que cambia cómo trabajamos la próxima v
 - [[CTX-reglas-firmes]]
 - [[CTX-capacidades-reutilizables]]
 - [[2026-12-15-motor-y-dos-workflows]]
+
+## 16 dic · El extractor de estéticas no medía la velocidad de la animación
+- Santi rechazó la animación del intro por lenta («necesita mucho más movimiento, como en el referente»). diseca/ficha miden cortes, color y duración de plano, no cuánto cambia la imagen DENTRO del plano.
+- Nuevo módulo `motor/movimiento.py`: cuadros únicos por segundo, cambio de imagen cada 0,25 s y transformaciones grandes por segundo. Referente (pintura stop-motion): 12,6 únicos/s, cambio 34,6, una transformación grande cada 0,4 s. Seedance 2.5 con un solo cuadro de inicio: cambio 1–14 y ninguna transformación grande.
+- Acelerar ×3, animar en dos y meter estrobos entre planos (gratis) sube el cambio a 16,6, todavía la mitad.
+- Regla: medir el movimiento del referente ANTES de generar, y no entregar nada por debajo de la mitad de su valor. Para metamorfosis rápidas, generar con cuadro inicial y final distintos (start_image + end_image) y acelerar en el montaje.
