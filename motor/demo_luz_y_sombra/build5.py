@@ -124,7 +124,7 @@ def zoom_de(fuerte_emo, i, fin, k):
     if fuerte_emo and i - ULT_GOLPE >= 12: ULT_GOLPE = i; return "golpe"
     return "push-in" if (fin - i >= 3.5 and k % 2 == 0) else ("punch" if k % 2 else None)
 def armar(bloques):
-    global ULT_GOLPE; ULT_GOLPE = -99
+    global ULT_GOLPE, ULT_EMPUJE; ULT_GOLPE = ULT_EMPUJE = -99
     edl = []
     for rangos in bloques:
         pl = []
@@ -132,7 +132,7 @@ def armar(bloques):
             habla = quien(t[0]); J = juego(t[0][0]); zona3 = J is not None; fuerte_prev = False; ya_reacciono = False
             fr = frases(t)
             if SOBRIO:   # formato largo (Santi 16 dic): entrevista sobria, quien habla en su cámara, sin zoom ni cortes rápidos
-                yo = ({"Mel": J[0], "Italo": J[1]}[habla] if zona3 else "M9"); en_cam, t_cam = None, None
+                yo = ({"Mel": J[0], "Italo": J[1]}[habla] if zona3 else "M9"); en_cam, t_cam, empuje, reac_pend = None, None, False, False
                 for k, f in enumerate(fr):
                     i = f[0][0] - 0.06; sig = fr[k + 1][0][0] if k + 1 < len(fr) else None
                     fin = (sig - 0.06) if (sig is not None and 0 <= sig - f[-1][1] < 2) else f[-1][1] + 0.2
@@ -140,8 +140,18 @@ def armar(bloques):
                     elif en_cam == J[2] if zona3 else False: cam = yo if i - t_cam >= 5 else en_cam   # del general a quien habla tras ≥5 s
                     elif zona3 and i - t_cam >= 16 and fin - i >= 4: cam = J[2]                      # turno largo: respiro en el general cada ≥16 s
                     else: cam = en_cam
-                    if cam != en_cam: en_cam, t_cam = cam, i
-                    p = plano(cam, i, fin); p["turno"] = ti; pl.append(p)
+                    if cam != en_cam: en_cam, t_cam, empuje = cam, i, False
+                    # Santi 16 dic: zoom SOLO en los momentos emocionantes o emocionales que valgan la pena: acercamiento lento
+                    # (100→108 %) sobre quien habla, que sigue hasta que cambia la cámara (nunca vuelve de golpe al abierto).
+                    txt = " ".join(w[3] for w in f)
+                    if reac_pend and zona3 and fin - i >= 1.5:   # tras la frase impactante: la cara de quien escucha, en sincronía
+                        otro = J[1] if habla == "Mel" else J[0]; corte = min(fin, i + 3.5); reac_pend = False
+                        p = plano(otro, i, corte, zoom="push-in"); p["turno"] = ti; pl.append(p)
+                        if fin - corte < 0.8: p["fin"] = round(fin, 2); p["src_fin"] = round(p["src_ini"] + fin - i, 3); en_cam = otro; continue
+                        i = corte; cam = yo; en_cam, t_cam, empuje = yo, i, False
+                    if not empuje and cam == yo and EMO.search(txt) and fin - i >= 3 and i - ULT_EMPUJE >= 40:
+                        empuje = True; ULT_EMPUJE = i; reac_pend = True
+                    p = plano(cam, i, fin, zoom="push-in" if empuje else None); p["turno"] = ti; pl.append(p)
                 continue
             for k, f in enumerate(fr):
                 i = f[0][0] - 0.06; sig = fr[k + 1][0][0] if k + 1 < len(fr) else None
