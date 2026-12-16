@@ -62,7 +62,7 @@ for e in json.load(open(a.edl)):
             subprocess.run(["ffmpeg", "-v", "error", "-y", *net, "-ss", str(p["src_ini"]), "-i", p["archivo"],
                             "-frames:v", str(n), "-an", "-vf",
                             (f"fps={a.fps}," + (f"scale=in_color_matrix=bt2020:in_range=tv,format=gbrp16le,lut3d='{LUT}':interp=tetrahedral," if es_hdr(p["archivo"]) else "")
-                             + f"{crop}{z},scale={W}:{H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1"),
+                             + f"{crop}{z},scale={W}:{H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"),  # marca bt709 en cada cuadro (si no, hereda HLG del iPhone)
                             *COLOR709, "-c:v", "libx264", "-crf", "14",
                             "-preset", "fast", "-pix_fmt", "yuv420p", f], check=False)
             r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries",
@@ -80,6 +80,6 @@ af = "".join(f"[0:a]atrim={s}:{f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t
              for i, (s, f) in enumerate(t_audio))
 af += "".join(f"[a{i}]" for i in range(len(t_audio))) + f"concat=n={len(t_audio)}:v=0:a=1,loudnorm=I=-14:TP=-1:LRA=11[a]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.audio, "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "l.txt"),
-                "-filter_complex", af, "-map", "1:v", "-map", "[a]", "-c:v", "libx264", "-crf", "17", "-preset", "slow",
+                "-filter_complex", af, "-map", "1:v", "-vf", "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv", "-map", "[a]", "-c:v", "libx264", "-crf", "17", "-preset", "slow",
                 "-pix_fmt", "yuv420p", *COLOR709, "-r", str(a.fps), "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", a.out], check=True)
 print("->", a.out)

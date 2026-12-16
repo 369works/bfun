@@ -20,11 +20,11 @@ cd "$O"
 python3 "$H/../render.py" "edl_${N}_local.json" --audio master48.wav --formato 9:16 --encuadre "$H/encuadre916.json" --out "${N}.mp4"
 ENC=(-c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -r 30 -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart)
 # Une el video con el cierre: transición circular de 0,6 s (círculo del manual que se abre) y cruce de audio igual de largo
-une() { local D; D=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$1"); local OF; OF=$(python3 -c "print(max(float('$D')-0.6,0))")
-  ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v0];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v1];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][v1]xfade=transition=circleopen:duration=0.6:offset=$OF[v];[a0][a1]acrossfade=d=0.6:c1=tri:c2=tri[a]" -map "[v]" -map "[a]" "${ENC[@]}" "$3"; }
+une() { local D; D=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$1"); local OF; OF=$(python3 -c "print(max(float('$D'.split(',')[0])-0.6,0))")
+  ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v]setsar=1,fps=30,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv,settb=1/30[v0];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:v]setsar=1,fps=30,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv,settb=1/30[v1];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][v1]xfade=transition=circleopen:duration=0.6:offset=$OF[v];[a0][a1]acrossfade=d=0.6:c1=tri:c2=tri[a]" -map "[v]" -map "[a]" "${ENC[@]}" "$3"; }
 CAPA="$C/${N}_marca_v.mov"; [ -s "$CAPA" ] || CAPA="$C/${N}_bfun_v.mov"
 CIERRE="$C/cierre_916.mp4"; [ -s "$CIERRE" ] || CIERRE="$C/firma1_916.mp4"
-ffmpeg -v error -y -i "${N}.mp4" -i "$CAPA" -filter_complex "[0:v][1:v]overlay=eof_action=pass:format=auto[v]" -map "[v]" -map 0:a "${ENC[@]}" "_${N}_sub.mp4"
+ffmpeg -v error -y -i "${N}.mp4" -i "$CAPA" -filter_complex "[0:v][1:v]overlay=eof_action=pass:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]" -map "[v]" -map 0:a "${ENC[@]}" "_${N}_sub.mp4"
 une "${N}.mp4" "$CIERRE" "$F/viral-${N}_limpio.mp4"
 une "_${N}_sub.mp4" "$CIERRE" "$F/viral-${N}_diseno.mp4"; rm -f "_${N}_sub.mp4"
 for f in "$F/viral-${N}_limpio.mp4" "$F/viral-${N}_diseno.mp4"; do echo "$(basename "$f") video $(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$f") audio $(ffprobe -v error -select_streams a -show_entries stream=duration -of csv=p=0 "$f")"; done
