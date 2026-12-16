@@ -23,7 +23,7 @@ ENC=(-c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -color_primaries bt709 -
 sub() { ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v][1:v]overlay=eof_action=pass:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]" -map "[v]" -map 0:a "${ENC[@]}" "$3"; }
 une() { local out="${@: -1}"; local n=$(($#-1)); local ins=(); local f=""; local i=0
   # cada pedazo: el audio se rellena/corta a la duración exacta de su video (el AAC puede decodificar menos muestras y adelantar la voz)
-  for x in "${@:1:$n}"; do local d; d=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$x" | head -1); ins+=(-i "$x")
+  for x in "${@:1:$n}"; do local d; d=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$x" | head -1 | cut -d, -f1); ins+=(-i "$x")
     f+="[$i:v]setsar=1,fps=30,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v$i];[$i:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=end=$d,asetpts=PTS-STARTPTS[a$i];"; i=$((i+1)); done
   for ((i=0;i<n;i++)); do f+="[v$i][a$i]"; done; f+="concat=n=$n:v=1:a=1[v][a]"
   ffmpeg -v error -y "${ins[@]}" -filter_complex "$f" -map "[v]" -map "[a]" "${ENC[@]}" "$out"; }
