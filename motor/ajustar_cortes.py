@@ -5,10 +5,12 @@ Las marcas de tiempo de la transcripción se corren 50–200 ms; cortar con ella
 Uso: python3 ajustar_cortes.py edl.json master.wav [--aire 0.35] [--palabras palabras_master.json]   (master.wav en el reloj del episodio)
 - Inicio: el último silencio (≥ 60 ms) antes de que arranque la voz, dentro de −0,35/+0,15 s; arranca 60 ms antes de la voz.
 - Final: el primer silencio (≥ 80 ms) después de la última palabra, dentro de −0,20/+0,45 s; deja hasta --aire de ese silencio.
+- Entrada: si la voz real arranca más de --max-entrada (0,12 s) después del inicio, el inicio se corre hasta ahí (sin silencios incómodos).
 - Silencio = energía por debajo del piso de ruido del tramo + 8 dB (ventanas de 10 ms).
 Solo cambia el primer plano (ini) y el último (fin) de cada segmento; los cortes de cámara internos no tocan el audio."""
 import argparse, json, subprocess, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument("edl"); ap.add_argument("wav"); ap.add_argument("--aire", type=float, default=0.35)
+ap.add_argument("--max-entrada", type=float, default=0.12, help="silencio máximo al inicio de un segmento antes de la voz (regla Santi 16 dic: sin segundos incómodos)")
 ap.add_argument("--palabras", default="", help="palabras_master.json: las ventanas se miden desde la primera y la última palabra")
 a = ap.parse_args(); SR = 16000; H = 0.01
 def leer(t0, t1):
@@ -52,6 +54,13 @@ for s in d:
     else:
         v0, v1 = base - int(0.02 / H), base + int(0.30 / H); sm = np.convolve(db, np.ones(3) / 3, "same")
         nfin = t(v0 + int(np.argmin(sm[v0:v1])))
+    # sin hueco incómodo al entrar: la voz real (energía sostenida ≥ 100 ms sobre el piso + 10 dB) arranca a lo sumo --max-entrada
+    # después del corte. Las marcas de la transcripción pueden ir hasta 1 s adelantadas, así que se mide en el audio, no en el texto.
+    k0 = int((nuevo - (ini - 2)) / H); voz_on = (db > piso + 10).astype(int)
+    for k in range(k0, min(k0 + int(2.0 / H), len(voz_on) - 10)):
+        if voz_on[k:k + 10].sum() >= 9:
+            if t(k) - nuevo > a.max_entrada: nuevo = t(k) - a.max_entrada
+            break
     nuevo, nfin = round(nuevo, 2), round(nfin, 2)
     if nuevo >= p0["fin"] - 0.3 or nfin <= p1["ini"] + 0.3: continue
     p0["src_ini"] = round(p0["src_ini"] + nuevo - p0["ini"], 3); p0["ini"] = nuevo
