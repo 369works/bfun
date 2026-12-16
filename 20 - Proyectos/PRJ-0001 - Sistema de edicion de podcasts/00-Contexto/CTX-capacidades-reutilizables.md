@@ -56,3 +56,5 @@ El paso a paso ejecutable está en [[RUN-procesar-episodio]]. Ejemplo real de sa
 - [[CTX-arquitectura]]
 - [[CTX-aprendizajes]]
 - [[COD-motor-bfun]]
+
+| C-intro | **Intro de pintura animada por metamorfosis** (estética de un referente, sin cortes) | Referente → 3 cuadros guía de estilo → N cuadros clave (gpt_image_2_6 + image_references, 1 cr c/u) → N−1 metamorfosis Seedance 2.5 (start_image k, end_image k+1, 4 s) → recorte del final quieto, ×1,5–2, en dos (12 fps), concat | `motor/movimiento.py` para medir; prompts en /mnt/project-files/b-fun/intro_pintura/guion_intro_pintura.md | Prueba aprobada por Santi (16 dic: «me re contra fascinó») | Intros y aperturas de cualquier marca: copiar la estética y el ritmo de un referente |

@@ -25,6 +25,7 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-16 | Prueba de animación v2: gota y ojo, 5 s 480p | Seedance 2.5 omni_reference (start_image) | 30 | 1,68 | Santi, tarjeta «Probar 2 primero» | Poliedros giran en 3D; la gota casi no cae. intro_pintura/v2/prueba_v2_gota_ojo.mp4. Saldo ≈344,93 cr. |
 | 2026-12-16 | 6 animaciones v2 restantes, 5 s 480p | Seedance 2.5 omni_reference | 90 | 5,04 | Santi, tarjeta «Animar los 6» (pidió parar 10 s después; ya estaban hechas en 20 s, sin forma de cancelar) | Rechazadas por poco movimiento: medido 1–14 de cambio por 0,25 s contra 35 del referente (motor/movimiento.py). Saldo 254,93 cr. |
 | 2026-12-16 | Prueba de metamorfosis gota → semilla, 4 s 480p (start_image + end_image) | Seedance 2.5 omni_reference | 12 | 0,67 | Santi, tarjeta «Probar 1 metamorfosis» | Transforma de verdad: cambio 16,9 (22,6 acelerado ×1,5, OK contra 34,6 del referente). Últimos ~1,4 s quietos. Saldo ≈242,93 cr. |
+| 2026-12-16 | Cadena de 7 metamorfosis del intro, 4 s 720p (start_image + end_image) | Seedance 2.5 omni_reference | 196 | 10,98 | Santi, tarjeta «Directo en 720p» | intro_pintura/v3/intro_metamorfosis_720p.mp4 (20 s, ×1,5, cambio 17,6) y _x2 (15,2 s, cambio 21,2). Uniones sin corte (diferencia 1,4–5,5). Saldo ≈46,93 cr. |
 
 ## 🔗 Relacionado
 
