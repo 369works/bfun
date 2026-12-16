@@ -16,7 +16,7 @@ Uso: python3 render.py edl.json --audio master.wav --formato 9:16|16:9 --out cor
 import argparse, json, os, subprocess, tempfile
 ap = argparse.ArgumentParser(); ap.add_argument("edl"); ap.add_argument("--audio", required=True)
 ap.add_argument("--formato", default="9:16"); ap.add_argument("--out", required=True)
-ap.add_argument("--encuadre"); ap.add_argument("--fps", type=int, default=30); a = ap.parse_args()
+ap.add_argument("--encuadre"); ap.add_argument("--convertir-hdr", action="store_true", help="LUT HLG→SDR (apagada: el look aprobado por Santi es el de la v3, píxeles tal cual + etiqueta bt709)"); ap.add_argument("--fps", type=int, default=30); a = ap.parse_args()
 # COLOR (regla firme, 15 dic): los iPhone graban en HDR (HLG, BT.2020, 10 bits). Sin convertir, el video normal sale con la piel
 # rosada y quemada. Cada fuente HDR pasa por luts/hlg2020_a_sdr709.cube (HLG → lineal a 203 nits → BT.709 → tonemap mobius,
 # hecho con zscale y verificado contra él: diferencia media 2,5/255) y la salida se marca BT.709. El LUT funciona en
@@ -61,8 +61,8 @@ for e in json.load(open(a.edl)):
         for intento in range(4):  # por URL un tramo puede cortarse: se verifica que salgan todos los cuadros
             subprocess.run(["ffmpeg", "-v", "error", "-y", *net, "-ss", str(p["src_ini"]), "-i", p["archivo"],
                             "-frames:v", str(n), "-an", "-vf",
-                            (f"fps={a.fps}," + (f"scale=in_color_matrix=bt2020:in_range=tv,format=gbrp16le,lut3d='{LUT}':interp=tetrahedral," if es_hdr(p["archivo"]) else "")
-                             + f"{crop}{z},scale={W}:{H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"),  # marca bt709 en cada cuadro (si no, hereda HLG del iPhone)
+                            (f"fps={a.fps}," + (f"scale=in_color_matrix=bt2020:in_range=tv,format=gbrp16le,lut3d='{LUT}':interp=tetrahedral," if (a.convertir_hdr and es_hdr(p["archivo"])) else "")
+                             + f"{crop}{z},scale={W}:{H}:flags=lanczos" + (":out_color_matrix=bt709:out_range=tv" if (a.convertir_hdr and es_hdr(p["archivo"])) else "") + ",format=yuv420p,setsar=1,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"),  # marca bt709 en cada cuadro (si no, hereda HLG del iPhone)
                             *COLOR709, "-c:v", "libx264", "-crf", "14",
                             "-preset", "fast", "-pix_fmt", "yuv420p", f], check=False)
             r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries",
