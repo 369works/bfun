@@ -29,7 +29,7 @@ une() { local out="${@: -1}"; local n=$(($#-1)); local ins=(); local f=""; local
 # tablero ocupa la derecha; tablero/lista = la capa va sobre el plano completo. Solo en el capítulo con diseño.
 RG=resto.mp4
 if [ -s "$C/graficos_resto.json" ]; then
-  FG=$(python3 - "$C" "${SPLIT_X:-480}" <<'PY'
+  FG=$(python3 - "$C" "${SPLIT_X:-765}" <<'PY'
 import json, sys
 C, X = sys.argv[1], sys.argv[2]; g = json.load(open(f"{C}/graficos_resto.json")); ins = ""; f = "[0:v]setsar=1[b0];"; k = 0
 for i, x in enumerate(g):
