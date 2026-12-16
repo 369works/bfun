@@ -34,7 +34,7 @@ for s in d:
     ini, fin = p0["ini"], p1["fin"]
     if a.palabras:
         PW = PW if "PW" in dir() else json.load(open(a.palabras))
-        ws = [w for w in PW if w[0] >= ini - 0.1 and w[0] < fin - 0.05]
+        ws = [w for w in PW if w[0] >= ini - 0.1 and w[0] < fin - 0.05 and w[1] <= fin + 0.05]   # solo palabras enteras dentro del tramo
         if ws: ini, fin = ws[0][0], ws[-1][1]          # anclas: arranque de la primera palabra y final de la última
     db = leer(ini - 2, fin + 2); piso = np.percentile(db, 10); sil = db < piso + 8
     t = lambda k: ini - 2 + k * H
@@ -61,6 +61,11 @@ for s in d:
         if voz_on[k:k + 10].sum() >= 9:
             if t(k) - nuevo > a.max_entrada: nuevo = t(k) - a.max_entrada
             break
+    if a.palabras:   # el aire nunca se come el arranque de la palabra siguiente (ni de quien sigue hablando)
+        sig = [w for w in PW if w[0] >= fin - 0.02 and w[1] > fin + 0.01]   # la palabra siguiente, aunque arranque pegada
+        if sig and sig[0][0] - fin < 1.0: nfin = min(nfin, max(sig[0][0] - 0.04, fin))
+        ant = [w for w in PW if w[1] < ini - 0.01]
+        if ant and ini - ant[-1][1] < 1.0: nuevo = max(nuevo, min(ant[-1][1] + 0.03, ini - 0.05))
     nuevo, nfin = round(nuevo, 2), round(nfin, 2)
     if nuevo >= p0["fin"] - 0.3 or nfin <= p1["ini"] + 0.3: continue
     p0["src_ini"] = round(p0["src_ini"] + nuevo - p0["ini"], 3); p0["ini"] = nuevo

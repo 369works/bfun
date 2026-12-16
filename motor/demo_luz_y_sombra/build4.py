@@ -51,14 +51,14 @@ def palabras(a, b): return [w for w in W if w[0] >= a - 0.01 and w[0] < b - 0.05
 def turnos(rangos):
     ws = [w for a, b in rangos for w in palabras(a, b)]; out = []
     for w in ws:
-        if out and quien(out[-1][-1]) == quien(w) and w[0] - out[-1][-1][1] < 1.2: out[-1].append(w)
+        if out and quien(out[-1][-1]) == quien(w) and 0 <= w[0] - out[-1][-1][1] < 1.2: out[-1].append(w)   # un salto atrás en el episodio abre turno nuevo
         else: out.append([w])
     return out
 def frases(t):
     out = [[t[0]]]
     for w in t[1:]:
         prev = out[-1][-1]; d = w[1] - out[-1][0][0]
-        if re.search(r"[.?!]$", prev[3]) or (prev[3].endswith(",") and d > 6) or (d > 9) or (w[0] - prev[1] > 0.7 and d > 4): out.append([w])
+        if w[0] < prev[1] - 0.01 or w[0] - prev[1] > 2 or re.search(r"[.?!]$", prev[3]) or (prev[3].endswith(",") and d > 6) or (d > 9) or (w[0] - prev[1] > 0.7 and d > 4): out.append([w])
         else: out[-1].append(w)
     return out
 def plano(cam, ini, fin, src=None, zoom=None):
@@ -79,7 +79,8 @@ def armar(bloques):
             habla = quien(t[0]); J = juego(t[0][0]); zona3 = J is not None; fuerte_prev = False; ya_reacciono = False
             fr = frases(t)
             for k, f in enumerate(fr):
-                i = f[0][0] - 0.06; fin = (fr[k + 1][0][0] - 0.06) if k + 1 < len(fr) else f[-1][1] + 0.2
+                i = f[0][0] - 0.06; sig = fr[k + 1][0][0] if k + 1 < len(fr) else None
+                fin = (sig - 0.06) if (sig is not None and 0 <= sig - f[-1][1] < 2) else f[-1][1] + 0.2
                 txt = " ".join(w[3] for w in f); fuerte = bool(CLAVE.search(txt)); emo = bool(EMO.search(txt))
                 le_habla = bool(re.search(r"\b(tú|tu|te|ti|contigo|ítalo)\b", txt.lower())) and k > 0   # se dirige al otro: su reacción
                 reaccion = (fuerte_prev or le_habla) and not ya_reacciono
@@ -107,15 +108,14 @@ def armar(bloques):
         # bordes de cada rango, así ninguna frase que cruza un corte se pierde. Rangos pegados (< 0,3 s) van juntos.
         rs = []
         for a, b in rangos:
-            if rs and a - rs[-1][1] < 0.3: rs[-1][1] = b
+            if rs and -0.6 < a - rs[-1][1] < 0.3: rs[-1][1] = max(rs[-1][1], b)
             else: rs.append([a, b])
         for a, b in rs:
             sig = min([w[0] for w in W if w[0] > b + 0.01] or [b + 1])
             fin_b = round(max(b + 0.15, min(b + 0.45, sig - 0.05)), 2)   # aire tras la última palabra, sin pisar la siguiente
-            seg = []
-            for p in pl:
-                lo, hi = max(p["ini"], a), min(p["fin"], fin_b) if p is not pl[-1] else fin_b
-                if p["fin"] < fin_b and p is not pl[-1]: hi = min(p["fin"], fin_b)
+            seg = []; cand = [p for p in pl if p["ini"] < fin_b - 0.05 and p["fin"] > a + 0.05]   # solo los planos de ESTE rango
+            for ci, p in enumerate(cand):
+                lo = max(p["ini"], a, seg[-1]["fin"] if seg else a); hi = fin_b if ci == len(cand) - 1 else min(p["fin"], fin_b)
                 if hi - lo < 0.05 or lo >= fin_b: continue
                 q = dict(p); q["ini"] = round(lo, 2); q["fin"] = round(hi, 2)
                 q["src_ini"] = round(p["src_ini"] + lo - p["ini"], 3); q["src_fin"] = round(q["src_ini"] + hi - lo, 3); seg.append(q)

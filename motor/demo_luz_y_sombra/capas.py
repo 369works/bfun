@@ -31,6 +31,7 @@ for nom, fmt, tr, cl, mx in trab:
         a = open(ass).read()
         a = re.sub(r"(Style: S,[^\n]*\n)", lambda m: m.group(1) + "Style: L,Inter Bold,34,&H00F0F5F5,&H00FFFFFF,&H64000000,&H8C2B2313,0,0,0,0,100,100,0,0,3,14,0,7,70,70,60,1\n", a, count=1)
         for k, tit, cuerpo in RT:
+            if k not in marcas: continue   # rótulo de un tema que no está en este corte
             a += f"Dialogue: 1,{ts(marcas[k]+1.0)},{ts(marcas[k]+7.5)},L,,0,0,0,,{tit}\\N{cuerpo}\n"
         open(ass, "w").write(a); print("rótulos", {k: round(v, 1) for k, v in marcas.items()})
     w, h = (1080, 1920) if fmt == "9:16" else (1920, 1080); d = dur(edl)
