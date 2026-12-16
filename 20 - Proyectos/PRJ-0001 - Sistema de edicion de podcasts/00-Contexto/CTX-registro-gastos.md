@@ -21,6 +21,7 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-16 | 8 cuadros clave del intro en estilo pintura (7 salieron; el 6 lo bloqueó el filtro y no cobró) | gpt_image_2_6 | 7 | 0,39 | Santi, tarjeta «Sí, los 8 cuadros» | Hoja en /mnt/project-files/b-fun/intro_pintura/cuadros_hoja.jpg; se rehacen el 5 (estereotipo) y el 6. |
 | 2026-12-16 | Cuadros 5 (pipa, silueta neutra) y 6 (manos que reciben energía) rehechos | gpt_image_2_6 | 2 | 0,11 | Santi, tarjeta «Solo rehacer 5 y 6» | Hoja completa de 8 en cuadros_hoja.jpg. |
 | 2026-12-16 | 8 animaciones de 5 s en 480p de los cuadros v1 | Seedance 2.5 omni_reference (start_image) | 120 | 6,72 | Santi, tarjeta «Animar los 8 en 480p» | Movimiento OK, pero Santi rechazó los cuadros por infantiles (05:39Z) cuando ya estaban hechas. Borrador en intro_pintura_borrador_480p.mp4. Saldo 382,93 cr. |
+| 2026-12-16 | 8 cuadros v2 del intro (más serios, poliedros 3D, 3 cuadros del referente como guía de estilo) | gpt_image_2_6 + image_references | 8 | 0,45 | Santi, tarjeta «Sí, los 8 cuadros v2» | Hoja en intro_pintura/v2/cuadros_v2_hoja.jpg. Saldo ≈374,93 cr. |
 
 ## 🔗 Relacionado
 
