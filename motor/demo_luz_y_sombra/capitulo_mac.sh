@@ -25,7 +25,25 @@ une() { local out="${@: -1}"; local n=$(($#-1)); local ins=(); local f=""; local
   for x in "${@:1:$n}"; do ins+=(-i "$x"); f+="[$i:v]setsar=1,fps=30,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v$i];[$i:a]aresample=48000,aformat=channel_layouts=stereo[a$i];"; i=$((i+1)); done
   for ((i=0;i<n;i++)); do f+="[v$i][a$i]"; done; f+="concat=n=$n:v=1:a=1[v][a]"
   ffmpeg -v error -y "${ins[@]}" -filter_complex "$f" -map "[v]" -map "[a]" "${ENC[@]}" "$out"; }
-sub cold.mp4 "$C/cold_v.mov" _cold_sub.mp4; sub resto.mp4 "$C/resto_v.mov" _resto_sub.mp4
+# gráficas explicativas (graficos_cap.py): split = quien habla pasa a la mitad izquierda (recorte centrado en SPLIT_X) y el
+# tablero ocupa la derecha; tablero/lista = la capa va sobre el plano completo. Solo en el capítulo con diseño.
+RG=resto.mp4
+if [ -s "$C/graficos_resto.json" ]; then
+  FG=$(python3 - "$C" "${SPLIT_X:-480}" <<'PY'
+import json, sys
+C, X = sys.argv[1], sys.argv[2]; g = json.load(open(f"{C}/graficos_resto.json")); ins = ""; f = "[0:v]setsar=1[b0];"; k = 0
+for i, x in enumerate(g):
+    a, b = x["ini"], x["fin"]; en = f"enable='between(t,{a:.3f},{b:.3f})'"
+    if x["formato"] == "split":
+        f += f"[b{k}]split[b{k}x][c{k}];[c{k}]crop=960:1080:{X}:0[cr{k}];[b{k}x][cr{k}]overlay=0:0:{en}[b{k+1}];"; k += 1
+    f += f"[{i+1}:v]setpts=PTS+{a:.3f}/TB[g{i}];[b{k}][g{i}]overlay=0:0:eof_action=pass:{en}[b{k+1}];"; k += 1
+    ins += f" -i {C}/{x['capa']}"
+print(ins + "|" + f + f"[b{k}]format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]")
+PY
+)
+  ffmpeg -v error -y -i resto.mp4 ${FG%%|*} -filter_complex "${FG#*|}" -map "[v]" -map 0:a "${ENC[@]}" resto_g.mp4; RG=resto_g.mp4
+fi
+sub cold.mp4 "$C/cold_v.mov" _cold_sub.mp4; sub "$RG" "$C/resto_v.mov" _resto_sub.mp4
 # cierre CTA de marca (16:9) con la transición circular del manual: 0,6 s de cruce de imagen y de audio
 cta() { local D; D=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$1"); local OF; OF=$(python3 -c "print(max(float('$D'.split(',')[0])-0.6,0))")
   ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v0];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v1];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][v1]xfade=transition=circleopen:duration=0.6:offset=$OF,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v];[a0][a1]acrossfade=d=0.6:c1=tri:c2=tri[a]" -map "[v]" -map "[a]" "${ENC[@]}" -shortest "$3"; }

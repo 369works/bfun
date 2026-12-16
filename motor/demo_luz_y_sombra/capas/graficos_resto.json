@@ -1,0 +1,22 @@
+[
+ {
+  "nombre": "split_muerte",
+  "formato": "split",
+  "ini": 182.6,
+  "fin": 218.3,
+  "capa": "graf_split_muerte.mov",
+  "quita_rotulos": [
+   "subjetivo"
+  ]
+ },
+ {
+  "nombre": "lista_morir",
+  "formato": "lista",
+  "ini": 130.69,
+  "fin": 159.28,
+  "capa": "graf_lista_morir.mov",
+  "quita_rotulos": [
+   "bufo"
+  ]
+ }
+]

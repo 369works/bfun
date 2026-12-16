@@ -30,8 +30,17 @@ for nom, fmt, tr, cl, mx in trab:
                 t += pl["fin"] - pl["ini"]
         a = open(ass).read()
         a = re.sub(r"(Style: S,[^\n]*\n)", lambda m: m.group(1) + "Style: L,Inter Bold,34,&H00F0F5F5,&H00FFFFFF,&H64000000,&H8C2B2313,0,0,0,0,100,100,0,0,3,14,0,7,70,70,60,1\n", a, count=1)
+        GR = json.load(open(f"{P}/capas/graficos_resto.json")) if os.path.exists(f"{P}/capas/graficos_resto.json") else []
+        quita = {k for g in GR for k in g["quita_rotulos"]}
+        def seg(x): h, m, sec = x.split(":"); return int(h) * 3600 + int(m) * 60 + float(sec)
+        lin = a.split("\n")   # pantalla partida: los subtítulos van centrados en la mitad de quien habla (izquierda)
+        for i, l in enumerate(lin):
+            if l.startswith("Dialogue:"):
+                c = l.split(",", 9); t0 = seg(c[1])
+                if any(g["formato"] == "split" and g["ini"] - 0.05 <= t0 < g["fin"] for g in GR): c[6] = "1020"; lin[i] = ",".join(c)
+        a = "\n".join(lin)
         for k, tit, cuerpo in RT:
-            if k not in marcas: continue   # rótulo de un tema que no está en este corte
+            if k not in marcas or k in quita: continue   # rótulo de un tema que no está en este corte o que ya dice una gráfica
             a += f"Dialogue: 1,{ts(marcas[k]+1.0)},{ts(marcas[k]+7.5)},L,,0,0,0,,{tit}\\N{cuerpo}\n"
         open(ass, "w").write(a); print("rótulos", {k: round(v, 1) for k, v in marcas.items()})
     w, h = (1080, 1920) if fmt == "9:16" else (1920, 1080); d = dur(edl)
