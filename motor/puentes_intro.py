@@ -10,19 +10,21 @@ Imprime el segundo del rótulo y de su salida para intro_pintura.py (--titulo/--
 import argparse, subprocess, json
 ap = argparse.ArgumentParser()
 for x in ["cold_fin", "p1", "intro", "p2", "resto_ini", "salida"]: ap.add_argument(x)
-ap.add_argument("--t1", default="0.4:2.0"); ap.add_argument("--t2", default="0.6:2.6"); ap.add_argument("--hold", type=float, default=1.6)
-ap.add_argument("--fundido", type=float, default=0.3)
-a = ap.parse_args(); W, H, FPS, F = 1920, 1080, 30, a.fundido
+ap.add_argument("--t1", default="0.0:2.0"); ap.add_argument("--t2", default="0.6:2.6"); ap.add_argument("--hold", type=float, default=1.6)
+ap.add_argument("--fundido", type=float, default=0.3, help="fundido de salida al cuadro real del resto")
+ap.add_argument("--fundido-entrada", type=float, default=0.2, help="corto y desde el cuadro 0 del modelo (misma pose que el real); si el modelo ya movió la cabeza, el fundido deja dos poses encimadas")
+ap.add_argument("--cola", type=float, default=0.034, help="cuadro real sostenido al final (más largo se ve congelado)")
+a = ap.parse_args(); W, H, FPS, F, FE = 1920, 1080, 30, a.fundido, a.fundido_entrada
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
 p1a, p1b = map(float, a.t1.split(":")); p2a, p2b = map(float, a.t2.split(":")); di = dur(a.intro)
 N = f"scale={W}:{H}:flags=lanczos,fps={FPS},setsar=1,format=yuv420p,settb=1/{FPS}"
-fc = (f"[0:v]{N},trim=0:{F + 0.1},setpts=PTS-STARTPTS[c];"
+fc = (f"[0:v]{N},trim=0:{FE + 0.034},setpts=PTS-STARTPTS[c];"
       f"[1:v]trim={p1a}:{p1b},setpts=PTS-STARTPTS,{N}[s1];"
       f"[2:v]{N},tpad=stop_mode=clone:stop_duration={a.hold}[i];"
       f"[3:v]trim={p2a}:{p2b},setpts=PTS-STARTPTS,{N}[s2];"
-      f"[4:v]{N},trim=0:{F + 0.4},setpts=PTS-STARTPTS[r];"
-      f"[c][s1]xfade=transition=fade:duration={F}:offset=0.1[x1];")
-L1 = 0.1 + (p1b - p1a)                       # largo de [c]+[s1] tras el fundido
+      f"[4:v]{N},trim=0:{F + a.cola},setpts=PTS-STARTPTS[r];"
+      f"[c][s1]xfade=transition=fade:duration={FE}:offset=0.034[x1];")
+L1 = 0.034 + (p1b - p1a)                       # largo de [c]+[s1] tras el fundido
 fc += f"[x1][i]concat=n=2:v=1:a=0[x2];"
 L2 = L1 + di + a.hold
 fc += f"[x2][s2]concat=n=2:v=1:a=0,settb=1/{FPS}[x3];"
