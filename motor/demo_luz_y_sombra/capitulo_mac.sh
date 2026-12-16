@@ -1,5 +1,5 @@
 #!/bin/bash
-# Capítulo (cold open + firma de 5 s + resto) en el Mac, con capas de subtítulos y rótulos B FUN hechas en la nube.
+# Capítulo (cold open + intro en pintura + resto) en el Mac, con capas de subtítulos y rótulos B FUN hechas en la nube.
 # Uso: bash capitulo_mac.sh /ruta/a/B-Fun → render_demo/final/capitulo_limpio.mp4 y capitulo_diseno.mp4
 set -e
 B="${1:-$HOME/Documents/B-Fun}"; H="$(cd "$(dirname "$0")" && pwd)"; O="$B/render_demo"; F="$O/final"; C="$H/capas"; mkdir -p "$F"
@@ -36,7 +36,7 @@ for i, x in enumerate(g):
     a, b = x["ini"], x["fin"]; en = f"enable='between(t,{a:.3f},{b:.3f})'"
     if x["formato"] == "split":
         f += f"[b{k}]split[b{k}x][c{k}];[c{k}]crop=960:1080:{X}:0[cr{k}];[b{k}x][cr{k}]overlay=0:0:{en}[b{k+1}];"; k += 1
-    f += f"[{i+1}:v]setpts=PTS+{a:.3f}/TB[g{i}];[b{k}][g{i}]overlay=0:0:eof_action=pass:{en}[b{k+1}];"; k += 1
+    f += f"[{i+1}:v]setpts=PTS+{a:.3f}/TB[g{i}];[b{k}][g{i}]overlay={x.get('x',0)}:{x.get('y',0)}:eof_action=pass:{en}[b{k+1}];"; k += 1
     ins += f" -i {C}/{x['capa']}"
 print(ins + "|" + f + f"[b{k}]format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]")
 PY
@@ -48,7 +48,9 @@ sub cold.mp4 "$C/cold_v.mov" _cold_sub.mp4; sub "$RG" "$C/resto_v.mov" _resto_su
 cta() { local D; D=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$1"); local OF; OF=$(python3 -c "print(max(float('$D'.split(',')[0])-0.6,0))")
   ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v0];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v1];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][v1]xfade=transition=circleopen:duration=0.6:offset=$OF,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v];[a0][a1]acrossfade=d=0.6:c1=tri:c2=tri[a]" -map "[v]" -map "[a]" "${ENC[@]}" -shortest "$3"; }
 CTA="$C/cierre_169.mp4"
-une cold.mp4 "$C/firma5_169.mp4" resto.mp4 _cap_limpio.mp4; cta _cap_limpio.mp4 "$CTA" "$F/capitulo_limpio.mp4"
-une _cold_sub.mp4 "$C/firma5_169.mp4" _resto_sub.mp4 _cap_diseno.mp4; cta _cap_diseno.mp4 "$CTA" "$F/capitulo_diseno.mp4"
+# intro del podcast: metamorfosis en pintura (intro_pintura.py); INTRO=$C/firma5_169.mp4 vuelve a la firma de 5 s
+INTRO="${INTRO:-$C/intro_bfun_169.mp4}"
+une cold.mp4 "$INTRO" resto.mp4 _cap_limpio.mp4; cta _cap_limpio.mp4 "$CTA" "$F/capitulo_limpio.mp4"
+une _cold_sub.mp4 "$INTRO" _resto_sub.mp4 _cap_diseno.mp4; cta _cap_diseno.mp4 "$CTA" "$F/capitulo_diseno.mp4"
 rm -f _cold_sub.mp4 _resto_sub.mp4 _cap_limpio.mp4 _cap_diseno.mp4
 for f in "$F/capitulo_limpio.mp4" "$F/capitulo_diseno.mp4"; do echo "$(basename "$f") video $(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$f") audio $(ffprobe -v error -select_streams a -show_entries stream=duration -of csv=p=0 "$f")"; done

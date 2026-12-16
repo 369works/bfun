@@ -7,7 +7,9 @@
   "capa": "graf_split_muerte.mov",
   "quita_rotulos": [
    "subjetivo"
-  ]
+  ],
+  "x": 960,
+  "y": 0
  },
  {
   "nombre": "lista_morir",
@@ -17,6 +19,8 @@
   "capa": "graf_lista_morir.mov",
   "quita_rotulos": [
    "bufo"
-  ]
+  ],
+  "x": 0,
+  "y": 0
  }
 ]
