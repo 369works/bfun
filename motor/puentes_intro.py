@@ -13,13 +13,15 @@ for x in ["cold_fin", "p1", "intro", "p2", "resto_ini", "salida"]: ap.add_argume
 ap.add_argument("--t1", default="0.0:2.0"); ap.add_argument("--t2", default="0.6:2.6"); ap.add_argument("--hold", type=float, default=1.6)
 ap.add_argument("--fundido", type=float, default=0.3, help="fundido de salida al cuadro real del resto")
 ap.add_argument("--fundido-entrada", type=float, default=0.2, help="corto y desde el cuadro 0 del modelo (misma pose que el real); si el modelo ya movió la cabeza, el fundido deja dos poses encimadas")
+ap.add_argument("--alinea1", default="1.03:18:12", help="escala:dx:dy del puente 1 para calzar con el cuadro real (el modelo lo devuelve ~3 %% más chico y corrido)")
 ap.add_argument("--cola", type=float, default=0.034, help="cuadro real sostenido al final (más largo se ve congelado)")
 a = ap.parse_args(); W, H, FPS, F, FE = 1920, 1080, 30, a.fundido, a.fundido_entrada
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+k, dx, dy = map(float, a.alinea1.split(":")); SW, SH = int(round(W * k / 2) * 2), int(round(H * k / 2) * 2); CX, CY = int((SW - W) / 2 - dx), int((SH - H) / 2 - dy)
 p1a, p1b = map(float, a.t1.split(":")); p2a, p2b = map(float, a.t2.split(":")); di = dur(a.intro)
 N = f"scale={W}:{H}:flags=lanczos,fps={FPS},setsar=1,format=yuv420p,settb=1/{FPS}"
 fc = (f"[0:v]{N},trim=0:{FE + 0.034},setpts=PTS-STARTPTS[c];"
-      f"[1:v]trim={p1a}:{p1b},setpts=PTS-STARTPTS,{N}[s1];"
+      f"[1:v]trim={p1a}:{p1b},setpts=PTS-STARTPTS,{N},scale={SW}:{SH}:flags=lanczos,crop={W}:{H}:{CX}:{CY},setsar=1[s1];"
       f"[2:v]{N},tpad=stop_mode=clone:stop_duration={a.hold}[i];"
       f"[3:v]trim={p2a}:{p2b},setpts=PTS-STARTPTS,{N}[s2];"
       f"[4:v]{N},trim=0:{F + a.cola},setpts=PTS-STARTPTS[r];"
