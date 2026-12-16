@@ -15,6 +15,9 @@ from pintura import mancha, hervor, CREMA, NEGRO, ROJO
 
 ap = argparse.ArgumentParser(); ap.add_argument("entrada"); ap.add_argument("salida")
 ap.add_argument("--cortes", default="2.0,1.98,1.81,1.855,1.875,1.875,1.75"); ap.add_argument("--hold", type=float, default=1.6)
+ap.add_argument("--musica", help="pista (p. ej. ElevenLabs Music) en lugar del sonido sintetizado")
+ap.add_argument("--golpe", type=float, default=8.0, help="segundo de la pista con el golpe final; cae cuando entra el rótulo")
+ap.add_argument("--compas", type=float, default=1.0, help="el relleno antes del golpe se corta en múltiplos de esto (s)")
 a = ap.parse_args()
 W, H, FPS, SR = 1920, 1080, 30, 48000
 dur_in = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.entrada], capture_output=True, text=True).stdout)
@@ -61,10 +64,24 @@ sal = np.tanh(sal * 1.3) * 0.8
 st = np.stack([sal, np.roll(sal, 240)], 1)
 with wave.open(f"{tmp}/sonido.wav", "w") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes())
+# 3b) música: el tramo antes del golpe se repite (cortado en compás) para que el golpe caiga con el rótulo
+if a.musica:
+    cr = subprocess.run(["ffmpeg", "-v", "error", "-i", a.musica, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    mu = np.frombuffer(cr, np.float32).reshape(-1, 2).astype(float); h = a.golpe; tg = T0 - 0.2
+    off = max(0.0, round((2 * h - tg) / a.compas) * a.compas)
+    pre = mu[int(off * SR):int(h * SR)] if tg > h else np.zeros((0, 2))
+    if tg <= h: mu = mu[int((h - tg) * SR):]
+    x = 480; fade = np.linspace(0, 1, x)[:, None]
+    if len(pre) > x: pre[-x:] = pre[-x:] * (1 - fade) + mu[:x] * fade; mu = mu[x:]
+    st = np.concatenate([pre, mu])[:N]; st = np.pad(st, ((0, max(0, N - len(st))), (0, 0)))
+    st *= np.minimum(np.arange(N) / (0.08 * SR), 1)[:, None] * np.minimum((D - t) / 0.5, 1)[:, None]
+    with wave.open(f"{tmp}/sonido.wav", "w") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(st, -1, 1) * 32767).astype(np.int16).tobytes())
+    print("música: golpe en", round(len(pre) / SR + 0, 2), "s (rótulo en", round(T0, 2), ")")
 # 4) composición final
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{tmp}/base.mp4", "-i", f"{tmp}/titulo.mov", "-i", f"{tmp}/sonido.wav", "-filter_complex",
                 "[0:v][1:v]overlay=0:0:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v];"
-                "[2:a]loudnorm=I=-20:TP=-2:LRA=7,aresample=48000[a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "16", "-preset", "slow",
+                "[2:a]loudnorm=I=" + ("-17" if a.musica else "-20") + ":TP=-1.5:LRA=11,aresample=48000[a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "16", "-preset", "slow",
                 "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", str(FPS),
                 "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", a.salida], check=True)
 print(a.salida, f"{D:.2f} s")
