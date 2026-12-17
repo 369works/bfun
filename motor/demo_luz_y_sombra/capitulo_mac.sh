@@ -20,7 +20,7 @@ cd "$O"
 python3 "$H/../render.py" edl_cold_local.json --audio master48.wav --formato 16:9 --encuadre "$H/encuadre169.json" --out cold.mp4
 python3 "$H/../render.py" edl_resto_local.json --audio master48.wav --formato 16:9 --encuadre "$H/encuadre169.json" --out resto.mp4
 ENC=(-c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -r 30 -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart)
-sub() { ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v][1:v]overlay=eof_action=pass:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]" -map "[v]" -map 0:a "${ENC[@]}" "$3"; }
+sub() { ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v][1:v]overlay=eof_action=repeat:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]" -map "[v]" -map 0:a "${ENC[@]}" "$3"; }
 une() { local out="${@: -1}"; local n=$(($#-1)); local ins=(); local f=""; local i=0
   # cada pedazo: el audio se rellena/corta a la duración exacta de su video (el AAC puede decodificar menos muestras y adelantar la voz)
   for x in "${@:1:$n}"; do local d; d=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$x" | head -1 | cut -d, -f1); ins+=(-i "$x")
