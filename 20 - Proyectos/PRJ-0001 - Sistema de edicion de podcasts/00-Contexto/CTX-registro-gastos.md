@@ -32,6 +32,7 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-17 | 5 cuadros finales en pintura de las infografías conceptuales (Ítalo hablando, luz y sombra, túnel, salir del cuerpo ×2 por palabras en inglés) | GPT Image 2.6 | 5 | 0,28 | Santi recargó («listo ya tiene créditos») tras la cotización de 4 cr | intro_pintura/v4/infografias_pintura_cuadros_finales.jpg. Saldo antes: 1.000,01 cr. |
 | 2026-12-17 | 4 animaciones conceptuales en pintura, 4 s 480p (start_image cuadro real, end_image cuadro en pintura) | Seedance 2.5 omni_reference | 48 | 2,69 | Santi, tarjeta «Los 4 en 480p (48 cr)» | Infografías nuevas del capítulo: el podcast se vuelve pintura y vuelve (método yogi). |
 | 2026-12-17 | Puente Ítalo pintado → intro (start_image = último cuadro de Ítalo en pintura del inicio en frío, end_image = primer cuadro del intro), 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Santi, tarjeta «Sí, 12 cr» 00:37Z | reemplaza el puente 1 del intro (puentes_intro.py) |
+| 2026-12-17 | 3 vueltas pintura → real (start_image = cuadro en pintura, end_image = cuadro real del segundo de salida) para luz y sombra, túnel y salir del cuerpo, 4 s 480p | Seedance 2.5 omni_reference | 36 | 2,02 | Santi, tarjeta «Sí, 36 cr» 03:48Z | quita la cara doble al salir de la pintura |
 
 ## 🔗 Relacionado
 
