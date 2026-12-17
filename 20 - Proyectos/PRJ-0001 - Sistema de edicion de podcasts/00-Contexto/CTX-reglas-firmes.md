@@ -3,7 +3,7 @@ uid: "20261215-0207"
 type: context
 status: active
 created: "2026-12-15"
-updated: "2026-12-15"
+updated: "2026-12-17"
 tags: [reglas, firme, santi]
 client: "B-Fun (Babel)"
 confidentiality: client
@@ -43,6 +43,15 @@ resumen: "Reglas firmes de Santi para B-Fun (14–15 dic 2026) y las de 369 que 
 - **Subtítulos blancos para todos (15 dic):** el texto de Mel y el de Ítalo es igual (blanco cálido); solo las palabras clave van en crema. Nada de colores por voz.
 - **Nunca una cara muda sobre una voz (16 dic):** una persona solo sale en pantalla en su toma real de lo que se oye. Si su cámara no grabó ese tramo, se muestra a quien escucha en sincronía (Mel reaccionando), nunca un plano suyo de otro momento.
 - **Cierre de los nuggets (15 dic):** transición circular de 0,6 s (círculo del manual) a la tarjeta «Mira el episodio completo» con botón animado «Ver episodio completo» y un acorde suave (`marca.py cierre`, `viral_mac.sh`).
+
+- **Plan antes de gastar (17 dic 04:11Z, Santi: «estás gastando créditos de forma reckless»):** antes de cualquier generación va un plan escrito con el objetivo, por qué falló lo anterior, el método con evidencia y el costo total en cr y USD. Se espera su OK sobre ese plan. Nada de pruebas a ciegas ([[HANDOFF-traspaso-17dic]]).
+- **Primero en 480p (17 dic 04:18Z):** a 720p solo pasa lo que Santi aprobó después de verlo en 480p.
+- **No tocar lo aprobado (17 dic 03:59Z):** el intro aprobado (intro_puentes4, 21,7 s) no se cambia, ni siquiera para unirle algo. Lo nuevo va antes o después.
+- **Nunca doble pantalla ni cara doble (17 dic):** la pintura va a pantalla completa, y cada vuelta termina en el cuadro real exacto del segundo de salida.
+- **Ítalo en pintura es video con su boca real (17 dic 03:59Z),** nunca una imagen quieta.
+- **Subtítulos (17 dic 03:59Z):** en pintura solo en el inicio en frío. El resto del capítulo lleva subtítulos sobrios con fondo blanco, y nunca desaparecen durante una animación.
+- **Infografías = explicación completa (17 dic 04:02Z):** cuando Ítalo explica algo puntual, el podcast se transforma en pintura, cubre la explicación entera con varias escenas atadas a cada frase y vuelve a cámara al terminar. Rechazadas las de 4 s de una sola escena.
+- **Metamorfosis sin cortes (16 dic 15:48Z):** en el intro, nada de cortes ni parpadeos. Cada pintura se transforma en la siguiente desde sus formas, con mucho movimiento y cambios de escala.
 
 ## Reglas de 369 que aplican aquí (vienen de la bóveda de Instagram)
 

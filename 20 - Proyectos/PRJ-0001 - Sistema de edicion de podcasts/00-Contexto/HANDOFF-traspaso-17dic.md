@@ -1,0 +1,111 @@
+---
+uid: "20261217-0440"
+type: context
+status: active
+created: "2026-12-17"
+updated: "2026-12-17"
+tags: [traspaso, estado, pintura, capitulo, santi]
+client: "B-Fun (Babel)"
+confidentiality: client
+pid: "PRJ-0001"
+resumen: "Traspaso completo al 17 dic 04:40Z: estado del capítulo «Luz y Sombra», reglas firmes de Santi, métodos que funcionaron y fallaron, costos, rutas e IDs, y próximos pasos."
+---
+
+# HANDOFF — Traspaso del 17 dic 2026 (para seguir desde otra cuenta)
+
+> Lee primero [[CTX-reglas-firmes]] (tiene las reglas del 16–17 dic al final), después esta nota y luego [[CTX-aprendizajes]]. Las rutas del Mac son de la máquina de Santi (`~/Documents/B-Fun`). Los IDs de Higgsfield son de su cuenta.
+
+## 1. Qué es el proyecto, en una línea
+
+Es un sistema para editar podcasts multicámara de B-Fun (Babel). El piloto es el episodio «Luz y Sombra», con Mel como host e Ítalo como invitado. Del episodio salen tres entregables: el capítulo (demo de 4–5 min), los nuggets virales de 20–45 s y un intro en pintura animada.
+
+## 2. Estado al 17 dic 04:40Z
+
+| Pieza | Estado | Archivo |
+|---|---|---|
+| Viral «misa» v3 | **APROBADA** («muy buen trabajo»). Versión «oscuridad»: v3 reordenada con CTA nuevo | Mac: `render_demo/final/viral-misa_oscuridad.mp4` |
+| Intro de puentes real↔pintura | **APROBADO, NO TOCAR.** Es intro_puentes4, de 21,7 s, con el puente 1 desde el último cuadro real del cold | `motor/demo_luz_y_sombra/capas/intro_puentes_169.mp4` |
+| Subtítulos en pintura del inicio en frío | Aprobados («me encantó»). Ahora a 50 px, más nítidos y sin chorreo. Muestra enviada; Santi todavía no la vio | `motor/subtitulos_pintura.py` |
+| Subtítulos del resto del capítulo | **Nuevos y sobrios:** pastilla blanca, letra azul noche y palabras clave en rojo (`--sobrio`). Muestra enviada, sin OK todavía | `subtitulos_pintura.py --sobrio` |
+| Ítalo hablando en pintura al final del cold | **Muse video_edit funcionó** (4 cr). Repinta el cuadro entero y deja la boca y los gestos reales. Falta que Santi lo apruebe, alinearlo (Muse cierra un poco el plano) y montarlo en el segundo 11,2 del cold, antes del intro | `capas/italo_muse_pintura_crudo.mp4` (Higgsfield job 6bd5922d) |
+| Infografías en pintura | **RECHAZADAS las 4 de 4 s** (yogi, luz y sombra, túnel, cuerpo): «mal elegidas y mal ejecutadas». Hay que rehacerlas como explicaciones completas (ver §5) | `capas/graficos_resto.json` (hay que vaciarlo) |
+| Render del capítulo en el Mac | El último render con las salidas arregladas terminó bien, pero **el disco del Mac está lleno**. Se le preguntó a Santi si borra `_viejos` y `_viejos_rosados` (se queda `_antes_pintura`); no ha contestado | `capitulo_mac.sh` |
+| PR | 369works/bfun#2, rama `claude/project-thread-5h9ijs` | — |
+
+## 3. Reglas firmes nuevas (16–17 dic). Están también en CTX-reglas-firmes
+
+1. **Créditos y plan previo** (Santi 04:11Z, «estás gastando créditos de forma reckless»). Antes de CUALQUIER generación va un plan escrito con cuatro cosas: el objetivo, por qué falló lo anterior, el método con evidencia de que funciona y el costo total en cr y USD. Se espera su OK sobre ESE plan. Nada de pruebas a ciegas. Plan vigente: https://claude.ai/artifact/RR7MbNXL24nTYMfYx1QVZD
+2. **Todo primero en 480p** (Santi 04:18Z). A 720p solo pasa lo que él aprueba después de verlo en 480p. Muse es la excepción porque solo sale en 720p y cuesta 1 cr/s.
+3. **No tocar lo aprobado** (03:59Z, molesto). El intro aprobado no se cambia, ni siquiera para unirle algo. Si hace falta una unión, va ANTES del intro.
+4. **Nunca doble pantalla.** La pintura va a pantalla completa. Nunca una cara doble en un fundido: la vuelta tiene que terminar en el cuadro real exacto del segundo de salida.
+5. **Ítalo en pintura no puede ser una imagen quieta.** Tiene que ser video con su boca real encima.
+6. **Subtítulos:** en pintura SOLO en el inicio en frío. El resto lleva subtítulos sobrios con fondo blanco que se lean por más tiempo, y nunca desaparecen durante una animación.
+7. **Infografías = el podcast se transforma en pintura** cuando Ítalo explica algo puntual. La animación cubre la explicación ENTERA, con varias escenas atadas a cada frase, y al terminar vuelve a quien está en cámara. Nada de tarjetas ni dibujos hechos con código («tremendamente mediocre»).
+8. **Intro y metamorfosis:** sin cortes ni parpadeos. Cada pintura se transforma en la siguiente desde sus propias formas, con mucho movimiento y cambios de escala.
+9. **Color:** los píxeles de cámara pasan tal cual y se etiquetan en bt709. Nunca tocar la piel. Se compara contra la v3 aprobada (R−G ≤ 6).
+10. **Capítulo = entrevista sobria:** planos largos y cambios de cámara solo por la conversación. Zoom lento solo en pocos momentos emocionales y en la reacción de quien escucha. Cero silencios incómodos después de hablar o de reír.
+11. **Nunca entregar un render «terminado» al que le falten pedidos.** Antes se revisa la lista completa y se avisa qué no entra.
+
+## 4. Métodos: qué funcionó y qué falló (con costos)
+
+| Método | Resultado | Costo | Detalle |
+|---|---|---|---|
+| **Muse Video 2.0 `video_edit`** (Meta, `muse_video_2_0`) con `video_references` = 4 s reales y `image_references` = cuadro en pintura | ✅ Repinta el cuadro entero en gouache. La boca, los gestos y el tiempo son los reales. El plano sale un poco más cerrado | **1 cr/s en 720p** (4 s = 4 cr, USD 0,22) | Modos `generate`, `video_edit` y `video_extend`, de 4 a 30 s, hasta 20 imágenes de referencia y audio. **No tiene start_image ni end_image** |
+| Seedance 2.5 `omni_reference` con start_image y end_image, 4 s, prompt «continuous paint metamorphosis…», acelerado ×1,5 | ✅ Metamorfosis del intro («me re contra fascinó»), medida a 24,4 de cambio cada 0,25 s | 480p 12 cr · 720p 28 cr | Devuelve el start_image ~3 % más chico y corrido: alinear con `scale=1978:1112,crop=1920:1080:(29-dx):(16-dy)` (`motor/alinea_pintura.py`) |
+| Puentes real↔pintura (start = cuadro real, end = cuadro del intro) | ✅ Intro aprobado | 12 cr c/u en 480p | `motor/puentes_intro.py`, fundido corto desde su cuadro 0 |
+| Vuelta pintura→real (start = pintura, end = cuadro real del segundo de salida) | ✅ Quita la cara doble | 12 cr c/u en 480p | `motor/pintura_ida_vuelta.sh`: mpdecimate, ida ×1,8, vuelta ×2 |
+| Seedance 2.5 `video_edit` con imagen de referencia | ❌ Toma la imagen como primer cuadro (1,5 s quieto) y después deja el video real con tinte amarillo | 30 cr en 720p | No repetir |
+| Ítalo en pintura como imagen GPT + Seedance | ❌ Queda quieto, «se para la imagen» | 13 cr | Reemplazado por Muse |
+| Infografías de 4 s de una sola escena, ida y vuelta | ❌ «Un segundo de animación, no se explica nada» | 48 + 36 cr | Rehacer (§5) |
+| Infografías y subtítulos dibujados con código (`pintura.py`, `graficos_pintura.py`) | ❌ «Tremendamente mediocre» | 0 | No usar para infografías |
+| Intro fern→galaxia de Higgsfield | ❌ «Impresionantemente mediocre» | — | — |
+| Seedance con solo start_image | ❌ Casi no se mueve (cambio 1–14 contra 34,6 del referente) | — | Siempre start + end |
+| Higgsfield bloqueó un clip por nsfw (túnel) | Se reembolsó. Se relanzó con `generate_audio: false` y un prompt más simple | 0 | — |
+
+**Saldo Higgsfield:** ≈ 866 cr (17 dic 04:35Z). Todos los gastos están en [[CTX-registro-gastos]].
+
+## 5. Plan pendiente (aprobado en 480p; cada paso pagado espera el OK de Santi sobre cuadros y prompt)
+
+1. **Ítalo en pintura:** Santi tiene que ver `intro_pintura/v6/italo_muse_pintura_voz_real.mp4`. Si lo aprueba, falta lo siguiente, sin gastar:
+   - medir el encuadre con `alinea_pintura.py` y llevar el plano pintado al encuadre real;
+   - en el Mac, poner el clip como `capas/pintura_italo_cold_169.mp4` (capitulo_mac.sh lo superpone en COLD_ITALO_T = 11,2, con fundido alfa de 0,3 s);
+   - usar el audio real del cold (el de Muse no se usa).
+   - Pregunta abierta: cómo se une Ítalo pintado con el intro aprobado. Opción A, gratis: corte o fundido al primer cuadro del intro. Opción B, 12 cr: un puente Seedance pintura→primer cuadro del intro, montado ANTES del intro y sin modificarlo.
+2. **Infografías nuevas** (plan en el doc, 178 cr como máximo): se quitan yogi y las 3 cortas de `graficos_resto.json`.
+   - Momento 1, «qué pasa al morir» (resto 141,5–150 s): reencarnación → transmigración de almas → túnel → ver la luz. Son 4 cuadros y 5 transformaciones.
+   - Momento 2, «liberarse del cuerpo y la mente» (resto 187–209 s): 6 cuadros y 7 transformaciones.
+   - La entrada sale del cuadro real de entrada y la salida llega al cuadro real de salida, con Seedance start + end. Los subtítulos sobrios quedan encima todo el tiempo.
+   - **Con Muse se puede abaratar el medio:** una toma `generate` de 10–20 s con las imágenes de referencia de cada escena cuesta 10–20 cr, contra 12 cr por cada transformación de Seedance. Las entradas y salidas siguen con Seedance, porque Muse no fija primer ni último cuadro. Probar antes en una sola escena.
+3. **Subtítulos:** regenerar la capa del cold en pintura a `--tam 50` y la del resto con `--sobrio`. Se hacen en la nube (libass) y se mandan como VP9 con alfa.
+4. **Mac:** liberar disco (esperando OK de Santi para borrar), render final, y revisión por RC antes de entregar: sincronía A/V, bt709 ×3, cuadros a tamaño real, sin cara doble ni tartamudeo.
+5. Al entregar, decir qué entra y qué no.
+
+## 6. Rutas, IDs y cómo pasar archivos
+
+- **Mac de Santi:** `~/Documents/B-Fun/render_demo/` (final/, capas/, _antes_pintura/, _viejos/, _viejos_rosados/). El capítulo lo arma `motor/demo_luz_y_sombra/capitulo_mac.sh`: cold.mp4 (13,367 s), luego el intro de 21,7 s, el resto y el CTA. Para pasar de tiempo del resto a tiempo del capítulo se suman 35,067 s.
+- **Pasar archivos al Mac:** su git baja a 13 KB/s y no puede escribir en 369works/bfun. Se sube un tar a Higgsfield (`media_upload` como archivo general, PUT, `media_confirm`) y el Mac lo baja con curl desde cloudfront. Las capas .mov con alfa van como VP9 webm crf 30 (en el Mac: decodificar con `-c:v libvpx-vp9` y pasar a qtrle argb). Las mp4 van a crf 21–22. Las URL firmadas nunca se escriben en el repo.
+- **Cámaras:** MEL IMG_0009 (HLG), ITALO IMG_5643 (SDR, 30 fps, X = −1,17), GENERAL IMG_8556 (HLG, 24 fps, X = −2,05).
+- **Higgsfield, medios útiles:**
+  - cold_ult4 (últimos 4 s reales del cold): `ab9d0fb2-732c-4b87-b7b2-b3bf18409c23`
+  - voz de Ítalo en el cold: `1a6539bf-8cd8-4172-838e-997791543ea6`
+  - pintura de Ítalo p0 (job): `345a5518-6b83-4730-9334-58b8a9191e62`
+  - Muse Ítalo pintado (job): `6bd5922d-a231-4a09-94fa-c8b285c8eba3`
+  - cuadros reales de salida: luz `9a7ada17-c8a6-4fec-b194-6f7e5f138c11`, túnel `f7d4c4c0-70c0-482f-b646-16aa0d603bb2`, cuerpo `823198dd-ae99-4c9b-b575-8bbf822bf327`
+- **Paleta:** ROJO (206,42,28), AMARILLO (247,178,12), CREMA (238,222,192), NEGRO (22,19,18), AZUL_NOCHE (19,35,43). **Letra:** Bricolage Grotesque, con los ejes en orden [opsz, wght, wdth].
+- **Guiones:** `_ref/guion_capitulo_luz_y_sombra.md` (capítulo v5.1, demo 4:18 + CTA) y `_ref/guion_intro_pintura.md`. Los videos de muestra están en la carpeta del proyecto de Claude: `b-fun/intro_pintura/v2…v6`.
+
+## 7. Cómo trabajar con Santi (lo que más lo molesta)
+
+- No parar a pedir permiso para pasos ya decididos. Sí parar antes de gastar créditos o de hacer algo irreversible, como borrar en su Mac.
+- Nada de «tienes razón» ni disculpas largas; soluciones concretas.
+- Revisión visual (cuadros a tamaño real) antes de entregar, no solo métricas.
+- Cuando algo falla, decir por qué y qué se hace distinto, antes de volver a gastar.
+
+## 🔗 Relacionado
+
+- [[CTX-reglas-firmes]]
+- [[CTX-aprendizajes]]
+- [[CTX-registro-gastos]]
+- [[CTX-capacidades-reutilizables]]
+- [[RUN-procesar-episodio]]
+- [[PRJ-0001]]

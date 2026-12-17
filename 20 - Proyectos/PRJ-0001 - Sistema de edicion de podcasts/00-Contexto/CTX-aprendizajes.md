@@ -54,6 +54,14 @@ resumen: "Lo que aprendimos en B-Fun y que cambia cómo trabajamos la próxima v
 - Un plano de Ítalo en silencio sobre su voz se nota enseguida (Santi lo detectó en el segundo plano del capítulo). Fuera de la zona con tres cámaras se usa a Mel escuchando.
 - Una risa no se corta en una bajada de 50 ms: se deja terminar hasta una pausa real (medida con energía cada 50 ms).
 
+## 17 dic · Pintura sobre el video real: lo que funcionó y lo que no
+- **Muse Video 2.0 `video_edit`** (Meta, en Higgsfield) repinta el video real entero con el estilo de una imagen de referencia y mantiene la boca y los gestos. Cuesta 1 cr/s en 720p, la séptima parte de lo que cuesta la edición de Seedance. No fija el primer ni el último cuadro, así que para entrar y salir de un cuadro real exacto sigue haciendo falta Seedance con start + end.
+- **La edición de Seedance 2.5 con una imagen de referencia no repinta.** Usa la imagen como primer cuadro y después deja el video real con tinte. Costó 30 cr.
+- **Cara doble al salir de la pintura:** pasa cuando se devuelve la ida en reversa y se funde contra un cuadro real que ya se movió. La solución es una vuelta nueva con start = pintura y end = el cuadro real del segundo de salida (`motor/pintura_ida_vuelta.sh`).
+- **Una infografía de 4 s con una sola escena no explica nada.** Tiene que cubrir la frase completa, con una escena por idea, y los subtítulos siguen encima.
+- **Antes de gastar:** plan escrito con la evidencia del método. Lo que no se probó en barato no se lanza en caro (480p primero).
+- **Clips generados que salen corridos:** se miden escala y desplazamiento con `motor/alinea_pintura.py` antes de fundir con el cuadro real.
+
 ## 🔗 Relacionado
 
 - [[CTX-reglas-firmes]]

@@ -36,3 +36,15 @@ Aviso: si un plano pide segundos que la cámara no tiene, sale negro: revisar `s
 
 
 **Cuota de Drive.** Cada lectura completa de un archivo público cuenta como descarga; tras unas pocas, Drive responde «Quota exceeded» por horas. Leer cada archivo una sola vez (audio y proxy en la misma pasada de `ingesta.py`) y guardar en disco los tramos de video que se van a montar.
+
+## Pintura sobre el video real (16–17 dic)
+
+| Módulo | Qué hace |
+|---|---|
+| `subtitulos_pintura.py` | Subtítulos en pintura (inicio en frío, `--tam 50`) o sobrios con pastilla blanca (`--sobrio`, resto del capítulo). |
+| `puentes_intro.py` | Puentes real↔pintura con Seedance (start = cuadro real, end = cuadro del intro), alineados con `--alinea1`. |
+| `pintura_ida_vuelta.sh` | Arma una animación de ida y vuelta: ida ×1,8 sin cuadros repetidos y vuelta ×2 que termina en el cuadro real de salida. Así no queda cara doble. |
+| `alinea_pintura.py` | Mide la escala y el desplazamiento de un clip generado contra el cuadro real, antes de fundirlos. |
+| `movimiento.py` | Mide cuánto se mueve una animación frente al referente. |
+
+Métodos que funcionaron y que fallaron, con costos: ver `HANDOFF-traspaso-17dic` en la bóveda. Muse Video 2.0 `video_edit` repinta el video real con la boca real a 1 cr/s.

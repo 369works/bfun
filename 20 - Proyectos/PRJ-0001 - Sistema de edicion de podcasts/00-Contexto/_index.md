@@ -22,6 +22,7 @@ Material fundacional y estable del proyecto: spec inicial (verbatim), arquitectu
 | [[CTX-material-piloto]] | context | El episodio piloto y dónde está |
 | [[CTX-modelo-datos]] | context | Los archivos del sistema |
 | [[CTX-reglas-firmes]] | context | Leer antes de cualquier paso |
+| [[HANDOFF-traspaso-17dic]] | context | Estado, métodos, costos y próximos pasos al 17 dic (traspaso) |
 | [[CTX-resultados-piloto]] | context | Piloto «Luz y Sombra» con Italo |
 
 ## 🔗 Relacionado

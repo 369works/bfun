@@ -33,7 +33,8 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-17 | 4 animaciones conceptuales en pintura, 4 s 480p (start_image cuadro real, end_image cuadro en pintura) | Seedance 2.5 omni_reference | 48 | 2,69 | Santi, tarjeta «Los 4 en 480p (48 cr)» | Infografías nuevas del capítulo: el podcast se vuelve pintura y vuelve (método yogi). |
 | 2026-12-17 | Puente Ítalo pintado → intro (start_image = último cuadro de Ítalo en pintura del inicio en frío, end_image = primer cuadro del intro), 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Santi, tarjeta «Sí, 12 cr» 00:37Z | reemplaza el puente 1 del intro (puentes_intro.py) |
 | 2026-12-17 | 3 vueltas pintura → real (start_image = cuadro en pintura, end_image = cuadro real del segundo de salida) para luz y sombra, túnel y salir del cuerpo, 4 s 480p | Seedance 2.5 omni_reference | 36 | 2,02 | Santi, tarjeta «Sí, 36 cr» 03:48Z | quita la cara doble al salir de la pintura |
-| 2026-12-17 | Ítalo hablando en pintura con su boca real: video_edit de los últimos 4 s reales del inicio en frío (estilo de la imagen p0) | Seedance 2.5 video_edit 720p | 30 | 1,68 | Santi, tarjeta «Sí, 720p por 30 cr» 04:02Z | reemplaza el Ítalo quieto en pintura |
+| 2026-12-17 | Ítalo hablando en pintura con su boca real: video_edit de los últimos 4 s reales del inicio en frío (estilo de la imagen p0) | Seedance 2.5 video_edit 720p | 30 | 1,68 | Santi, tarjeta «Sí, 720p por 30 cr» 04:02Z | FALLÓ: tomó la imagen como primer cuadro (1,5 s quieto) y luego dejó el video real con tinte amarillo. No repetir |
+| 2026-12-17 | Ítalo hablando en pintura con su boca real: video_edit de cold_ult4 (4 s) con la pintura p0 como image_reference | Muse Video 2.0 (Meta) 720p | 4 | 0,22 | Santi, tarjeta «Sí, Muse 4 s por 4 cr» 04:30Z | FUNCIONÓ: repinta todo el cuadro, la boca es la real. Job 6bd5922d; capas/italo_muse_pintura_crudo.mp4. Saldo ≈866 cr |
 
 ## 🔗 Relacionado
 
