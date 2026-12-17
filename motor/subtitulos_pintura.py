@@ -15,10 +15,11 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ap = argparse.ArgumentParser(); ap.add_argument("ass"); ap.add_argument("cuadros"); ap.add_argument("salida")
 ap.add_argument("--dur", type=float); ap.add_argument("--desde", type=float, default=0); ap.add_argument("--hasta", type=float)
-ap.add_argument("--fondo"); ap.add_argument("--fuente", default="/home/user/bfun/motor/fuentes/BricolageGrotesque.ttf")
+ap.add_argument("--fondo"); ap.add_argument("--sobrio", action="store_true", help="frases en pastilla blanca sobria (resto del capítulo, Santi 17 dic 03:59Z); presentaciones siguen en pintura")
+ap.add_argument("--tam", type=int, default=50, help="tamaño de la frase en pintura (inicio en frío)"); ap.add_argument("--fuente", default="/home/user/bfun/motor/fuentes/BricolageGrotesque.ttf")
 a = ap.parse_args()
 W, H, FPS = 1920, 1080, 30
-NEGRO, ROJO, CREMA = (22, 19, 18), (206, 42, 28), (238, 222, 192)
+NEGRO, ROJO, CREMA = (22, 19, 18), (206, 42, 28), (238, 222, 192); AZUL_NOCHE = (19, 35, 43)
 COLOR = {"crema": CREMA, "rojo": ROJO, "amarillo": (247, 178, 12)}
 C = a.cuadros.rstrip("/")
 
@@ -104,11 +105,23 @@ def texto_pintado(partes, tam, peso=800):
         d.text((x, alto * 0.52), t, font=f, fill=c + (255,), anchor="lm"); x += f.getlength(t) + esp
     al = np.asarray(im.getchannel("A")).astype(float)
     ru = np.random.default_rng(7).normal(0, 1, al.shape); ru = np.asarray(Image.fromarray(((ru * 30) + 128).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.4))).astype(float) - 128
-    al = np.clip((al - 128) * 1.6 + 128 + ru * 1.8, 0, 255)      # borde que "come" el pincel
+    al = np.clip((al - 128) * 1.6 + 128 + ru * 1.0, 0, 255)      # borde que "come" el pincel
     tex = TEX["crema"][:alto, :ancho].mean(2); tex = tex / tex.mean()
     rgb = np.asarray(im.convert("RGB")).astype(float) * np.clip(tex, 0.85, 1.12)[..., None]
     out = Image.fromarray(np.dstack([rgb.clip(0, 255), al]).astype(np.uint8), "RGBA")
-    return out.filter(ImageFilter.GaussianBlur(0.5))
+    return out.filter(ImageFilter.GaussianBlur(0.35))
+
+def texto_limpio(partes, tam, peso=700):
+    f = fuente(tam, peso); esp = f.getlength(" ")
+    ancho = int(sum(f.getlength(t) for t, _ in partes) + esp * (len(partes) - 1)) + 6; alto = int(tam * 1.3)
+    im = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 2
+    for t, c in partes:
+        d.text((x, alto * 0.52), t, font=f, fill=c + (255,), anchor="lm"); x += f.getlength(t) + esp
+    return im
+def pastilla(w, h, alfa=1.0):
+    S = 3; im = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle((0, 0, w * S - 1, h * S - 1), radius=12 * S, fill=(255, 255, 255, int(245 * alfa)))
+    return im.resize((w, h), Image.LANCZOS)
 
 # ---- eventos del .ass ---------------------------------------------------------------------------------------------
 def seg(x): h, m, s = x.split(":"); return int(h) * 3600 + int(m) * 60 + float(s)
@@ -137,9 +150,15 @@ def dibujo(e, i, paso):
     k = (e[2], e[3], i, paso)
     if k in CACHE: return CACHE[k]
     av = min(1.0, (paso + 1) / PASOS_ENTRADA); gt = 1 - (1 - min(1.0, (paso + 1) / PASOS_GOTEO)) ** 2   # gota con ease-out
+    if e[2] == "S" and a.sobrio:                                     # pastilla blanca: aparece en 0,15 s y queda quieta
+        tx = texto_limpio([(t_, AZUL_NOCHE if c_ == NEGRO else ROJO) for t_, c_ in partes_de(e[3])], 44, 680)
+        w, h = tx.width + 56, 70; fa = min(1.0, (paso + 1) / 2)
+        pl = pastilla(w, h); pl.alpha_composite(tx, (28, (h - tx.height) // 2 + 1))
+        if fa < 1: pl.putalpha(Image.fromarray((np.asarray(pl.getchannel("A")) * fa).astype(np.uint8)))
+        CACHE[k] = pl; return pl
     if e[2] == "S":
-        tx = texto_pintado(partes_de(e[3]), 46, 800); w, h = tx.width + 76, 74; sem = i * 13 + 5
-        pl = placa(w, h, "crema", sem, av, 0.0); tpos = (38, (h - tx.height) // 2 + 1)
+        tx = texto_pintado(partes_de(e[3]), a.tam, 800); w, h = tx.width + 84, int(a.tam * 1.68); sem = i * 13 + 5
+        pl = placa(w, h, "crema", sem, av, 0.0); tpos = (42, (h - tx.height) // 2 + 1)
     elif e[2] == "N":                                               # presentación: NOMBRE grande en amarillo + papel en rojo
         nom, _, papel = e[3].partition("·"); nom, papel = nom.strip(), papel.strip()
         papel = {"HOST": "HOST DE B FUN", "INVITADO": "INVITADO"}.get(papel, papel)
@@ -180,7 +199,7 @@ def cuadro(t):
                 cx = (W - 1020) // 2 if e[4] >= 1000 else W // 2; x, y = cx - pl.width // 2, H - 190
             elif e[2] == "N": x, y = 96, H - 190 - 210
             else: x, y = 64, 56
-            sh = Image.new("RGBA", pl.size, (0, 0, 0, 0)); sa = np.asarray(pl.getchannel("A")).astype(float) * 0.32
+            sh = Image.new("RGBA", pl.size, (0, 0, 0, 0)); sa = np.asarray(pl.getchannel("A")).astype(float) * (0.22 if (a.sobrio and e[2] == "S") else 0.32)
             sh.putalpha(Image.fromarray(sa.astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)))
             im.alpha_composite(sh, (int(x) + 2, int(y) + 6)); im.alpha_composite(pl, (int(x), int(y)))
     return im
