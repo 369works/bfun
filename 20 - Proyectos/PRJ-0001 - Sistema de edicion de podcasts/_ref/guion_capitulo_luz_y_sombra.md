@@ -1,3 +1,16 @@
+---
+uid: "20261217-0441"
+type: note
+status: active
+created: "2026-12-17"
+updated: "2026-12-17"
+tags: [guion, referencia]
+client: "B-Fun (Babel)"
+confidentiality: client
+pid: "PRJ-0001"
+resumen: "Guion del capítulo Luz y Sombra (v5.1: demo 4:18 + CTA, 10 min = 10:25), copiado de la carpeta del proyecto el 17 dic."
+---
+
 # Guion del capítulo «Luz y Sombra» con Ítalo
 
 Es una entrevista, así que el guion sigue la conversación real: cada tema lo abre una pregunta o un puente de Mel, cada respuesta va después de su pregunta y en el orden en que se habló, y **cada respuesta va entera, desde su arranque hasta su cierre**, sin cortarle la intención a quien habla. Se armó como capítulo largo con la arquitectura del manual (cold open, firma, contextualización, desarrollo, clímax y cierre). El demo es el mismo guion cortado en el primer cierre natural.
@@ -159,3 +172,8 @@ Es una entrevista, así que el guion sigue la conversación real: cada tema lo a
 
 **Mel** (12:44): así es
 
+
+## 🔗 Relacionado
+
+- [[HANDOFF-traspaso-17dic]]
+- [[PRJ-0001]]

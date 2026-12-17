@@ -1,3 +1,16 @@
+---
+uid: "20261217-0442"
+type: note
+status: active
+created: "2026-12-17"
+updated: "2026-12-17"
+tags: [guion, referencia]
+client: "B-Fun (Babel)"
+confidentiality: client
+pid: "PRJ-0001"
+resumen: "Guion y prompts del intro en pintura gouache (cuadros, metamorfosis, costos), copiado de la carpeta del proyecto el 17 dic."
+---
+
 # Intro B FUN · estilo pintura animada (16 dic)
 
 ## Lo que medí del referente (67,9 s)
@@ -56,3 +69,8 @@ Prefijo v2: `Match the painting technique and mood of the reference images exact
 7. Cabezas: `Three profile head silhouettes nested inside each other in blue, black and cream, a red 3D paper cube floating at the core, emptiness around.`
 8. Cierre: `A black field with sparse painted dots like stars, one large almond-shaped painted eye opening in the center, the iris is a rotating blue and red 3D paper pyramid.`
 Costo: 8 cuadros = 8 cr (USD 0,45).
+
+## 🔗 Relacionado
+
+- [[HANDOFF-traspaso-17dic]]
+- [[PRJ-0001]]
