@@ -8,5 +8,38 @@
   "x": 0,
   "y": 0,
   "nota": "Ítalo se vuelve silueta pintada meditando cuando habla de su tía yogi (Seedance 480p, ida x1,8 y vuelta x2)"
+ },
+ {
+  "nombre": "luz_sombra",
+  "formato": "pintura",
+  "ini": 85.0,
+  "fin": 89.233,
+  "capa": "pintura_luz_sombra_169.mp4",
+  "x": 0,
+  "y": 0,
+  "fundido": 0.3,
+  "nota": "«la luz no puede coexistir sin la oscuridad»: el cuarto de Mel se parte en sol y luna (Seedance 480p start_image = cuadro real, end_image = pintura GPT Image; ida ×1,8 y vuelta ×2)"
+ },
+ {
+  "nombre": "tunel",
+  "formato": "pintura",
+  "ini": 145.0,
+  "fin": 149.233,
+  "capa": "pintura_tunel_169.mp4",
+  "x": 0,
+  "y": 0,
+  "fundido": 0.3,
+  "nota": "reencarnación, el túnel y ver la luz: Ítalo se funde en un túnel de pintura (Seedance 480p start_image = cuadro real, end_image = pintura GPT Image; ida ×1,8 y vuelta ×2)"
+ },
+ {
+  "nombre": "cuerpo",
+  "formato": "pintura",
+  "ini": 189.0,
+  "fin": 193.233,
+  "capa": "pintura_cuerpo_169.mp4",
+  "x": 0,
+  "y": 0,
+  "fundido": 0.3,
+  "nota": "«cuando te liberas del cuerpo físico»: Ítalo se vuelve luz y suelta recuerdos, miedo, deseo, historias (Seedance 480p start_image = cuadro real, end_image = pintura GPT Image; ida ×1,8 y vuelta ×2)"
  }
 ]

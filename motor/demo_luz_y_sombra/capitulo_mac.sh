@@ -38,7 +38,8 @@ for i, x in enumerate(g):
     a, b = x["ini"], x["fin"]; en = f"enable='between(t,{a:.3f},{b:.3f})'"
     if x["formato"] == "split":
         f += f"[b{k}]split[b{k}x][c{k}];[c{k}]crop=960:1080:{X}:0[cr{k}];[b{k}x][cr{k}]overlay=0:0:{en}[b{k+1}];"; k += 1
-    f += f"[{i+1}:v]setpts=PTS+{a:.3f}/TB[g{i}];[b{k}][g{i}]overlay={x.get('x',0)}:{x.get('y',0)}:eof_action=pass:{en}[b{k+1}];"; k += 1
+    fu = x.get("fundido", 0); fd = f"format=yuva420p,fade=t=in:st=0:d={fu}:alpha=1,fade=t=out:st={b - a - fu:.3f}:d={fu}:alpha=1," if fu else ""
+    f += f"[{i+1}:v]{fd}setpts=PTS+{a:.3f}/TB[g{i}];[b{k}][g{i}]overlay={x.get('x',0)}:{x.get('y',0)}:eof_action=pass:{en}[b{k+1}];"; k += 1
     ins += f" -i {C}/{x['capa']}"
 print(ins + "|" + f + f"[b{k}]format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]")
 PY
@@ -47,7 +48,10 @@ PY
 fi
 # pintura que cae sobre el final del inicio en frío antes del puente (pintura_entrada.py; la capa empieza en COLD_PINTURA_T)
 CP=cold.mp4
-if [ -s "$C/cold_pintura.mov" ]; then
+# Ítalo hablando se vuelve pintura al final del inicio en frío (Seedance start_image = cuadro real de COLD_ITALO_T); reemplaza la pintura que cae
+if [ -s "$C/pintura_italo_cold_169.mp4" ]; then
+  ffmpeg -v error -y -i cold.mp4 -i "$C/pintura_italo_cold_169.mp4" -filter_complex "[1:v]format=yuva420p,fade=t=in:st=0:d=0.3:alpha=1,setpts=PTS+${COLD_ITALO_T:-11.2}/TB[p];[0:v][p]overlay=eof_action=repeat:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]" -map "[v]" -map 0:a "${ENC[@]}" _cold_p.mp4; CP=_cold_p.mp4
+elif [ -s "$C/cold_pintura.mov" ]; then
   ffmpeg -v error -y -i cold.mp4 -i "$C/cold_pintura.mov" -filter_complex "[1:v]setpts=PTS+${COLD_PINTURA_T:-10.8}/TB[p];[0:v][p]overlay=eof_action=pass:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]" -map "[v]" -map 0:a "${ENC[@]}" _cold_p.mp4; CP=_cold_p.mp4
 fi
 sub "$CP" "$C/cold_v.mov" _cold_sub.mp4; sub "$RG" "$C/resto_v.mov" _resto_sub.mp4

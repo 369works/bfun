@@ -29,8 +29,12 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-16 | Música del intro, 17 s instrumental 118 BPM | ElevenLabs Music v2.5 (Higgsfield) | 2,48 | 0,14 | Santi, tarjeta «Sí, generar 1 pista» | intro_pintura/v3/musica_intro_elevenlabs.mp3; el golpe en 8 s, se repite el compás para que caiga con el rótulo (intro_pintura.py --musica). Saldo ≈44,45 cr. |
 | 2026-12-16 | 2 puentes real↔pintura, 4 s 480p (start_image cuadro real del capítulo, end_image cuadro del intro y al revés) | Seedance 2.5 omni_reference | 24 | 1,34 | Santi, tarjeta «Probar 2 puentes en 480p» | intro_pintura/v3/puente1/2_*.mp4 e intro_puentes_prueba480.mp4 (motor/puentes_intro.py). Transforman en ~1,5 s y quedan quietos el resto. Saldo ≈20,45 cr. |
 | 2026-12-16 | Ítalo se vuelve silueta pintada meditando («Ella es yogi»), 4 s 480p (start_image cuadro real del resto 49,5 s + intro como referencia de estilo) | Seedance 2.5 omni_reference | 12 | 0,67 | Santi, «si hazlo» 23:43Z | intro_pintura/v4/yogi.mp4 → capas/pintura_yogi_169.mp4 (ida ×1,8, vuelta ×2, fundidos 0,3 s). Saldo medido después: 2,63 cr. |
+| 2026-12-17 | 5 cuadros finales en pintura de las infografías conceptuales (Ítalo hablando, luz y sombra, túnel, salir del cuerpo ×2 por palabras en inglés) | GPT Image 2.6 | 5 | 0,28 | Santi recargó («listo ya tiene créditos») tras la cotización de 4 cr | intro_pintura/v4/infografias_pintura_cuadros_finales.jpg. Saldo antes: 1.000,01 cr. |
+| 2026-12-17 | 4 animaciones conceptuales en pintura, 4 s 480p (start_image cuadro real, end_image cuadro en pintura) | Seedance 2.5 omni_reference | 48 | 2,69 | Santi, tarjeta «Los 4 en 480p (48 cr)» | Infografías nuevas del capítulo: el podcast se vuelve pintura y vuelve (método yogi). |
+| 2026-12-17 | Puente Ítalo pintado → intro (start_image = último cuadro de Ítalo en pintura del inicio en frío, end_image = primer cuadro del intro), 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Santi, tarjeta «Sí, 12 cr» 00:37Z | reemplaza el puente 1 del intro (puentes_intro.py) |
 
 ## 🔗 Relacionado
 
 - [[CTX-reglas-firmes]]
 - [[CTX-capacidades-reutilizables]]
+
