@@ -48,9 +48,9 @@ PY
 fi
 # pintura que cae sobre el final del inicio en frío antes del puente (pintura_entrada.py; la capa empieza en COLD_PINTURA_T)
 CP=cold.mp4
-# Ítalo hablando se vuelve pintura al final del inicio en frío (Seedance start_image = cuadro real de COLD_ITALO_T); reemplaza la pintura que cae
+# Ítalo hablando se vuelve pintura al final del inicio en frío (Muse video_edit + mancha líquida, motor/italo_pintura_muse.py); la capa empieza en COLD_ITALO_T = 9,867 con cuadros reales y termina en el cuadro real final
 if [ -s "$C/pintura_italo_cold_169.mp4" ]; then
-  ffmpeg -v error -y -i cold.mp4 -i "$C/pintura_italo_cold_169.mp4" -filter_complex "[1:v]format=yuva420p,fade=t=in:st=0:d=0.3:alpha=1,setpts=PTS+${COLD_ITALO_T:-11.2}/TB[p];[0:v][p]overlay=eof_action=repeat:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]" -map "[v]" -map 0:a "${ENC[@]}" _cold_p.mp4; CP=_cold_p.mp4
+  ffmpeg -v error -y -i cold.mp4 -i "$C/pintura_italo_cold_169.mp4" -filter_complex "[1:v]format=yuva420p,fade=t=in:st=0:d=0.3:alpha=1,setpts=PTS+${COLD_ITALO_T:-9.867}/TB[p];[0:v][p]overlay=eof_action=repeat:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]" -map "[v]" -map 0:a "${ENC[@]}" _cold_p.mp4; CP=_cold_p.mp4
 elif [ -s "$C/cold_pintura.mov" ]; then
   ffmpeg -v error -y -i cold.mp4 -i "$C/cold_pintura.mov" -filter_complex "[1:v]setpts=PTS+${COLD_PINTURA_T:-10.8}/TB[p];[0:v][p]overlay=eof_action=pass:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]" -map "[v]" -map 0:a "${ENC[@]}" _cold_p.mp4; CP=_cold_p.mp4
 fi

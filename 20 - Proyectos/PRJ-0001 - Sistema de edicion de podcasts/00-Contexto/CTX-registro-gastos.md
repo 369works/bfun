@@ -35,6 +35,8 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-17 | 3 vueltas pintura → real (start_image = cuadro en pintura, end_image = cuadro real del segundo de salida) para luz y sombra, túnel y salir del cuerpo, 4 s 480p | Seedance 2.5 omni_reference | 36 | 2,02 | Santi, tarjeta «Sí, 36 cr» 03:48Z | quita la cara doble al salir de la pintura |
 | 2026-12-17 | Ítalo hablando en pintura con su boca real: video_edit de los últimos 4 s reales del inicio en frío (estilo de la imagen p0) | Seedance 2.5 video_edit 720p | 30 | 1,68 | Santi, tarjeta «Sí, 720p por 30 cr» 04:02Z | FALLÓ: tomó la imagen como primer cuadro (1,5 s quieto) y luego dejó el video real con tinte amarillo. No repetir |
 | 2026-12-17 | Ítalo hablando en pintura con su boca real: video_edit de cold_ult4 (4 s) con la pintura p0 como image_reference | Muse Video 2.0 (Meta) 720p | 4 | 0,22 | Santi, tarjeta «Sí, Muse 4 s por 4 cr» 04:30Z | FUNCIONÓ: repinta todo el cuadro, la boca es la real. Job 6bd5922d; capas/italo_muse_pintura_crudo.mp4. Saldo ≈866 cr |
+| 2026-12-17 | 2 infografías completas en pintura: «qué pasa al morir» (5 s) y «liberarse del cuerpo y la mente» (19 s); un primer intento de 19 s falló sin cobro | Muse Video 2.0 generate 720p | 24 | 1,34 | Santi 05:05Z: «tienes todas las aprobaciones… en 480» | capas/pintura_morir_169.mp4 y pintura_cuerpo_mente_169.mp4 |
+| 2026-12-17 | 4 uniones real↔pintura (entrada y salida de cada infografía), 4 s 480p | Seedance 2.5 omni_reference | 48 | 2,69 | Santi 05:05Z (mismo mensaje) | motor/arma_infografia.sh. Saldo medido: 793,01 cr |
 
 ## 🔗 Relacionado
 
