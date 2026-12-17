@@ -45,7 +45,12 @@ PY
 )
   ffmpeg -v error -y -i resto.mp4 ${FG%%|*} -filter_complex "${FG#*|}" -map "[v]" -map 0:a "${ENC[@]}" resto_g.mp4; RG=resto_g.mp4
 fi
-sub cold.mp4 "$C/cold_v.mov" _cold_sub.mp4; sub "$RG" "$C/resto_v.mov" _resto_sub.mp4
+# pintura que cae sobre el final del inicio en frío antes del puente (pintura_entrada.py; la capa empieza en COLD_PINTURA_T)
+CP=cold.mp4
+if [ -s "$C/cold_pintura.mov" ]; then
+  ffmpeg -v error -y -i cold.mp4 -i "$C/cold_pintura.mov" -filter_complex "[1:v]setpts=PTS+${COLD_PINTURA_T:-10.8}/TB[p];[0:v][p]overlay=eof_action=pass:format=auto,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v]" -map "[v]" -map 0:a "${ENC[@]}" _cold_p.mp4; CP=_cold_p.mp4
+fi
+sub "$CP" "$C/cold_v.mov" _cold_sub.mp4; sub "$RG" "$C/resto_v.mov" _resto_sub.mp4
 # cierre CTA de marca (16:9) con la transición circular del manual: 0,6 s de cruce de imagen y de audio
 cta() { local D; D=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$1"); local OF; OF=$(python3 -c "print(max(float('$D'.split(',')[0])-0.6,0))")
   ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v0];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:v]setsar=1,fps=30,format=yuv420p,settb=1/30[v1];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][v1]xfade=transition=circleopen:duration=0.6:offset=$OF,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[v];[a0][a1]acrossfade=d=0.6:c1=tri:c2=tri[a]" -map "[v]" -map "[a]" "${ENC[@]}" -shortest "$3"; }
@@ -54,5 +59,5 @@ CTA="$C/cierre_169.mp4"
 INTRO="${INTRO:-$C/intro_puentes_169.mp4}"
 une cold.mp4 "$INTRO" resto.mp4 _cap_limpio.mp4; cta _cap_limpio.mp4 "$CTA" "$F/capitulo_limpio.mp4"
 une _cold_sub.mp4 "$INTRO" _resto_sub.mp4 _cap_diseno.mp4; cta _cap_diseno.mp4 "$CTA" "$F/capitulo_diseno.mp4"
-rm -f _cold_sub.mp4 _resto_sub.mp4 _cap_limpio.mp4 _cap_diseno.mp4
+rm -f _cold_p.mp4 _cold_sub.mp4 _resto_sub.mp4 _cap_limpio.mp4 _cap_diseno.mp4
 for f in "$F/capitulo_limpio.mp4" "$F/capitulo_diseno.mp4"; do echo "$(basename "$f") video $(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$f") audio $(ffprobe -v error -select_streams a -show_entries stream=duration -of csv=p=0 "$f")"; done

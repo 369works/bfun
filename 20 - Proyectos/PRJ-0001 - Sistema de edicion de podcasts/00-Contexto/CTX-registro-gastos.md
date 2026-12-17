@@ -28,6 +28,7 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-16 | Cadena de 7 metamorfosis del intro, 4 s 720p (start_image + end_image) | Seedance 2.5 omni_reference | 196 | 10,98 | Santi, tarjeta «Directo en 720p» | intro_pintura/v3/intro_metamorfosis_720p.mp4 (20 s, ×1,5, cambio 17,6) y _x2 (15,2 s, cambio 21,2). Uniones sin corte (diferencia 1,4–5,5). Saldo ≈46,93 cr. |
 | 2026-12-16 | Música del intro, 17 s instrumental 118 BPM | ElevenLabs Music v2.5 (Higgsfield) | 2,48 | 0,14 | Santi, tarjeta «Sí, generar 1 pista» | intro_pintura/v3/musica_intro_elevenlabs.mp3; el golpe en 8 s, se repite el compás para que caiga con el rótulo (intro_pintura.py --musica). Saldo ≈44,45 cr. |
 | 2026-12-16 | 2 puentes real↔pintura, 4 s 480p (start_image cuadro real del capítulo, end_image cuadro del intro y al revés) | Seedance 2.5 omni_reference | 24 | 1,34 | Santi, tarjeta «Probar 2 puentes en 480p» | intro_pintura/v3/puente1/2_*.mp4 e intro_puentes_prueba480.mp4 (motor/puentes_intro.py). Transforman en ~1,5 s y quedan quietos el resto. Saldo ≈20,45 cr. |
+| 2026-12-16 | Ítalo se vuelve silueta pintada meditando («Ella es yogi»), 4 s 480p (start_image cuadro real del resto 49,5 s + intro como referencia de estilo) | Seedance 2.5 omni_reference | 12 | 0,67 | Santi, «si hazlo» 23:43Z | intro_pintura/v4/yogi.mp4 → capas/pintura_yogi_169.mp4 (ida ×1,8, vuelta ×2, fundidos 0,3 s). Saldo medido después: 2,63 cr. |
 
 ## 🔗 Relacionado
 

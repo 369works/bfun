@@ -66,3 +66,9 @@ resumen: "Lo que aprendimos en B-Fun y que cambia cómo trabajamos la próxima v
 - Acelerar ×3, animar en dos y meter estrobos entre planos (gratis) sube el cambio a 16,6, todavía la mitad.
 - Regla: medir el movimiento del referente ANTES de generar, y no entregar nada por debajo de la mitad de su valor. Para metamorfosis rápidas, generar con cuadro inicial y final distintos (start_image + end_image) y acelerar en el montaje.
 - 16 dic: capas qtrle argb a pantalla completa pesan 80–280 MB. Con motas fijas (no aleatorias por cuadro), `-g 9999` y recortadas a su región bajan a 30–65 MB; el overlay usa x/y. El grano de pintura se saca de un cuadro real con pasa-altos, si no deja imagen fantasma.
+
+## 17 dic · Pintura líquida: de la pintura dibujada a la recortada
+- Las infografías dibujadas con código se rechazaron por «mediocres». Lo que funciona: recortar la pintura de un clip Seedance ya pagado (el puente) y moverla sobre el video real, o generar el momento con start_image = cuadro real y devolverlo en reversa.
+- Bordes líquidos con metabolas (dibujar formas, difuminar 10 px y umbral suave): las uniones salen redondas como pintura. Columnas o perfiles por columna dan gotas «de caja».
+- En Bricolage Grotesque variable el orden de ejes es opsz, wght, wdth: pasar [96, 800, 100]. Con otro orden la letra sale ExtraLight sin avisar.
+- Santi (23:45Z): las transiciones real↔pintura necesitan espacio. Si la pintura no viene cayendo desde antes, «sale de la nada».
