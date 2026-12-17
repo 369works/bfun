@@ -132,29 +132,29 @@ def partes_de(txt):
 CACHE = {}
 PASOS_ENTRADA, PASOS_GOTEO = 4, 14                                   # a 12 fps: entra en 1/3 s, gotea durante ~1,2 s
 def estado(e, t):
-    return min(PASOS_GOTEO, int((t - e[0]) * 12))
+    return min(PASOS_ENTRADA + 3, int((t - e[0]) * 12))       # solo la entrada se anima; luego quieto
 def dibujo(e, i, paso):
     k = (e[2], e[3], i, paso)
     if k in CACHE: return CACHE[k]
     av = min(1.0, (paso + 1) / PASOS_ENTRADA); gt = 1 - (1 - min(1.0, (paso + 1) / PASOS_GOTEO)) ** 2   # gota con ease-out
     if e[2] == "S":
-        tx = texto_pintado(partes_de(e[3]), 62, 800); w, h = tx.width + 104, 100; sem = i * 13 + 5
-        pl = placa(w, h, "crema", sem, av, 0.0); tpos = (52, (h - tx.height) // 2 + 1)
+        tx = texto_pintado(partes_de(e[3]), 46, 800); w, h = tx.width + 76, 74; sem = i * 13 + 5
+        pl = placa(w, h, "crema", sem, av, 0.0); tpos = (38, (h - tx.height) // 2 + 1)
     elif e[2] == "N":                                               # presentación: NOMBRE grande en amarillo + papel en rojo
         nom, _, papel = e[3].partition("·"); nom, papel = nom.strip(), papel.strip()
         papel = {"HOST": "HOST DE B FUN", "INVITADO": "INVITADO"}.get(papel, papel)
-        t1 = texto_pintado([(nom, NEGRO)], 100, 800); t2 = texto_pintado([(papel, CREMA)], 36, 760)
-        p1 = placa(t1.width + 96, 136, "amarillo", i * 7 + 3, av, 0.3 + 0.7 * gt)
+        t1 = texto_pintado([(nom, NEGRO)], 64, 800); t2 = texto_pintado([(papel, CREMA)], 26, 760)
+        p1 = placa(t1.width + 70, 92, "amarillo", i * 7 + 3, av, 0.0)
         av2 = min(1.0, max(0.0, (paso - 2) / PASOS_ENTRADA))          # el papel entra 2 pasos después
-        p2 = placa(t2.width + 60, 60, "rojo", i * 7 + 4, max(av2, 0.01), 0.2 + 0.5 * gt)
-        pl = Image.new("RGBA", (max(p1.width, p2.width + 48), 136 + 60 + 70), (0, 0, 0, 0))
-        c1 = Image.new("RGBA", p1.size, (0, 0, 0, 0)); c1.alpha_composite(t1, (48, (136 - t1.height) // 2 + 2))
+        p2 = placa(t2.width + 44, 44, "rojo", i * 7 + 4, max(av2, 0.01), 0.0)
+        pl = Image.new("RGBA", (max(p1.width, p2.width + 34), 92 + 44 + 60), (0, 0, 0, 0))
+        c1 = Image.new("RGBA", p1.size, (0, 0, 0, 0)); c1.alpha_composite(t1, (35, (92 - t1.height) // 2 + 2))
         c1.putalpha(Image.fromarray(np.minimum(np.asarray(c1.getchannel("A")), np.asarray(p1.getchannel("A"))))); p1.alpha_composite(c1)
         pl.alpha_composite(p1, (0, 0))
         if av2 > 0:
-            c2 = Image.new("RGBA", p2.size, (0, 0, 0, 0)); c2.alpha_composite(t2, (30, (60 - t2.height) // 2 + 1))
+            c2 = Image.new("RGBA", p2.size, (0, 0, 0, 0)); c2.alpha_composite(t2, (22, (44 - t2.height) // 2 + 1))
             c2.putalpha(Image.fromarray(np.minimum(np.asarray(c2.getchannel("A")), np.asarray(p2.getchannel("A"))))); p2.alpha_composite(c2)
-            pl.alpha_composite(p2, (48, 122))
+            pl.alpha_composite(p2, (34, 82))
         CACHE[k] = pl; return pl
     else:
         tit, _, cuerpo = e[3].partition("\\N"); cuerpo = cuerpo.replace("\\N", " ")
@@ -162,7 +162,7 @@ def dibujo(e, i, paso):
         tx = Image.new("RGBA", (max(t1.width, t2.width), t1.height + t2.height + 4), (0, 0, 0, 0))
         tx.alpha_composite(t1, (0, 0)); tx.alpha_composite(t2, (0, t1.height + 4))
         w, h = tx.width + 90, tx.height + 40; sem = i * 11 + 1
-        pl = placa(w, h, "rojo", sem, av, 0.3 + 0.7 * gt); tpos = (45, 20)
+        pl = placa(w, h, "rojo", sem, av, 0.0); tpos = (45, 20)
     capa = Image.new("RGBA", pl.size, (0, 0, 0, 0)); capa.alpha_composite(tx, tpos)
     if av < 1:                                                        # la letra solo existe donde ya llegó la pintura
         al = np.minimum(np.asarray(capa.getchannel("A")), np.asarray(pl.getchannel("A"))); capa.putalpha(Image.fromarray(al))
@@ -177,8 +177,8 @@ def cuadro(t):
             if not (e[0] <= t < e[1]): continue
             pl = dibujo(e, i, estado(e, t))
             if e[2] == "S":
-                cx = (W - 1020) // 2 if e[4] >= 1000 else W // 2; x, y = cx - pl.width // 2, H - 250
-            elif e[2] == "N": x, y = 110, H - 250 - 300
+                cx = (W - 1020) // 2 if e[4] >= 1000 else W // 2; x, y = cx - pl.width // 2, H - 190
+            elif e[2] == "N": x, y = 96, H - 190 - 210
             else: x, y = 64, 56
             sh = Image.new("RGBA", pl.size, (0, 0, 0, 0)); sa = np.asarray(pl.getchannel("A")).astype(float) * 0.32
             sh.putalpha(Image.fromarray(sa.astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)))
