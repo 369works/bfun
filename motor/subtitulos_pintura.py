@@ -67,6 +67,7 @@ def placa(w, h, color, semilla, avance=1.0, goteo=1.0):
     n = int(r.integers(2, 5)) if w > 260 else 1                      # gotas: posiciones lejos de las puntas
     xs = np.sort(r.uniform(rad + 20, w - rad - 20, n)) if w > 2 * rad + 40 else np.array([w / 2])
     for gx in xs:
+        if goteo <= 0: break                                          # sin gotas (subtítulos): solo el borde líquido
         largo = r.uniform(26, 78) * goteo; ga = r.uniform(7, 11); y0 = h - 10
         yb = y0 + largo                                               # bulbo al final de la gota
         cuello = (np.abs(xx - gx) <= ga * (0.75 - 0.25 * np.clip((yy - y0) / max(largo, 1), 0, 1))) & (yy >= y0 - 4) & (yy <= yb)
@@ -138,7 +139,7 @@ def dibujo(e, i, paso):
     av = min(1.0, (paso + 1) / PASOS_ENTRADA); gt = 1 - (1 - min(1.0, (paso + 1) / PASOS_GOTEO)) ** 2   # gota con ease-out
     if e[2] == "S":
         tx = texto_pintado(partes_de(e[3]), 62, 800); w, h = tx.width + 104, 100; sem = i * 13 + 5
-        pl = placa(w, h, "crema", sem, av, 0.25 + 0.75 * gt); tpos = (52, (h - tx.height) // 2 + 1)
+        pl = placa(w, h, "crema", sem, av, 0.0); tpos = (52, (h - tx.height) // 2 + 1)
     elif e[2] == "N":                                               # presentación: NOMBRE grande en amarillo + papel en rojo
         nom, _, papel = e[3].partition("·"); nom, papel = nom.strip(), papel.strip()
         papel = {"HOST": "HOST DE B FUN", "INVITADO": "INVITADO"}.get(papel, papel)
