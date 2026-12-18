@@ -37,6 +37,7 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-17 | Ítalo hablando en pintura con su boca real: video_edit de cold_ult4 (4 s) con la pintura p0 como image_reference | Muse Video 2.0 (Meta) 720p | 4 | 0,22 | Santi, tarjeta «Sí, Muse 4 s por 4 cr» 04:30Z | FUNCIONÓ: repinta todo el cuadro, la boca es la real. Job 6bd5922d; capas/italo_muse_pintura_crudo.mp4. Saldo ≈866 cr |
 | 2026-12-17 | 2 infografías completas en pintura: «qué pasa al morir» (5 s) y «liberarse del cuerpo y la mente» (19 s); un primer intento de 19 s falló sin cobro | Muse Video 2.0 generate 720p | 24 | 1,34 | Santi 05:05Z: «tienes todas las aprobaciones… en 480» | capas/pintura_morir_169.mp4 y pintura_cuerpo_mente_169.mp4 |
 | 2026-12-17 | 4 uniones real↔pintura (entrada y salida de cada infografía), 4 s 480p | Seedance 2.5 omni_reference | 48 | 2,69 | Santi 05:05Z (mismo mensaje) | motor/arma_infografia.sh. Saldo medido: 793,01 cr |
+| 2026-12-18 | Puente de Ítalo y el cuarto en pintura (Muse) → gota del intro aprobado, 4 s 480p, prompt lento y elegante; reemplaza los primeros 2,0 s del intro (vuelta a lo real) | Seedance 2.5 omni_reference | 12 | 0,67 | Santi, tarjeta «Sí, 12 cr (USD 0,67)» 12:56Z | intro_pintura/v7/intro_desde_pintura_169.mp4 (job 62500b94). Se usa entero ×1,2 y empalma con el cuadro 61 del intro |
 
 ## 🔗 Relacionado
 
