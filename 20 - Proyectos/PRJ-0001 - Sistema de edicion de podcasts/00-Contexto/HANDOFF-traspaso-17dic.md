@@ -15,6 +15,15 @@ resumen: "Traspaso completo al 17 dic 04:40Z: estado del capítulo «Luz y Sombr
 
 > Lee primero [[CTX-reglas-firmes]] (tiene las reglas del 16–17 dic al final), después esta nota y luego [[CTX-aprendizajes]]. Las rutas del Mac son de la máquina de Santi (`~/Documents/B-Fun`). Los IDs de Higgsfield son de su cuenta.
 
+## 0000. ACTUALIZACIÓN 18 dic 20:25Z (leer primero): capítulo v3
+
+Pedido de Jefe (19:49Z), plan aprobado 19:58Z:
+- **Inicio en frío más largo (25,6 s, antes 13,4).** Se agregaron 2 momentos de Ítalo: «porque me sentía eterno al mismo tiempo, y me sentía infinito, porque no había límites» (G2 abierto con acercamiento, master 1526,00–1531,40) y «Si esta es la muerte, es la gran liberación, y esto es volver a la fuente divina y eterna» (I2, master 1546,95–1553,75). La pintura va en el último. EDL: `motor/demo_luz_y_sombra/edl_cold_v3.json`; render por tramos en el Mac con `motor/render_seg.py` (los procesos en segundo plano del Mac se cortan al terminar cada llamada).
+- **Pintura calzada, no máscara.** Método en `motor/pintura_calzada/LEEME.md`: Muse sobre la toma exacta, encuadre medido por bordes, tiempo por DTW de postura (Muse se adelanta hasta 1,3 s), Ítalo primero y después el entorno (3,5 s), acercamiento común a 1,09.
+- **Intro v4** = puente Seedance nuevo (98 cuadros) + intro aprobado desde el cuadro 63, con el audio del intro v3. En `/mnt/project-files/b-fun/final/intro_desde_pintura_169_v4.mp4`.
+- **Subtítulos:** todas las placas beige (238,222,192), sin sombra. Nombres y rótulos sin sombra (sus colores no cambian).
+- Gasto v3: 19 cr (Muse 7 + Seedance 12). Total del encargo: 41 cr ≈ USD 2,28 de los USD 5.
+
 ## 000. ACTUALIZACIÓN 18 dic 18:55Z (leer primero): capítulo v2
 
 **Entregado:** `b-fun/final/capitulo_luz_y_sombra_18dic_v2_{1080p,720p}.mp4` (315,6 s, bt709 ×3). Reemplaza a la v1 de las 18:10Z.

@@ -17,13 +17,15 @@ def pill(txt):
         d.text((x, alto * 0.52), w, font=f, fill=c + (255,), anchor="lm"); x += f.getlength(w) + esp
     w_, h_ = tx.width + 56, 70; S = 3
     im = Image.new("RGBA", (w_ * S, h_ * S), (0, 0, 0, 0))
-    ImageDraw.Draw(im).rounded_rectangle((0, 0, w_ * S - 1, h_ * S - 1), radius=12 * S, fill=(255, 255, 255, 245))
+    ImageDraw.Draw(im).rounded_rectangle((0, 0, w_ * S - 1, h_ * S - 1), radius=12 * S, fill=(238, 222, 192, 250))
     pl = im.resize((w_, h_), Image.LANCZOS); pl.alpha_composite(tx, (28, (h_ - tx.height) // 2 + 1))
     sh = Image.new("RGBA", pl.size, (0, 0, 0, 0))
     sh.putalpha(Image.fromarray((np.asarray(pl.getchannel("A")).astype(float) * 0.22).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)))
     return pl, sh
 fr = [[0.0, 2.10, "¿Tú crees que la medicina del bufo"], [2.10, 4.20, "te llevó a ti a entender"], [4.20, 7.20, "que había más después de la muerte?"],
-      [7.24, 8.06, "Por supuesto,"], [8.06, 9.36, "pero en ese momento"], [9.36, 11.26, "sentí que la muerte"], [11.26, 13.40, "era un estado total de liberación"]]
+      [7.24, 8.06, "Por supuesto,"], [8.06, 9.36, "pero en ese momento"], [9.36, 11.26, "sentí que la muerte"], [11.26, 13.30, "era un estado total de liberación"],
+      [13.30, 15.08, "porque me sentía eterno al mismo tiempo"], [15.08, 17.28, "y me sentía infinito"], [17.28, 18.90, "porque no había límites."],
+      [18.98, 19.95, "Si esta es la muerte,"], [19.98, 21.80, "es la gran liberación"], [21.95, 23.00, "y esto es volver"], [23.00, 25.567, "a la fuente divina y eterna"]]
 def pill_frio(txt, av):
     ws = limpia(txt).split(); g = fnt(50, 760); esp = g.getlength(" ")
     ancho = int(sum(g.getlength(w) for w in ws) + esp * (len(ws) - 1)) + 6; alto = int(50 * 1.3)
@@ -36,7 +38,7 @@ def pill_frio(txt, av):
     sh = Image.new("RGBA", pl.size, (0, 0, 0, 0)); sh.putalpha(Image.fromarray((np.asarray(pl.getchannel("A")).astype(float) * 0.32).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)))
     return pl, sh
 PC = {}
-dur = 13.4; N = int(round(dur * FPS))
+dur = 25.567; N = int(round(dur * FPS))
 CREMA, NEGRO, AMAR = (238, 222, 192), (22, 19, 18), (247, 178, 12)
 def fnt(t, p):
     g = ImageFont.truetype(FUENTE, t)
@@ -84,7 +86,7 @@ def otro(i, paso):
         sh = Image.new("RGBA", pl.size, (0, 0, 0, 0)); sh.putalpha(Image.fromarray((np.asarray(pl.getchannel("A")).astype(float) * 0.25).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)))
         CACHE[k] = (pl, sh)
     return CACHE[k]
-out = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "qtrle", "-pix_fmt", "argb", "cold_v2.mov"], stdin=subprocess.PIPE)
+out = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "qtrle", "-pix_fmt", "argb", "cold_v3.mov"], stdin=subprocess.PIPE)
 Y0 = 860; last = None
 for n in range(N):
     t = n / FPS; im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -95,7 +97,7 @@ for n in range(N):
             if fo < 1:
                 pl = pl.copy(); pl.putalpha(Image.fromarray((np.asarray(pl.getchannel("A")) * fo).astype(np.uint8)))
                 sh = sh.copy(); sh.putalpha(Image.fromarray((np.asarray(sh.getchannel("A")) * fo).astype(np.uint8)))
-            im.alpha_composite(sh, (pos[0] + 2, pos[1] + 6)); im.alpha_composite(pl, pos)
+            im.alpha_composite(pl, pos)
     for i, (a, e, _) in enumerate(fr):
         if a <= t < e:
             st = min(4, int((t - a) * 12)); k = (i, st)
@@ -105,6 +107,6 @@ for n in range(N):
                 pl = pl.copy(); pl.putalpha(Image.fromarray((np.asarray(pl.getchannel("A")) * fa).astype(np.uint8)))
                 sh = sh.copy(); sh.putalpha(Image.fromarray((np.asarray(sh.getchannel("A")) * fa).astype(np.uint8)))
             x, y = W // 2 - pl.width // 2, H - 190
-            im.alpha_composite(sh, (x + 2, y + 6)); im.alpha_composite(pl, (x, y))
+            im.alpha_composite(pl, (x, y))
     out.stdin.write(im.tobytes())
 out.stdin.close(); out.wait(); print("ok", N)

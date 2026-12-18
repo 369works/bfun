@@ -17,7 +17,7 @@ def pill(txt):
         d.text((x, alto * 0.52), w, font=f, fill=c + (255,), anchor="lm"); x += f.getlength(w) + esp
     w_, h_ = tx.width + 56, 70; S = 3
     im = Image.new("RGBA", (w_ * S, h_ * S), (0, 0, 0, 0))
-    ImageDraw.Draw(im).rounded_rectangle((0, 0, w_ * S - 1, h_ * S - 1), radius=12 * S, fill=(255, 255, 255, 245))
+    ImageDraw.Draw(im).rounded_rectangle((0, 0, w_ * S - 1, h_ * S - 1), radius=12 * S, fill=(238, 222, 192, 250))
     pl = im.resize((w_, h_), Image.LANCZOS); pl.alpha_composite(tx, (28, (h_ - tx.height) // 2 + 1))
     sh = Image.new("RGBA", pl.size, (0, 0, 0, 0))
     sh.putalpha(Image.fromarray((np.asarray(pl.getchannel("A")).astype(float) * 0.22).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)))
@@ -81,7 +81,7 @@ for n in range(N):
             if fo < 1:
                 pl = pl.copy(); pl.putalpha(Image.fromarray((np.asarray(pl.getchannel("A")) * fo).astype(np.uint8)))
                 sh = sh.copy(); sh.putalpha(Image.fromarray((np.asarray(sh.getchannel("A")) * fo).astype(np.uint8)))
-            im.alpha_composite(sh, (pos[0] + 2, pos[1] + 6)); im.alpha_composite(pl, pos)
+            im.alpha_composite(pl, pos)
     for i, (a, e, _) in enumerate(fr):
         if a <= t < e:
             pl, sh = P[i]; fa = min(1.0, (int((t - a) * 12) + 1) / 2)
@@ -89,6 +89,6 @@ for n in range(N):
                 pl = pl.copy(); pl.putalpha(Image.fromarray((np.asarray(pl.getchannel("A")) * fa).astype(np.uint8)))
                 sh = sh.copy(); sh.putalpha(Image.fromarray((np.asarray(sh.getchannel("A")) * fa).astype(np.uint8)))
             x, y = W // 2 - pl.width // 2, H - 190
-            im.alpha_composite(sh, (x + 2, y + 6)); im.alpha_composite(pl, (x, y))
+            im.alpha_composite(pl, (x, y))
     out.stdin.write(im.tobytes())
 out.stdin.close(); out.wait(); print("ok", N)

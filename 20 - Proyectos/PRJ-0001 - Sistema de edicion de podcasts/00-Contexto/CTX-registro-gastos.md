@@ -40,6 +40,8 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-18 | Puente de Ítalo y el cuarto en pintura (Muse) → gota del intro aprobado, 4 s 480p, prompt lento y elegante; reemplaza los primeros 2,0 s del intro (vuelta a lo real) | Seedance 2.5 omni_reference | 12 | 0,67 | Santi, tarjeta «Sí, 12 cr (USD 0,67)» 12:56Z | intro_pintura/v7/intro_desde_pintura_169.mp4 (job 62500b94). Se usa entero ×1,2 y empalma con el cuadro 61 del intro |
 | 2026-12-18 | Escena de luz para «liberarse del cuerpo y la mente»: la cabeza azul se disuelve en luz, 10 s (refs: cuadro de la cabeza y de la luz de la infografía) | Muse Video 2.0 generate 720p | 10 | 0,56 | Jefe 17:35Z: «hasta 5 dólares en higgsfield» | job 40deda72. La infografía llegaba a la luz antes de que Ítalo dijera «solo había luz» |
 | 2026-12-18 | Salida luz → cuadro real (start = último cuadro de Muse, end = real resto 218,2), 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 17:35Z (mismo mensaje) | job fc406cff, ×1,5, alineada 1,03 +20/+16. Saldo después: ≈759 cr |
+| 2026-12-18 | Cold v3: Ítalo en pintura sobre la toma final exacta («y esto es volver a la fuente divina y eterna»), 7 s | Muse Video 2.0 video_edit | 7 | 0,39 | Jefe 19:58Z («dale dale» al plan v3) | job 102f44a2; calzada con encuadre medido y tiempo por DTW de postura |
+| 2026-12-18 | Cold v3: puente pintura → gota del intro, 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 19:58Z | job ab22b097, ×1,24 (98 cuadros), alineado 1,03 +16/+16 |
 
 ## 🔗 Relacionado
 

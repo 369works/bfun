@@ -1,0 +1,78 @@
+[
+ {
+  "planos": [
+   {
+    "cam": "M9",
+    "archivo": "$HOME/mnt/B-Fun/IMG_0009.MOV",
+    "ini": 2102.59,
+    "fin": 2109.87,
+    "src_ini": 1211.59,
+    "src_fin": 1218.87,
+    "zoom": "push-in"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "I2",
+    "archivo": "$HOME/mnt/B-Fun/IMG_5643.MOV",
+    "ini": 2110.42,
+    "fin": 2111.22,
+    "src_ini": 1218.25,
+    "src_fin": 1219.05
+   }
+  ],
+  "fin_fijo": 2111.22
+ },
+ {
+  "planos": [
+   {
+    "cam": "G2",
+    "archivo": "$HOME/mnt/B-Fun/IMG_8556.MOV",
+    "ini": 1482.5,
+    "fin": 1485.55,
+    "src_ini": 589.45,
+    "src_fin": 592.5
+   },
+   {
+    "cam": "I2",
+    "archivo": "$HOME/mnt/B-Fun/IMG_5643.MOV",
+    "ini": 1485.55,
+    "fin": 1487.78,
+    "src_ini": 593.375,
+    "src_fin": 595.605
+   }
+  ],
+  "hilo_ok": [
+   "H1",
+   "H2",
+   "H3"
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "G2",
+    "archivo": "$HOME/mnt/B-Fun/IMG_8556.MOV",
+    "ini": 1526.0,
+    "fin": 1531.4,
+    "src_ini": 632.95,
+    "src_fin": 638.35,
+    "zoom": "push-in"
+   }
+  ]
+ },
+ {
+  "planos": [
+   {
+    "cam": "I2",
+    "archivo": "$HOME/mnt/B-Fun/IMG_5643.MOV",
+    "ini": 1546.95,
+    "fin": 1553.75,
+    "src_ini": 654.78,
+    "src_fin": 661.58
+   }
+  ]
+ }
+]
