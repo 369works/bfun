@@ -15,6 +15,33 @@ resumen: "Traspaso completo al 17 dic 04:40Z: estado del capítulo «Luz y Sombr
 
 > Lee primero [[CTX-reglas-firmes]] (tiene las reglas del 16–17 dic al final), después esta nota y luego [[CTX-aprendizajes]]. Las rutas del Mac son de la máquina de Santi (`~/Documents/B-Fun`). Los IDs de Higgsfield son de su cuenta.
 
+## 0. ACTUALIZACIÓN 18 dic 15:00Z (leer primero)
+
+**Estado:** el render final en el Mac quedó a medias. La sesión del Mac se detuvo por el límite de uso de esta cuenta. Falta re-renderizar con el intro corregido v2, revisarlo y entregarlo. Santi aún no ha visto el capítulo con el inicio nuevo.
+
+**Pedidos de Santi del 18 dic (FIRMES):**
+1. **Subtítulos del inicio en frío** (12:47Z, «ya te lo había dicho»): no puede haber huecos negros dentro de la placa ni bordes irregulares. Hecho: `motor/subtitulos_pintura.py` con `placa_lisa`, placa crema de bordes rectos y puntas redondas, letra nítida, entrada líquida y después quieta. Los nombres MEL e ÍTALO van en placas lisas, amarilla y roja. Los huecos venían de las motas oscuras de la textura TEX; `luz` ahora está recortada. Capa nueva: `capas/cold_v.mov` (y `capas/fuentes_18dic/cold_v_placa_lisa.webm`). Comparación en `/mnt/project-files/b-fun/final/subtitulos_frio_antes_despues.png`.
+2. **Inicio del intro** (12:50Z): primero se vuelve pintura Ítalo, después los objetos del entorno, despacio y elegante, y se pasa al intro **sin volver a lo real** (la ida real→pintura→real→pintura rápida «se ve a medias»).
+   - `motor/italo_pintura_progresiva.py` (gratis): segmentación con mediapipe `selfie_multiclass_256x256.tflite`. Ítalo se pinta de la cabeza hacia abajo con el micrófono (huecos rellenos, erosión de 17 px) entre 0,9 y 2,0 s; el entorno crece desde su silueta entre 2,0 y 3,5 s. Termina en pintura. Salida: `capas/pintura_italo_cold_169.mp4` (la anterior quedó como `_vuelve_real_17dic`).
+   - Puente Seedance 480p (12 cr, aprobado en tarjeta, job 62500b94). start = último cuadro de la capa anterior (`fuentes_18dic/puente_inicio.png`), end = cuadro 60 del intro aprobado, la gota (`puente_fin.png`). El prompt es lento: el cuarto se derrite hasta la gota. Crudo: `fuentes_18dic/puente_pintura_a_gota_seedance480.mp4`.
+   - **intro_desde_pintura_169.mp4 v2** (22,867 s, sha256 7a56d4c4c15fde11): puente entero desde su cuadro 0 ×1,2, alineado con `scale=1978:1112,crop=1920:1080:11:4`, fundido de 0,167 s al intro aprobado desde 2,033 s. La música del intro va retrasada 1,167 s. Está en `/mnt/project-files/b-fun/intro_pintura/v7/` y en https://d2ol7oe51mr4n9.cloudfront.net/user_3JDBgH0YebBc81ktgdsIURb3svp/39fcfec2-7350-4cd8-bd79-8f8a4ef71dbd.mp4 (25 MB, no va en git). La v1 tenía cara doble en 13,4–13,6 s, porque hacía un fundido desde un cuadro quieto hacia el puente en 0,5 s, que ya había girado la cabeza. NO usar la v1.
+   - `intro_puentes_169.mp4` (aprobado) **no se toca**. La v2 solo reemplaza sus primeros 2,033 s.
+
+**Para terminar en la cuenta nueva (sin créditos):**
+1. En el Mac: `capas/intro_desde_pintura_169.mp4` = la v2 de arriba (verificar el sha256), con `pintura_italo_cold_169.mp4` y `cold_v.mov` de este repo.
+2. `INTRO=<capas>/intro_desde_pintura_169.mp4 bash capitulo_mac.sh ~/Documents/B-Fun`. `sub()` ya usa `eof_action=repeat`.
+3. Revisar cuadro a cuadro:
+   - 10,0–13,4 s: Ítalo primero y después el entorno.
+   - 13,3–13,8 s: una sola cara, la cabeza gira sin imagen doble.
+   - 14,5–16,6 s: se derrite hasta la gota.
+   - Subtítulos sin puntos negros.
+   - ffprobe ≈315,5 s, bt709 ×3.
+4. Entregar a Santi la copia 720p con un mensaje corto.
+
+**Pendiente menor:** el último subtítulo del resto, «Así es», se ve tenue porque la capa termina a mitad del fundido. Se arregla alargándolo 0,3 s en `resto_v`.
+
+**Gasto 18 dic:** 12 cr (Seedance puente). Anotado en CTX-registro-gastos.
+
 ## 1. Qué es el proyecto, en una línea
 
 Es un sistema para editar podcasts multicámara de B-Fun (Babel). El piloto es el episodio «Luz y Sombra», con Mel como host e Ítalo como invitado. Del episodio salen tres entregables: el capítulo (demo de 4–5 min), los nuggets virales de 20–45 s y un intro en pintura animada.
