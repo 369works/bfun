@@ -38,6 +38,8 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-17 | 2 infografías completas en pintura: «qué pasa al morir» (5 s) y «liberarse del cuerpo y la mente» (19 s); un primer intento de 19 s falló sin cobro | Muse Video 2.0 generate 720p | 24 | 1,34 | Santi 05:05Z: «tienes todas las aprobaciones… en 480» | capas/pintura_morir_169.mp4 y pintura_cuerpo_mente_169.mp4 |
 | 2026-12-17 | 4 uniones real↔pintura (entrada y salida de cada infografía), 4 s 480p | Seedance 2.5 omni_reference | 48 | 2,69 | Santi 05:05Z (mismo mensaje) | motor/arma_infografia.sh. Saldo medido: 793,01 cr |
 | 2026-12-18 | Puente de Ítalo y el cuarto en pintura (Muse) → gota del intro aprobado, 4 s 480p, prompt lento y elegante; reemplaza los primeros 2,0 s del intro (vuelta a lo real) | Seedance 2.5 omni_reference | 12 | 0,67 | Santi, tarjeta «Sí, 12 cr (USD 0,67)» 12:56Z | intro_pintura/v7/intro_desde_pintura_169.mp4 (job 62500b94). Se usa entero ×1,2 y empalma con el cuadro 61 del intro |
+| 2026-12-18 | Escena de luz para «liberarse del cuerpo y la mente»: la cabeza azul se disuelve en luz, 10 s (refs: cuadro de la cabeza y de la luz de la infografía) | Muse Video 2.0 generate 720p | 10 | 0,56 | Jefe 17:35Z: «hasta 5 dólares en higgsfield» | job 40deda72. La infografía llegaba a la luz antes de que Ítalo dijera «solo había luz» |
+| 2026-12-18 | Salida luz → cuadro real (start = último cuadro de Muse, end = real resto 218,2), 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 17:35Z (mismo mensaje) | job fc406cff, ×1,5, alineada 1,03 +20/+16. Saldo después: ≈759 cr |
 
 ## 🔗 Relacionado
 

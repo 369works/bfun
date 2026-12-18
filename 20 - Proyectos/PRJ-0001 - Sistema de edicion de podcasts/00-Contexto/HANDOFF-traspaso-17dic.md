@@ -15,6 +15,13 @@ resumen: "Traspaso completo al 17 dic 04:40Z: estado del capítulo «Luz y Sombr
 
 > Lee primero [[CTX-reglas-firmes]] (tiene las reglas del 16–17 dic al final), después esta nota y luego [[CTX-aprendizajes]]. Las rutas del Mac son de la máquina de Santi (`~/Documents/B-Fun`). Los IDs de Higgsfield son de su cuenta.
 
+## 000. ACTUALIZACIÓN 18 dic 18:55Z (leer primero): capítulo v2
+
+**Entregado:** `b-fun/final/capitulo_luz_y_sombra_18dic_v2_{1080p,720p}.mp4` (315,6 s, bt709 ×3). Reemplaza a la v1 de las 18:10Z.
+- **Revisión contra lo que se dice** (whisper medium, `subtitulos_18dic/palabras_capitulo_whisper.json`, tiempo del capítulo; resto = capítulo − 36,267): «qué pasa al morir» calza con «reencarnación, transmigración, túnel, ver la luz». «Liberarse del cuerpo y la mente» llegaba a la luz durante «no hay lenguaje» y volvía a cámara antes de «trascendí… solo había luz, luz». Ahora dura hasta resto 218,267 (antes 210): capa vieja 0–18,2 s, fundido 0,4 s a Muse (luz, 10 cr) y salida Seedance ×1,5 alineada que termina en el cuadro real 218,2, justo antes del corte de cámara de 218,30. `graficos_resto.json` actualizado; la capa `pintura_cuerpo_mente_169.mp4` es la nueva.
+- **Subtítulos rehechos por frases completas** (Jefe: «que los subtítulos estén de gran calidad»): la capa vieja cortaba frases a la mitad («vamos a hablar un», «un poquito obsesionado con») y pegaba frases («y sombra Bueno»). Ahora las frases están escritas a mano en `subtitulos_18dic/manual.txt` (128 en el resto) y se cronometran con las palabras de whisper (`timea.py`). Texto corregido contra la capa anterior (meditadora, tu mamá, escuchaba el sermón, al bufo Alvarius, voy a tener, trascendí, porque). Render: `motor/subtitulos_frases.py` (resto, pastilla blanca) y `motor/subtitulos_frases_frio.py` (inicio en frío, placa crema lisa, 7 frases). Nombres MEL/ÍTALO y los dos rótulos (Bufo Alvarius, Testimonio personal) ahora en placas lisas, sin bordes de pintura. Capas en `capas/fuentes_18dic/{resto,cold}_v2_frases.webm` (VP9 con alfa; en el Mac decodificar con libvpx-vp9 a qtrle argb y usarlas como `resto_v.mov` y `cold_v.mov`).
+- Gasto 18 dic tarde: 22 cr (Muse 10 + Seedance 12).
+
 ## 00. ACTUALIZACIÓN 18 dic 18:10Z (leer primero)
 
 **Capítulo entregado** (1080p y 720p, 315,6 s, bt709 ×3): en el Mac `render_demo/final/capitulo_luz_y_sombra_18dic_{1080p,720p}.mp4` y en la carpeta del proyecto `b-fun/final/`. Se compuso en la nube con ffmpeg (misma lógica que `capitulo_mac.sh`) sobre `cold.mp4` y `resto_g.mp4` del Mac (18 dic 13:3x). Gasto: 0 cr.
