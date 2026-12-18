@@ -84,7 +84,7 @@ def placa(w, h, color, semilla, avance=1.0, goteo=1.0):
     base = np.array(COLOR[color], float)
     t = TEX[color]; oy, ox = int(r.integers(0, t.shape[0] - h - pad_b)), int(r.integers(0, t.shape[1] - w))
     g = t[oy:oy + h + pad_b, ox:ox + w].mean(2); g = (g - g.mean()) / (g.std() + 1e-6)
-    luz = 1 + 0.035 * g                                               # grano real del gouache, sin cambiar el color
+    luz = 1 + 0.035 * np.clip(g, -1.5, 1.5)                          # grano real del gouache; recortado: las motas oscuras del cuadro hacían huecos negros (Santi 18 dic)
     yy1 = np.arange(h + pad_b)[:, None]
     luz = luz * (1 + 0.05 * np.exp(-((yy1 - h * 0.28) / (h * 0.18)) ** 2))   # brillo húmedo arriba
     rgb = np.clip(base[None, None, :] * luz[..., None], 0, 255).astype(np.uint8)
@@ -118,6 +118,20 @@ def texto_limpio(partes, tam, peso=700):
     for t, c in partes:
         d.text((x, alto * 0.52), t, font=f, fill=c + (255,), anchor="lm"); x += f.getlength(t) + esp
     return im
+def limpia(txt):
+    """quita la coma o el punto al final de la frase (en pantalla sobran)."""
+    return re.sub(r"[,.;:]+(\s*(\{\\r\})?\s*)$", r"\1", txt.strip())
+def placa_lisa(w, h, avance=1.0, color=None):
+    """placa crema de bordes rectos y puntas redondas, color parejo, sin motas; entra como pintura líquida
+    (frente redondo que avanza de izquierda a derecha) y luego queda quieta."""
+    S = 3; im = Image.new("L", (w * S, h * S), 0)
+    ImageDraw.Draw(im).rounded_rectangle((0, 0, w * S - 1, h * S - 1), radius=h * S // 2, fill=255)
+    if avance < 1:
+        r = h * S / 2; fx = avance * (w * S + r) - r; m = Image.new("L", im.size, 0); d = ImageDraw.Draw(m)
+        d.rectangle((0, 0, max(0, fx), h * S), fill=255); d.ellipse((fx - r, 0, fx + r, h * S), fill=255)
+        im = Image.fromarray(np.minimum(np.asarray(im), np.asarray(m)))
+    alfa = im.resize((w, h), Image.LANCZOS)
+    pl = Image.new("RGBA", (w, h), (color or CREMA) + (255,)); pl.putalpha(alfa); return pl
 def pastilla(w, h, alfa=1.0):
     S = 3; im = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
     ImageDraw.Draw(im).rounded_rectangle((0, 0, w * S - 1, h * S - 1), radius=12 * S, fill=(255, 255, 255, int(245 * alfa)))
@@ -156,24 +170,22 @@ def dibujo(e, i, paso):
         pl = pastilla(w, h); pl.alpha_composite(tx, (28, (h - tx.height) // 2 + 1))
         if fa < 1: pl.putalpha(Image.fromarray((np.asarray(pl.getchannel("A")) * fa).astype(np.uint8)))
         CACHE[k] = pl; return pl
-    if e[2] == "S":
-        tx = texto_pintado(partes_de(e[3]), a.tam, 800); w, h = tx.width + 84, int(a.tam * 1.68); sem = i * 13 + 5
-        pl = placa(w, h, "crema", sem, av, 0.0); tpos = (42, (h - tx.height) // 2 + 1)
-    elif e[2] == "N":                                               # presentación: NOMBRE grande en amarillo + papel en rojo
+    if e[2] == "S":                                                  # inicio en frío (Santi 18 dic): placa crema LISA y pareja, letra nítida
+        tx = texto_limpio(partes_de(limpia(e[3])), a.tam, 760); w, h = tx.width + 64, int(a.tam * 1.62)
+        pl = placa_lisa(w, h, av); tpos = (32, (h - tx.height) // 2 + 1)
+    elif e[2] == "N":                                               # presentación (18 dic): NOMBRE en placa amarilla lisa + papel en placa roja lisa
         nom, _, papel = e[3].partition("·"); nom, papel = nom.strip(), papel.strip()
         papel = {"HOST": "HOST DE B FUN", "INVITADO": "INVITADO"}.get(papel, papel)
-        t1 = texto_pintado([(nom, NEGRO)], 64, 800); t2 = texto_pintado([(papel, CREMA)], 26, 760)
-        p1 = placa(t1.width + 70, 92, "amarillo", i * 7 + 3, av, 0.0)
+        t1 = texto_limpio([(nom, NEGRO)], 60, 800); t2 = texto_limpio([(papel, CREMA)], 24, 700)
+        p1 = placa_lisa(t1.width + 64, 88, av, COLOR["amarillo"])
         av2 = min(1.0, max(0.0, (paso - 2) / PASOS_ENTRADA))          # el papel entra 2 pasos después
-        p2 = placa(t2.width + 44, 44, "rojo", i * 7 + 4, max(av2, 0.01), 0.0)
-        pl = Image.new("RGBA", (max(p1.width, p2.width + 34), 92 + 44 + 60), (0, 0, 0, 0))
-        c1 = Image.new("RGBA", p1.size, (0, 0, 0, 0)); c1.alpha_composite(t1, (35, (92 - t1.height) // 2 + 2))
-        c1.putalpha(Image.fromarray(np.minimum(np.asarray(c1.getchannel("A")), np.asarray(p1.getchannel("A"))))); p1.alpha_composite(c1)
+        p2 = placa_lisa(t2.width + 40, 40, max(av2, 0.01), ROJO)
+        pl = Image.new("RGBA", (max(p1.width, p2.width + 30), 88 + 40 + 20), (0, 0, 0, 0))
+        for p_, t_, ox in ((p1, t1, 32), (p2, t2, 20)):
+            c = Image.new("RGBA", p_.size, (0, 0, 0, 0)); c.alpha_composite(t_, (ox, (p_.height - t_.height) // 2 + 1))
+            c.putalpha(Image.fromarray(np.minimum(np.asarray(c.getchannel("A")), np.asarray(p_.getchannel("A"))))); p_.alpha_composite(c)
         pl.alpha_composite(p1, (0, 0))
-        if av2 > 0:
-            c2 = Image.new("RGBA", p2.size, (0, 0, 0, 0)); c2.alpha_composite(t2, (22, (44 - t2.height) // 2 + 1))
-            c2.putalpha(Image.fromarray(np.minimum(np.asarray(c2.getchannel("A")), np.asarray(p2.getchannel("A"))))); p2.alpha_composite(c2)
-            pl.alpha_composite(p2, (34, 82))
+        if av2 > 0: pl.alpha_composite(p2, (30, 96))
         CACHE[k] = pl; return pl
     else:
         tit, _, cuerpo = e[3].partition("\\N"); cuerpo = cuerpo.replace("\\N", " ")
