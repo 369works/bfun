@@ -25,7 +25,7 @@ def pill(txt):
 fr = [[0.0, 2.10, "¿Tú crees que la medicina del bufo"], [2.10, 4.20, "te llevó a ti a entender"], [4.20, 7.20, "que había más después de la muerte?"],
       [7.24, 8.06, "Por supuesto,"], [8.06, 9.36, "pero en ese momento"], [9.36, 11.26, "sentí que la muerte"], [11.26, 13.30, "era un estado total de liberación"],
       [13.30, 15.08, "porque me sentía eterno al mismo tiempo"], [15.08, 17.28, "y me sentía infinito"], [17.28, 18.90, "porque no había límites."],
-      [18.98, 19.95, "Si esta es la muerte,"], [19.98, 21.80, "es la gran liberación"], [21.95, 23.00, "y esto es volver"], [23.00, 25.567, "a la fuente divina y eterna"]]
+      [18.98, 19.95, "Si esta es la muerte,"], [19.98, 21.80, "es la gran liberación"], [21.95, 23.00, "y esto es volver"], [23.00, 24.93, "a la fuente divina y eterna"]]
 def pill_frio(txt, av):
     ws = limpia(txt).split(); g = fnt(50, 760); esp = g.getlength(" ")
     ancho = int(sum(g.getlength(w) for w in ws) + esp * (len(ws) - 1)) + 6; alto = int(50 * 1.3)
@@ -86,7 +86,7 @@ def otro(i, paso):
         sh = Image.new("RGBA", pl.size, (0, 0, 0, 0)); sh.putalpha(Image.fromarray((np.asarray(pl.getchannel("A")).astype(float) * 0.25).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)))
         CACHE[k] = (pl, sh)
     return CACHE[k]
-out = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "qtrle", "-pix_fmt", "argb", "cold_v3.mov"], stdin=subprocess.PIPE)
+out = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "qtrle", "-pix_fmt", "argb", "cold_v4.mov"], stdin=subprocess.PIPE)
 Y0 = 860; last = None
 for n in range(N):
     t = n / FPS; im = Image.new("RGBA", (W, H), (0, 0, 0, 0))

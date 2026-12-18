@@ -42,6 +42,9 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-18 | Salida luz → cuadro real (start = último cuadro de Muse, end = real resto 218,2), 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 17:35Z (mismo mensaje) | job fc406cff, ×1,5, alineada 1,03 +20/+16. Saldo después: ≈759 cr |
 | 2026-12-18 | Cold v3: Ítalo en pintura sobre la toma final exacta («y esto es volver a la fuente divina y eterna»), 7 s | Muse Video 2.0 video_edit | 7 | 0,39 | Jefe 19:58Z («dale dale» al plan v3) | job 102f44a2; calzada con encuadre medido y tiempo por DTW de postura |
 | 2026-12-18 | Cold v3: puente pintura → gota del intro, 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 19:58Z | job ab22b097, ×1,24 (98 cuadros), alineado 1,03 +16/+16 |
+| 2026-12-18 | Intro v5, entrada: Ítalo real → plástico azul en 1 s → se derrite en la gota, 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 22:29Z («si ese tipo y estilo de entrada es la que quiero para el inicio y la salida del intro») | job 43eaf1c5, alineado 1,03 +18/+16 |
+| 2026-12-18 | Intro v5, salida: ojo → cuarto en plástico azul → real, 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 22:29Z | job b36a960f. Solo sirven 0–1,35 s: después copia el primer plano azul de la referencia y deja imagen doble |
+| 2026-12-18 | Intro v5, salida: cuarto real → plástico azul (se usa al revés para terminar en el cuadro real), 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 22:29Z | job be78e76d, alineado 1,03 +16/+16. Total del encargo: 77 cr ≈ USD 4,28 de 5 |
 
 ## 🔗 Relacionado
 

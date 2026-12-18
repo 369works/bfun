@@ -15,6 +15,14 @@ resumen: "Traspaso completo al 17 dic 04:40Z: estado del capítulo «Luz y Sombr
 
 > Lee primero [[CTX-reglas-firmes]] (tiene las reglas del 16–17 dic al final), después esta nota y luego [[CTX-aprendizajes]]. Las rutas del Mac son de la máquina de Santi (`~/Documents/B-Fun`). Los IDs de Higgsfield son de su cuenta.
 
+## 00000. ACTUALIZACIÓN 18 dic 22:55Z (leer primero): capítulo v4, intro en plástico azul
+
+Jefe (22:26Z y 22:29Z): la entrada Y la salida del intro tienen que ser del mismo estilo que la entrada de «cuerpo y mente» (Ítalo y el cuarto se vuelven plástico azul en un segundo). «De resto está perfecto».
+- **Entrada:** el cold v4 es real hasta el cuadro 748 (24,93 s, justo después de «eterna»). Desde ahí Seedance (start = cuadro real, end = gota, referencia = cuadro azul de cuerpo y mente): plástico azul en un segundo y se derrite en la gota. Ya no hay pintura dorada de Muse en el cold.
+- **Salida:** intro hasta el cuadro 600 (ojo con «B FUN»), el ojo se cubre de pintura azul (Seedance 0–1,35 s), cortina líquida al cuarto en plástico azul y vuelta a lo real en un segundo (clip real→azul puesto al revés, así termina exacto en el primer cuadro del resto).
+- Script: `motor/pintura_calzada/intro_plastico_azul.py`. Intro en `/mnt/project-files/b-fun/final/intro_desde_pintura_169_v5.mp4`.
+- Gasto: 36 cr. Total del encargo 77 cr ≈ USD 4,28 de los 5 aprobados.
+
 ## 0000. ACTUALIZACIÓN 18 dic 20:25Z (leer primero): capítulo v3
 
 Pedido de Jefe (19:49Z), plan aprobado 19:58Z:
