@@ -15,6 +15,13 @@ resumen: "Traspaso completo al 17 dic 04:40Z: estado del capítulo «Luz y Sombr
 
 > Lee primero [[CTX-reglas-firmes]] (tiene las reglas del 16–17 dic al final), después esta nota y luego [[CTX-aprendizajes]]. Las rutas del Mac son de la máquina de Santi (`~/Documents/B-Fun`). Los IDs de Higgsfield son de su cuenta.
 
+## 00. ACTUALIZACIÓN 18 dic 18:10Z (leer primero)
+
+**Capítulo entregado** (1080p y 720p, 315,6 s, bt709 ×3): en el Mac `render_demo/final/capitulo_luz_y_sombra_18dic_{1080p,720p}.mp4` y en la carpeta del proyecto `b-fun/final/`. Se compuso en la nube con ffmpeg (misma lógica que `capitulo_mac.sh`) sobre `cold.mp4` y `resto_g.mp4` del Mac (18 dic 13:3x). Gasto: 0 cr.
+- **intro v3** (`intro_desde_pintura_169_v3.mp4`, sha256 56fd28ecc34e1f40, 22,867 s): la v2 tenía 3 cuadros de gota fantasma sobre la salpicadura (el fundido de 0,167 s caía cuando el intro aprobado ya había cortado a la salpicadura). La v3 toma los cuadros 0–97 de la v2 (puente hasta la gota) y corta seco al cuadro 63 del intro aprobado (la salpicadura), igual que el corte gota→salpicadura del intro aprobado. Audio de la v2. Mapa: tiempo v2 = tiempo intro aprobado + 1,167 s. Usar la v3 con `INTRO=`.
+- **resto_v.mov**: el último cuadro de «Así es» quedaba a media opacidad (142/255). Ahora se repite el cuadro opaco hasta el final (capa a 30 fps fijos, 275,43 s).
+- Falta que Santi vea: el inicio nuevo, las 2 animaciones explicativas (morir 142,9–150,4 y cuerpo/mente 188,6–210 en tiempo del resto) y los subtítulos sobrios.
+
 ## 0. ACTUALIZACIÓN 18 dic 15:00Z (leer primero)
 
 **Estado:** el render final en el Mac quedó a medias. La sesión del Mac se detuvo por el límite de uso de esta cuenta. Falta re-renderizar con el intro corregido v2, revisarlo y entregarlo. Santi aún no ha visto el capítulo con el inicio nuevo.
