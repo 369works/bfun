@@ -15,6 +15,15 @@ resumen: "Traspaso completo al 17 dic 04:40Z: estado del capítulo «Luz y Sombr
 
 > Lee primero [[CTX-reglas-firmes]] (tiene las reglas del 16–17 dic al final), después esta nota y luego [[CTX-aprendizajes]]. Las rutas del Mac son de la máquina de Santi (`~/Documents/B-Fun`). Los IDs de Higgsfield son de su cuenta.
 
+## 000000. ACTUALIZACIÓN 19 dic 00:45Z (leer primero): capítulo v5 (archivo `capitulo_luz_y_sombra_19dic_v5`)
+
+Jefe (00:24Z y 00:27Z):
+- **El frío termina en una frase contundente.** Ahora cierra en «Si esta es la muerte, es la gran liberación» (cuadro 652, 21,73 s); se quitó «y esto es volver a la fuente divina y eterna». El audio se apaga en el silencio de 21,64–21,72 s. Frío nuevo de 22,37 s (671 cuadros).
+- **Entrada al intro:** el mismo plástico azul de «cuerpo y mente», regenerado desde el cuadro 652 (Seedance job 48739e56, alineado 1,03 +20/+16, ×0,965). 
+- **Salida del intro:** vuelve a la del intro v4, el ojo que se abre y deja ver el cuarto real. Jefe: «este final de la animación estaba mucho mejor cuando teníamos el ojo que se abría». La salida en plástico azul de la v4 del capítulo queda descartada.
+- Subtítulos del frío: `motor/subtitulos_frases_frio.py` (dur 22,367, salida cold_v6.mov).
+- Gasto: 12 cr. Total del encargo 89 cr ≈ USD 4,95 de 5.
+
 ## 00000. ACTUALIZACIÓN 18 dic 22:55Z (leer primero): capítulo v4, intro en plástico azul
 
 Jefe (22:26Z y 22:29Z): la entrada Y la salida del intro tienen que ser del mismo estilo que la entrada de «cuerpo y mente» (Ítalo y el cuarto se vuelven plástico azul en un segundo). «De resto está perfecto».

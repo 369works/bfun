@@ -45,6 +45,7 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-18 | Intro v5, entrada: Ítalo real → plástico azul en 1 s → se derrite en la gota, 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 22:29Z («si ese tipo y estilo de entrada es la que quiero para el inicio y la salida del intro») | job 43eaf1c5, alineado 1,03 +18/+16 |
 | 2026-12-18 | Intro v5, salida: ojo → cuarto en plástico azul → real, 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 22:29Z | job b36a960f. Solo sirven 0–1,35 s: después copia el primer plano azul de la referencia y deja imagen doble |
 | 2026-12-18 | Intro v5, salida: cuarto real → plástico azul (se usa al revés para terminar en el cuadro real), 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 22:29Z | job be78e76d, alineado 1,03 +16/+16. Total del encargo: 77 cr ≈ USD 4,28 de 5 |
+| 2026-12-19 | Capítulo v5: entrada al intro desde el nuevo cierre del frío («es la gran liberación», cuadro 652), Ítalo real → plástico azul → gota, 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 00:24Z («tiene que terminar en una frase CONTUNDENTE cuando empieza el intro»), dentro de los USD 5 del 18 dic | job 48739e56, alineado 1,03 +20/+16. Total del encargo: 89 cr ≈ USD 4,95 de 5 |
 
 ## 🔗 Relacionado
 
