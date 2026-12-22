@@ -1,0 +1,40 @@
+name: Validar bóveda
+
+on:
+  push:
+    paths:
+      - "**.md"
+      - "vault.config.yaml"
+      - "scripts/validate.py"
+  schedule:
+    - cron: "0 10 * * 1"   # lunes 05:00 Colombia — auditoría semanal completa
+  workflow_dispatch:
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    # En el repo de la plantilla (placeholders) corre test-template.yml en su lugar.
+    if: github.repository != '369works-co/369w-vault-template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml --quiet
+
+      - name: Validar
+        run: |
+          BASE=""
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            BASE="--diff-base ${{ github.event.before }}"
+          fi
+          python scripts/validate.py --root . $BASE

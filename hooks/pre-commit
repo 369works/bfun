@@ -1,0 +1,27 @@
+#!/bin/sh
+# Hook pre-commit: valida la bóveda antes de cada commit.
+# Instalación (una vez por bóveda, desde la raíz):
+#   Windows (Git Bash) / Linux / macOS:
+#     cp hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+#
+# La mayoría de errores se detectan aquí y nunca gastan minutos de Actions.
+
+echo "Validando bóveda antes del commit..."
+PY=""
+for cand in python3 python py; do
+  if "$cand" --version >/dev/null 2>&1; then PY="$cand"; break; fi
+done
+if [ -z "$PY" ]; then
+  echo "❌ No se encontró un intérprete de Python funcional (python3/python/py)."
+  exit 1
+fi
+PYTHONIOENCODING=utf-8 "$PY" scripts/validate.py --root . --diff-base HEAD
+STATUS=$?
+
+if [ $STATUS -ne 0 ]; then
+  echo ""
+  echo "❌ Validación fallida. Corrige los errores o usa 'git commit --no-verify' para forzar."
+  exit 1
+fi
+echo "✅ Bóveda válida."
+exit 0
