@@ -15,6 +15,22 @@ resumen: "Traspaso completo al 17 dic 04:40Z: estado del capítulo «Luz y Sombr
 
 > Lee primero [[CTX-reglas-firmes]] (tiene las reglas del 16–17 dic al final), después esta nota y luego [[CTX-aprendizajes]]. Las rutas del Mac son de la máquina de Santi (`~/Documents/B-Fun`). Los IDs de Higgsfield son de su cuenta.
 
+## 00000000. ACTUALIZACIÓN 24 dic (leer primero): capítulo v7, cada voz con su micrófono (archivo `capitulo_luz_y_sombra_24dic_v7_audio`)
+
+Jefe (18:07Z): el audio de Ítalo sonaba de baja calidad; cuando habla cada uno se tiene que oír su propio micrófono.
+- Causa: `master48.wav` salía solo de la cámara de MEL. Ahora Mel sale de su micrófono e Ítalo del suyo (5643) o, en la primera parte, de la cámara general (8554), porque la 5640 grabó con el micrófono del teléfono.
+- La imagen es la de la v6, sin recodificar. Método: `motor/audio_por_microfono/LEEME.md`.
+- La v5 en pintura todavía tiene el audio anterior.
+- Sin gasto. Falta la revisión de Jefe.
+
+## 0000000. ACTUALIZACIÓN 22 dic: capítulo v6 en estética cosmos (archivo `capitulo_luz_y_sombra_22dic_v6_cosmos`)
+
+Jefe (17:36Z): el equipo de B-Fun quiere ver **las mismas animaciones, en los mismos momentos y con el mismo flujo**, cambiando el estilo pintura por el de sus dos grabaciones de referencia. No se repiensan las animaciones. Autorizó videos nuevos de Higgsfield («si tienes que hacer nuevos videos de higgsfield, hazlos»).
+- Base: la v5 sin tocar edición, voz, música ni subtítulos. Cambian solo tres ventanas: intro (653–1356), «qué pasa al morir» (5644–5868) y «cuerpo y mente» (7015–7903).
+- Método, mapa de cuadros e IDs: `motor/estetica_cosmos/LEEME.md`.
+- La v5 en pintura sigue vigente como versión aparte.
+- Gasto: 177 cr ≈ USD 9,91. Falta la revisión de Jefe.
+
 ## 000000. ACTUALIZACIÓN 19 dic 00:45Z (leer primero): capítulo v5 (archivo `capitulo_luz_y_sombra_19dic_v5`)
 
 Jefe (00:24Z y 00:27Z):

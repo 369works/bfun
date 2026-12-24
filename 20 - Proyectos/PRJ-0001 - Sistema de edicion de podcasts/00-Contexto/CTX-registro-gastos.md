@@ -46,6 +46,9 @@ Regla: ningún gasto sin cotizar en cr y USD y sin el OK de Santi sobre los cuad
 | 2026-12-18 | Intro v5, salida: ojo → cuarto en plástico azul → real, 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 22:29Z | job b36a960f. Solo sirven 0–1,35 s: después copia el primer plano azul de la referencia y deja imagen doble |
 | 2026-12-18 | Intro v5, salida: cuarto real → plástico azul (se usa al revés para terminar en el cuadro real), 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 22:29Z | job be78e76d, alineado 1,03 +16/+16. Total del encargo: 77 cr ≈ USD 4,28 de 5 |
 | 2026-12-19 | Capítulo v5: entrada al intro desde el nuevo cierre del frío («es la gran liberación», cuadro 652), Ítalo real → plástico azul → gota, 4 s 480p | Seedance 2.5 omni_reference | 12 | 0,67 | Jefe 00:24Z («tiene que terminar en una frase CONTUNDENTE cuando empieza el intro»), dentro de los USD 5 del 18 dic | job 48739e56, alineado 1,03 +20/+16. Total del encargo: 89 cr ≈ USD 4,95 de 5 |
+| 2026-12-22 | Capítulo v6 cosmos: 16 cuadros clave en el estilo nuevo | GPT Image 2.6 | 16 | 0,90 | Jefe 22 dic 17:36Z («si tienes que hacer nuevos videos de higgsfield, hazlos») | motor/estetica_cosmos/cuadros |
+| 2026-12-22 | Capítulo v6 cosmos: animaciones pasadas al estilo nuevo (5 + 18 + 26 s, y 28 s repetidos en tramos cortos) | Muse Video 2.0 video_edit | 77 | 4,31 | Jefe 22 dic 17:36Z («si tienes que hacer nuevos videos de higgsfield, hazlos») | Los tramos largos perdían el estilo; en tramos de 5 a 8 s calza |
+| 2026-12-22 | Capítulo v6 cosmos: 6 entradas y salidas, 4 s 480p (una repetida por doble cara) | Seedance 2.5 omni_reference | 84 | 4,70 | Jefe 22 dic 17:36Z («si tienes que hacer nuevos videos de higgsfield, hazlos») | Total del encargo: 177 cr ≈ USD 9,91. Saldo 515,01 cr |
 
 ## 🔗 Relacionado
 
